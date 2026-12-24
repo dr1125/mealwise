@@ -1,7 +1,7 @@
 // Recolhe preços e receitas diretamente dos sites, no telemóvel de cada pessoa (nada é republicado).
 // Só usa páginas permitidas pelo robots.txt de cada loja.
 import { TABELA } from './nutricao.ts';
-import { INGREDIENTES, normalizar, reconhecer, type Restricao } from './ingredientes.ts';
+import { ALERGENIOS, INGREDIENTES, normalizar, reconhecer, type Restricao } from './ingredientes.ts';
 import type { Oferta, Precos } from './logica.ts';
 import type { Equipamento, Receita, Refeicao } from './receitas.ts';
 
@@ -22,11 +22,15 @@ export const PAGINAS: Record<string, string[]> = {
     ...juntar(AF + 'charcutaria/', 'chourico-bacon-e-outros/ fiambre-de-porco/ presunto/'),
     ...juntar(AF + 'queijaria/', 'queijo-fresco-requeijao-e-mozzarella/ queijo-ralado-e-para-culinaria/ queijo-para-barrar/ queijos-internacionais/'),
     ...juntar(AA + 'mercearia/', 'arroz-e-massa/arroz/ arroz-e-massa/esparguete-aletria-e-meadas/ arroz-e-massa/massas-especialidades/ conservas/atum/ conservas/azeitona-pickles-e-tremoco/ conservas/cogumelo-milho-ervilha-feijao-e-outros/ conservas/vegetais-secos/ polpas-caldos-e-temperos/polpa-tomate/ farinha/farinha-trigo/ farinha/farinha-especialidades/ cereais-e-barras/flocos-cereais/ cremes-compotas-e-mel/mel-marmelada-e-goiabada/ tostas-e-pao-embalado/pao-embalado/ tostas-e-pao-embalado/tostas-mini-tostas-e-gressinos/ maionese-ketchup-mostarda-e-especialidades/'),
-    ...juntar(AA + 'produtos-lacteos/', 'leites/leite-uht/ natas-bechamel-e-chantilly/natas/ manteiga-cremes-e-margarina/manteiga/ iogurtes/magros-e-naturais/ iogurtes/cremosos-gregos/ ovos/'),
+    ...juntar('https://www.auchan.pt/pt/biologicos-e-alternativas/sem-gluten/', 'mercearia-sem-gluten/massas-e-farinhas-sem-gluten/ mercearia-sem-gluten/cereais-sem-gluten/ mercearia-sem-gluten/pao-sem-gluten/ gastronomia-sem-gluten/massas-frescas-culinaria-sem-gluten/'),
+    AF + 'queijaria/queijo-sem-lactose/',
+    ...juntar(AA + 'produtos-lacteos/', 'sem-lactose/leite-sem-lactose/ sem-lactose/iogurte-sem-lactose/ sem-lactose/manteiga-e-cremes-sem-lactose/ leites/leite-uht/ natas-bechamel-e-chantilly/natas/ manteiga-cremes-e-margarina/manteiga/ iogurtes/magros-e-naturais/ iogurtes/cremosos-gregos/ ovos/'),
     AA + 'sabores-do-mundo/cozinha-asiatica/molhos-e-temperos/',
     ...juntar(AC, 'legumes-e-fruta/legumes/ peixe/lombos-de-peixe/ peixe/medalhoes-e-tranches-de-peixe/ marisco-e-moluscos/camarao-e-miolo-de-camarao/ marisco-e-moluscos/polvo-lulas-e-choco/'),
   ],
   pingodoce: [
+    ...juntar(P + 'alternativas-alimentares/', 'sem-gluten sem-lactose'),
+    P + `iogurtes-e-sobremesas/iogurtes/iogurtes-sem-lactose${Z}`,
     ...juntar(P + 'frutas-e-vegetais/vegetais/', 'batatas-cebolas-e-alhos cenouras-couves-e-brocolos cogumelos outros-vegetais saladas-e-legumes-preparados tomates-pepinos-e-pimentos'),
     ...juntar(P + 'frutas-e-vegetais/', 'ervas-aromaticas-frescas frutas/fruta-da-epoca frutas/uvas-kiwi-e-frutos-tropicais frutas/morangos-e-frutos-vermelhos'),
     ...juntar(P + 'mercearia/', 'arroz-massa-e-leguminosas/arroz arroz-massa-e-leguminosas/massa arroz-massa-e-leguminosas/leguminosas arroz-massa-e-leguminosas/alternativas conservas/atum conservas/feijao-grao-e-outros conservas/cogumelos-e-outros-vegetais conservas/azeitonas-pickles-e-tremocos temperos-e-molhos/polpas-e-concentrados temperos-e-molhos/maionese-mostarda-e-ketchup farinha-fermento-e-acucar/farinha-fermento-e-pao-ralado compotas-mel-e-cremes-de-barrar/mel sobremesas/leite-condensado-e-de-coco batatas-fritas-snacks-e-frutos-secos/frutos-secos-e-desidratados'),
@@ -89,18 +93,37 @@ export function lerAldi(html: string, url: string): Produto[] {
   return tamanho ? [{ nome: '', preco, tamanho, url, avulso: pack ? pack[2] === 'Stck' : true }] : [];
 }
 
+const DECLARAVEL = `(${[...Object.keys(ALERGENIOS), 'lactose'].join('|').replace('ovos', 'ovos?')})`;
+const DECLARA = new RegExp(`(?:\\b(?:sem|s)|0%) ?${DECLARAVEL}\\b(?: e (?:sem )?${DECLARAVEL}\\b)?`, 'g');
+/** Lê «sem glúten e lactose» no nome do produto. Só conta o que lá está escrito. */
+export const declaraSem = (nome: string) => ({
+  sem: [...new Set([...nome.matchAll(DECLARA)].flatMap(([, a, b]) => [a, b]).filter(Boolean).map((x) => (x === 'ovo' ? 'ovos' : x)))].sort(),
+  resto: nome.replace(DECLARA, ' ').replace(/\s+/g, ' ').trim(),
+});
+// As versões especiais têm nomes menos regulares do que as normais: «Pão Schar forma clássico sem glúten».
+const ESPECIAIS: Record<string, RegExp> = {
+  esparguete: /^(massa |esparguete)(?!.*(fresc|lasanha|lentilha|konjac)).*(?:esparguete|spaguetti|penne|fusilli|macarrao|cotovelos|espirais|milaneza)/, aveia: /^flocos (?!.*(nestum|mel|cacau)).*aveia/,
+  pao: /^pao (?!.*(brioche|queijo|hamburg)).*(forma|rustico)/, farinha: /^farinha (nacional|schar)/, natas: /^natas? (?!.*(soja|vegeta|spray|coco))/, manteiga: /^manteiga( |$)(?!.*(amendoim|vegeta))/,
+  leite: /^leite( |$)(?!.*(chocol|achoc|cacau|cafe|morango|protei|pack|\dx)).*meio gordo/, iogurte: /^iogurte (?!.*(liquid|acucar|soja)).*natural/, queijocreme: /^queijo (?!.*(ervas|alho|salmao)).*(para barrar|philadelphia)/,
+};
+const corresponde = (id: string, { sem, resto }: { sem: string[]; resto: string }) => INGREDIENTES[id].produto?.test(resto) || (sem.length > 0 && ESPECIAIS[id]?.test(resto)) || false;
+
 /** Associa produtos a ingredientes. Guarda os mais baratos ao quilo e as embalagens mais baratas. */
 export function associar(produtos: Produto[]): Record<string, Oferta[]> {
   const itens: Record<string, Oferta[]> = {};
-  const vistos = [...new Map(produtos.map((p) => [p.url, p])).values()].map((p) => ({ ...p, n: normalizar(p.nome) }));
+  const vistos = [...new Map(produtos.map((p) => [p.url, p])).values()].map((p) => ({ ...p, n: normalizar(p.nome), ...declaraSem(normalizar(p.nome)) }));
   for (const [id, ing] of Object.entries(INGREDIENTES)) {
     if (!ing.produto) continue;
     const ofertas = vistos
-      .filter((p) => ing.produto!.test(p.n) && Boolean(p.avulso) === (ing.unidade === 'un') && !/biologic|\bbio\b/.test(p.n))
-      .map(({ preco, tamanho, url }): Oferta => ({ preco, tamanho, url }));
-    const porQuilo = [...ofertas].sort((a, b) => a.preco / (a.tamanho ?? 1) - b.preco / (b.tamanho ?? 1)).slice(0, 2);
-    const porPreco = ofertas.filter((o) => o.tamanho !== null).sort((a, b) => a.preco - b.preco).slice(0, 2);
-    const escolhidas = [...new Set([...porQuilo, ...porPreco])];
+      .filter((p) => corresponde(id, p) && Boolean(p.avulso) === (ing.unidade === 'un') && !/biologic|\bbio\b/.test(p.n))
+      .map(({ preco, tamanho, url, sem }): Oferta => ({ preco, tamanho, url, ...(sem.length && { sem }) }));
+    const melhores = (o: Oferta[]) => [
+      ...[...o].sort((a, b) => a.preco / (a.tamanho ?? 1) - b.preco / (b.tamanho ?? 1)).slice(0, 2),
+      ...o.filter((x) => x.tamanho !== null).sort((a, b) => a.preco - b.preco).slice(0, 2),
+    ];
+    // As versões especiais quase nunca são as mais baratas: guardam-se à parte.
+    const tipos = new Set(ofertas.map((o) => o.sem?.join() ?? ''));
+    const escolhidas = [...new Set([...tipos].flatMap((t) => melhores(ofertas.filter((o) => (o.sem?.join() ?? '') === t))))];
     if (escolhidas.length) itens[id] = escolhidas;
   }
   return itens;
@@ -251,7 +274,7 @@ export const juntarPrecos = (antes: Precos, novos: Precos): Precos =>
 export async function recolherPrecos(avanco?: () => void, quais = ['auchan', 'pingodoce', 'aldi']): Promise<Precos> {
   const aldi = async () => {
     const produtos = enderecos(await obter(ALDI)).map((url) => ({ url, nome: url.split('/').at(-1)!.replace(/-\d+\.html$/, '').replace(/-/g, ' ') }));
-    const nomes = new Map(produtos.filter((p) => Object.values(INGREDIENTES).some((i) => i.produto?.test(p.nome))).map((p) => [p.url, p.nome]));
+    const nomes = new Map(produtos.filter((p) => Object.keys(INGREDIENTES).some((id) => corresponde(id, declaraSem(p.nome)))).map((p) => [p.url, p.nome]));
     return (await percorrer([...nomes.keys()], lerAldi, avanco)).map((p) => ({ ...p, nome: nomes.get(p.url)! }));
   };
   const ler: Record<string, () => Promise<Produto[]>> = { auchan: () => percorrer(PAGINAS.auchan, lerAuchan, avanco), pingodoce: () => percorrer(PAGINAS.pingodoce, lerPingoDoce, avanco), aldi };

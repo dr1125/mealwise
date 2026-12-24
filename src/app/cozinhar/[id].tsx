@@ -7,7 +7,7 @@ import { Festa, Pulo, Surgir } from '../../animacoes';
 import { temposDe } from '../../avisos';
 import { Icone } from '../../desenhos';
 import { useEstado } from '../../estado';
-import { INGREDIENTES } from '../../ingredientes';
+import { INGREDIENTES, nomePara } from '../../ingredientes';
 import { doses, lerMesa } from '../../logica';
 import { avisarEm, cancelar } from '../../notificacoes';
 import { useTema } from '../../tema';
@@ -90,7 +90,7 @@ export default function Cozinhar() {
               <View style={{ gap: 10 }}>
                 {Object.entries(receita.ingredientes).map(([ing, q]) => (
                   <View key={ing} style={s.linha}>
-                    <Text style={[s.texto, { fontSize: 20, lineHeight: 28 }]}>{INGREDIENTES[ing].nome}</Text>
+                    <Text style={[s.texto, { fontSize: 20, lineHeight: 28 }]}>{nomePara(ing, (lerMesa(mesa) ?? pedido).restricoes)}</Text>
                     <Text style={[s.forte, { fontSize: 20, lineHeight: 28 }]}>{q ? quantidade(q * n, INGREDIENTES[ing].unidade) : 'a gosto'}</Text>
                   </View>
                 ))}

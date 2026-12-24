@@ -7,13 +7,13 @@ import { Surgir } from '../../animacoes';
 import { diaEMes, eData } from '../../datas';
 import { Foto } from '../../desenhos';
 import { useEstado } from '../../estado';
-import { INGREDIENTES, RESTRICOES } from '../../ingredientes';
-import { doses, lerMesa, restricoesDe, temEquipamento } from '../../logica';
+import { INGREDIENTES, nomePara, RESTRICOES, trocasDe } from '../../ingredientes';
+import { custoPorDose, doses, lerMesa, podeComer, restricoesDe, temEquipamento } from '../../logica';
 import { quemCome } from '../../mesa';
 import { fiavel, kcalDe, nutricao, OBJETIVOS, objetivosDe, SAUDE } from '../../nutricao';
 import { EQUIPAMENTO, REFEICOES, type Modo, type Refeicao } from '../../receitas';
 import { useTema } from '../../tema';
-import { Botao, quantidade } from '../../ui';
+import { Botao, euros, quantidade } from '../../ui';
 
 const nomeModo = (m: Modo) => m.precisa.map((e) => EQUIPAMENTO[e]).join(' + ') || 'Sem cozinhar';
 
@@ -26,7 +26,7 @@ export default function DetalheReceita() {
   // `mesa`: quem come, se não for o das definições. `porcoes`: doses a cozinhar, com as das sobras.
   const { id, data, refeicao, mesa: textoMesa, porcoes } = useLocalSearchParams<{ id: string; data?: string; refeicao?: Refeicao; mesa?: string; porcoes?: string }>();
   const { bottom } = useSafeAreaInsets();
-  const { pedido, receita: procurar, ideiasPara, alternarEscolha, marcar } = useEstado();
+  const { pedido, precos, receita: procurar, ideiasPara, alternarEscolha, marcar } = useEstado();
   const mesa = lerMesa(textoMesa);
   const { permitidas, gostei } = ideiasPara(mesa);
   const [aberto, setAberto] = useState(0);
@@ -37,7 +37,15 @@ export default function DetalheReceita() {
   // As variantes que a pessoa consegue fazer aparecem primeiro.
   const modos = [...receita.modos].sort((a, b) => Number(tem(b)) - Number(tem(a)));
   const modo = modos[aberto] ?? modos[0];
-  const contem = restricoesDe(receita, INGREDIENTES).map((r) => RESTRICOES[r].toLowerCase());
+  const restricoes = (mesa ?? pedido).restricoes;
+  const serve = permitidas.includes(receita);
+  const tags = restricoesDe(receita, INGREDIENTES);
+  // O que estas pessoas não podem comer já vem trocado nos ingredientes.
+  const contem = tags.filter((r) => !(serve && restricoes.includes(r))).map((r) => RESTRICOES[r].toLowerCase());
+  const preco = (r: string[]) => custoPorDose(receita, INGREDIENTES, precos, r);
+  const variantes = ['gluten', 'lactose']
+    .filter((x) => tags.includes(x) && !restricoes.includes(x) && podeComer(receita, [...restricoes, x], INGREDIENTES, precos))
+    .map((x) => ({ x, trocas: trocasDe(receita, [x]), mais: preco([...restricoes, x]) - preco(restricoes) }));
   const n = Number(porcoes) || doses(mesa ?? pedido);
   const comSobras = n > doses(mesa ?? pedido);
   const nutri = nutricao(receita);
@@ -86,9 +94,13 @@ export default function DetalheReceita() {
         <Text style={s.suave}>Para {quemCome(mesa ?? pedido)}.</Text>
         {Object.entries(receita.ingredientes).map(([ing, q]) => (
           <View key={ing} style={s.linha}>
-            <Text style={s.texto}>{INGREDIENTES[ing].nome}</Text>
+            <Text style={s.texto}>{nomePara(ing, serve ? restricoes : [])}</Text>
             <Text style={s.suave}>{q ? quantidade(q * n, INGREDIENTES[ing].unidade) : 'a gosto'}</Text>
           </View>
+        ))}
+        {serve && trocasDe(receita, restricoes).length > 0 && <Text style={s.suave}>As versões especiais podem cozer em tempos diferentes: siga a embalagem e confirme o rótulo.</Text>}
+        {variantes.map(({ x, trocas, mais }) => (
+          <Text key={x} style={s.suave}><Text style={{ fontWeight: '700' }}>Variante sem {RESTRICOES[x].toLowerCase()}:</Text> use {trocas.join(', ')}{mais > 0.005 && ` (mais ${euros(mais)} por adulto)`}.</Text>
         ))}
         {receita.outros?.map((o) => <Text key={o} style={s.texto}>{o}</Text>)}
         {receita.outros && receita.outros.length > 0 && <Text style={s.suave}>Os ingredientes sem quantidade ao lado estão como os escreveu, para {receita.pessoas} {receita.pessoas === 1 ? 'pessoa' : 'pessoas'}.</Text>}
@@ -120,9 +132,9 @@ export default function DetalheReceita() {
         )}
       </View>
       {receita.minha && <Botao secundario aoTocar={() => router.push({ pathname: '/minha', params: { id: receita.id } })}>Editar receita</Botao>}
-      {!permitidas.includes(receita) && <Text style={s.suave}>Não aparece nas ideias: não respeita as intolerâncias ou os utensílios indicados.</Text>}
+      {!serve && <Text style={s.suave}>Não aparece nas ideias: não respeita as intolerâncias ou os utensílios indicados.</Text>}
     </ScrollView>
-    {permitidas.includes(receita) && (
+    {serve && (
       <View style={[s.rodape, { paddingBottom: bottom + 16 }]}>
         {eData(data) && refeicao ? (
           <Botao

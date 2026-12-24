@@ -4,7 +4,7 @@ import { AppState, Platform } from 'react-native';
 import { avisosDe, type Lembretes } from './avisos';
 import { paraIso, somarDias } from './datas';
 import { INGREDIENTES } from './ingredientes';
-import { candidatas, juntarNaAgenda, lerOrcamento, planear, resumoDoMes, semDespensa, somarRefeicoes, type Mesa, type Pedido, type Planeada, type Precos, type Vaga } from './logica';
+import { candidatas, juntarNaAgenda, lerOrcamento, planear, precosPara, resumoDoMes, semDespensa, somarRefeicoes, type Mesa, type Pedido, type Planeada, type Precos, type Vaga } from './logica';
 import { agendar } from './notificacoes';
 import { iniciais } from './iniciais';
 import { RECEITAS, REFEICOES, type Receita, type Refeicao } from './receitas';
@@ -151,6 +151,8 @@ function useEstadoInterno() {
     },
     orcamento: lerOrcamento(pedido.orcamento) || null,
     mesDe: (mes: string) => resumoDoMes(entre(`${mes}-01`, `${mes}-31`), mes, hoje, pedido, INGREDIENTES, dados.precos),
+    /** Preços só dos produtos que servem a quem vai comer. */
+    precosDe: (refeicoes: { r?: Receita; mesa?: Mesa }[]) => precosPara(refeicoes, pedido, INGREDIENTES, dados.precos),
     /** O que é preciso comprar para estas refeições, sem o que há em casa. */
     comprasDe: (refeicoes: { r?: Receita; mesa?: Mesa }[]) => semDespensa(somarRefeicoes(refeicoes, pedido, INGREDIENTES), pedido.despensa),
     alternarCarrinho: (id: string) => mudarCarrinho(carrinho.includes(id) ? carrinho.filter((x) => x !== id) : [...carrinho, id]),

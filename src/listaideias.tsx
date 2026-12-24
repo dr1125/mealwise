@@ -7,7 +7,7 @@ import { diaEMes, eData } from './datas';
 import { CriterioCasa } from './despensa';
 import { Prato } from './desenhos';
 import { useEstado } from './estado';
-import { INGREDIENTES } from './ingredientes';
+import { INGREDIENTES, trocasDe } from './ingredientes';
 import { cumpreCasa, custoPorDose, emFalta, lerMesa, vagasDoPeriodo } from './logica';
 import { resumoDaMesa } from './mesa';
 import { cumpreTodos, fiavel, kcalDe, nutricao, OBJETIVOS, type Objetivo } from './nutricao';
@@ -45,6 +45,8 @@ export function ListaIdeias() {
   const grupos = new Map<string, Receita[]>();
   const juntar = (titulo: string, r: Receita) => grupos.set(titulo, [...(grupos.get(titulo) ?? []), r]);
   const ideias = permitidas.filter((r) => r.refeicoes.some((m) => tipos.includes(m)) && (!soObjetivo || cumpreTodos(r, objetivos)) && cumpreCasa(r, pedido, INGREDIENTES));
+  const preco = (r: Receita) => custoPorDose(r, INGREDIENTES, precos, pedido.restricoes);
+  const trocas = (r: Receita) => trocasDe(r, pedido.restricoes);
   const temDespensa = pedido.despensa.length > 0;
   const falta = (r: Receita) => emFalta(r, pedido.despensa, INGREDIENTES);
   if (pedido.casa !== 'todas') ideias.sort((a, b) => falta(a).length - falta(b).length);
@@ -120,8 +122,9 @@ export function ListaIdeias() {
                   <Prato receita={r} />
                   <View style={{ flex: 1, gap: 2 }}>
                   <Text style={s.forte}>{r.nome}</Text>
-                  <Text style={s.suave}>{[r.minha && 'Minha', r.minutos > 0 && `${r.minutos} min`, !r.outros?.length && Number.isFinite(custoPorDose(r, INGREDIENTES, precos)) && euros(custoPorDose(r, INGREDIENTES, precos))].filter(Boolean).join(' · ')}</Text>
+                  <Text style={s.suave}>{[r.minha && 'Minha', r.minutos > 0 && `${r.minutos} min`, !r.outros?.length && Number.isFinite(preco(r)) && euros(preco(r))].filter(Boolean).join(' · ')}</Text>
                   {fiavel(r) && <Text style={s.suave}>{Math.round(kcalDe(r))} kcal · {Math.round(nutricao(r).proteina)} g prot.</Text>}
+                  {trocas(r).length > 0 && <Text style={s.suave}>Com {trocas(r).join(', ')}</Text>}
                   {temDespensa && <Text numberOfLines={2} style={[s.suave, !falta(r).length && { color: cor.acento, fontWeight: '700' }]}>{falta(r).length ? `Falta: ${falta(r).join(', ')}` : 'Tem tudo em casa'}</Text>}
                   </View>
                 </Pressable>

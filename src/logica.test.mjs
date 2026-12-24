@@ -2,13 +2,13 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { avisosDe, mudarHora, temposDe } from './avisos.ts';
-import { GRUPOS, INGREDIENTES, reconhecer, RESTRICOES } from './ingredientes.ts';
-import { candidatas, chaveVaga, comprar, cumpreCasa, emFalta, juntarNaAgenda, lerMesa, mesaPropria, resumoDoMes, somarRefeicoes, semDespensa, compararCadeias, custoPorDose, doses, lerOrcamento, orcamentoPara, planear, restricoesDe, somar, vagasDoPeriodo } from './logica.ts';
+import { GRUPOS, INGREDIENTES, nomePara, normalizar, reconhecer, RESTRICOES, trocasDe } from './ingredientes.ts';
+import { candidatas, chaveVaga, comprar, cumpreCasa, emFalta, juntarNaAgenda, lerMesa, mesaPropria, resumoDoMes, somarRefeicoes, semDespensa, compararCadeias, custoPorDose, podeComer, precosPara, doses, lerOrcamento, orcamentoPara, planear, restricoesDe, somar, vagasDoPeriodo } from './logica.ts';
 import { diaDaSemana, eData, intervalo, mudarMes, periodo, segundaDe, semanasDoMes, somarDias } from './datas.ts';
 import { fotoDe } from './fotos.ts';
 import { cumpreTodos, fiavel, kcalDe, nutricao, OBJETIVOS, objetivosDe, TABELA } from './nutricao.ts';
 import { EQUIPAMENTO, RECEITAS } from './receitas.ts';
-import { associar, lerAldi, lerAuchan, lerIngrediente, lerPingoDoce, lerReceita } from './recolha.ts';
+import { associar, declaraSem, lerAldi, lerAuchan, lerIngrediente, lerPingoDoce, lerReceita } from './recolha.ts';
 
 const { cadeias } = JSON.parse(readFileSync(new URL('./precos.json', import.meta.url), 'utf8'));
 const DIAS = ['seg', 'ter', 'qua', 'qui', 'sex', 'sab', 'dom'];
@@ -32,11 +32,53 @@ test('compra embalagens inteiras, ou ao peso, e escolhe a mais barata para a qua
 
 test('nenhuma refeição planeada tem algo que a pessoa não pode comer', () => {
   for (const x of Object.keys(RESTRICOES))
-    for (const v of plano({ restricoes: [x] })) assert.ok(!restricoesDe(receita(v.receita), INGREDIENTES).includes(x), `${v.receita} tem ${x}`);
+    for (const v of plano({ restricoes: [x] })) {
+      const r = receita(v.receita);
+      // Só pode ter um ingrediente proibido se o que se compra for a versão que declara não o ter.
+      for (const id of Object.keys(r.ingredientes).filter((i) => INGREDIENTES[i].tags.includes(x)))
+        assert.ok(Object.values(precosPara([{ r }], { restricoes: [x] }, INGREDIENTES, cadeias)).flatMap((c) => c[id] ?? []).every((o) => o.sem.includes(x)) && INGREDIENTES[id].produto, `${r.id} tem ${x}`);
+    }
   const ids = (restricoes) => candidatas({ ...pedido, restricoes }, 'jantar', RECEITAS, INGREDIENTES, cadeias).map((r) => r.id);
   assert.ok(ids([]).includes('bifanas-arroz'));
   assert.ok(!ids(['porco']).includes('bifanas-arroz') && ids(['porco']).includes('bolonhesa'));
   assert.ok(!ids(['carne']).some((id) => /frango|bifanas|^bolonhesa$/.test(id)));
+});
+
+test('lê no nome do produto o que ele declara não ter', () => {
+  const sem = (nome) => declaraSem(normalizar(nome)).sem;
+  assert.deepEqual(sem('FLOCOS CEM PORCENTO AVEIA FINOS SEM GLÚTEN 400G'), ['gluten']);
+  assert.deepEqual(sem('MASSA FOLHADA SEM GLÚTEN E LACTOSE PASTA DO DIA280G'), ['gluten', 'lactose']);
+  assert.deepEqual(sem('PIZZA SEM GLUTÉN E SEM LACTOSE'), ['gluten', 'lactose']);
+  assert.deepEqual(sem('NATAS UHT MIMOSA CULINARIA S/LACTOSE 200 ML'), ['lactose']);
+  assert.deepEqual(sem('LEITE MIMOSA UHT ESPECIAL 0% LACTOSE MEIO GORDO 1L'), ['lactose']);
+  for (const x of ['Manteiga sem sal', 'Flocos de aveia', 'Pão de forma sem côdea', 'Ovos com leite']) assert.deepEqual(sem(x), [], x);
+  const { aveia } = associar([
+    { nome: 'FLOCOS DE AVEIA AUCHAN 1 KG', preco: 1.45, tamanho: 1, url: 'a' }, { nome: 'FLOCOS DE AVEIA AUCHAN 500G', preco: 0.99, tamanho: 0.5, url: 'b' },
+    { nome: 'FLOCOS CEM PORCENTO AVEIA FINOS SEM GLÚTEN 400G', preco: 3, tamanho: 0.4, url: 'c' }]);
+  assert.deepEqual(aveia.find((o) => o.sem), { preco: 3, tamanho: 0.4, url: 'c', sem: ['gluten'] });
+});
+
+test('troca pela versão sem glúten ou sem lactose, com o preço dela, e só quando é segura', () => {
+  const normal = { preco: 1, tamanho: 0.5, url: 'n' };
+  const especial = (sem, preco = 3) => ({ preco, tamanho: 0.5, url: sem.join(), sem });
+  const precos = { x: { esparguete: [normal, especial(['gluten'])], leite: [normal, especial(['lactose'])], pao: [normal, especial(['gluten'])] }, y: { esparguete: [normal], leite: [normal], pao: [normal] } };
+  const r = (id) => ({ id, nome: id, refeicoes: ['jantar'], modos: [{ precisa: [], passos: [] }], ingredientes: { [id]: 0.1 } });
+  const pode = (id, ...restricoes) => podeComer(r(id), restricoes, INGREDIENTES, precos);
+  assert.ok(pode('esparguete', 'gluten') && pode('leite', 'lactose') && pode('pao', 'gluten'));
+  // Sem lactose continua a ter leite; o pão sem glúten pode levar ovos ou leite.
+  assert.ok(!pode('leite', 'leite') && !pode('pao', 'gluten', 'ovos') && !pode('pao', 'gluten', 'lactose') && !pode('esparguete', 'gluten', 'milho'));
+  assert.ok(pode('pao', 'ovos') && !podeComer({ ...r('leite'), tags: ['leite'] }, ['lactose'], INGREDIENTES, precos));
+  assert.ok(!podeComer({ ...r('esparguete'), ingredientes: { esparguete: 0.1, molhosoja: 0 } }, ['gluten'], INGREDIENTES, precos));
+  const minha = { ...r('esparguete'), minha: true };
+  assert.ok(podeComer(minha, ['gluten'], INGREDIENTES, precos) && !podeComer(minha, ['gluten'], INGREDIENTES, { y: precos.y }) && podeComer(minha, [], INGREDIENTES, {}));
+  assert.ok(Math.abs(custoPorDose(r('esparguete'), INGREDIENTES, precos, ['gluten']) - 0.6) < 1e-9 && Math.abs(custoPorDose(r('esparguete'), INGREDIENTES, precos) - 0.2) < 1e-9);
+  // Um convidado com cuidados só muda os ingredientes da refeição dele, e a loja sem essa versão fica sem preço.
+  const refeicoes = [{ r: r('esparguete'), mesa: { adultos: 1, criancas: 0, restricoes: ['gluten'], objetivos: [] } }, { r: r('pao') }];
+  const servem = precosPara(refeicoes, { restricoes: [] }, INGREDIENTES, precos);
+  assert.deepEqual(servem.x.esparguete.map((o) => o.preco), [3]);
+  assert.ok(servem.x.pao.length === 2 && !servem.y.esparguete);
+  assert.equal(nomePara('massafolhada', ['gluten', 'lactose']), 'Massa folhada sem glúten e lactose');
+  assert.deepEqual(trocasDe(r('esparguete'), ['gluten', 'ovos']), ['esparguete ou outra massa sem glúten']);
 });
 
 test('só sugere o que se faz com o equipamento escolhido', () => {

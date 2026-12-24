@@ -4,8 +4,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Festa, Surgir } from '../animacoes';
 import { eData, periodo, porExtenso } from '../datas';
 import { useEstado } from '../estado';
-import { INGREDIENTES } from '../ingredientes';
-import { compararCadeias, orcamentoPara } from '../logica';
+import { nomePara } from '../ingredientes';
+import { compararCadeias, cuidadosDe, orcamentoPara } from '../logica';
 import { quemCome } from '../mesa';
 import { REFEICOES } from '../receitas';
 import { useTema } from '../tema';
@@ -16,12 +16,12 @@ export default function Plano() {
   const router = useRouter();
   const { bottom } = useSafeAreaInsets();
   const { de, ate, novo } = useLocalSearchParams<{ de: string; ate: string; novo?: string }>();
-  const { entre, pedido, precos, comprasDe } = useEstado();
+  const { entre, pedido, precosDe, comprasDe } = useEstado();
   if (!eData(de) || !eData(ate)) return <Redirect href="/" />;
 
   const plano = entre(de, ate);
   const receitas = plano.map((v) => v.r).filter((r) => r !== undefined);
-  const [melhor] = compararCadeias(comprasDe(plano), precos);
+  const [melhor] = compararCadeias(comprasDe(plano), precosDe(plano));
   const limite = orcamentoPara(pedido, receitas.length);
 
   return (
@@ -34,7 +34,7 @@ export default function Plano() {
             <Text style={s.texto}>{receitas.length === 1 ? '1 refeição' : `${receitas.length} refeições`}, {melhor.compras.length ? `compras no ${NOME_CADEIA[melhor.cadeia]}` : 'sem compras a fazer'}</Text>
             <Text style={s.preco}>{euros(melhor.total)}</Text>
           </View>
-          {melhor.faltam.length > 0 && <Text style={s.suave}>Nenhuma cadeia tem todos os preços: faltam {melhor.faltam.map((id) => INGREDIENTES[id].nome.toLowerCase()).join(', ')}.</Text>}
+          {melhor.faltam.length > 0 && <Text style={s.suave}>Nenhuma cadeia tem todos os preços: faltam {melhor.faltam.map((id) => nomePara(id, cuidadosDe(plano, pedido)[id]).toLowerCase()).join(', ')}.</Text>}
           {limite !== null && (
             <Text style={melhor.total <= limite ? s.suave : s.erro}>
               {melhor.total <= limite ? `Dentro do orçamento para estas refeições: ${euros(limite)}.` : `Passa ${euros(melhor.total - limite)} do orçamento para estas refeições (${euros(limite)}). Experimente trocar por refeições mais baratas.`}

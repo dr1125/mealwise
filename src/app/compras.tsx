@@ -5,8 +5,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Pulo } from '../animacoes';
 import { eData, periodo } from '../datas';
 import { useEstado } from '../estado';
-import { INGREDIENTES } from '../ingredientes';
-import { compararCadeias, somarRefeicoes } from '../logica';
+import { cuidadosCom, INGREDIENTES, nomePara } from '../ingredientes';
+import { compararCadeias, cuidadosDe, somarRefeicoes } from '../logica';
 import { useTema } from '../tema';
 import { Botao, euros, NOME_CADEIA, quantidade, SEM_PRECOS } from '../ui';
 
@@ -16,7 +16,7 @@ export default function Compras() {
   const { s } = useTema();
   const { bottom } = useSafeAreaInsets();
   const { de, ate } = useLocalSearchParams<{ de: string; ate: string }>();
-  const { entre, pedido, precos, dataPrecos, carrinho, alternarCarrinho, arrumarCompras, comprasDe, mudarPedido } = useEstado();
+  const { entre, pedido, precosDe, dataPrecos, carrinho, alternarCarrinho, arrumarCompras, comprasDe, mudarPedido } = useEstado();
   const [escolhida, setEscolhida] = useState<string | null>(null);
   const refeicoes = eData(de) && eData(ate) ? entre(de, ate) : [];
   const receitas = refeicoes.map((v) => v.r).filter((r) => r !== undefined);
@@ -25,10 +25,12 @@ export default function Compras() {
   const tudo = somarRefeicoes(refeicoes, pedido, INGREDIENTES);
   const quantidades = comprasDe(refeicoes);
   const emCasa = Object.keys(tudo).filter((id) => !(id in quantidades));
-  const cestos = compararCadeias(quantidades, precos);
+  const cestos = compararCadeias(quantidades, precosDe(refeicoes));
+  const cuidados = cuidadosDe(refeicoes, pedido);
+  const especiais = Object.keys(tudo).some((id) => cuidadosCom(id, cuidados[id]).length);
   const cesto = cestos.find((c) => c.cadeia === escolhida) ?? cestos[0];
   const basicos = [...new Set(receitas.flatMap((r) => Object.keys(r.ingredientes)))].filter((id) => !INGREDIENTES[id].produto && id !== 'agua').map((id) => INGREDIENTES[id].nome.toLowerCase());
-  const quanto = (id: string) => `${INGREDIENTES[id].nome}: ${quantidade(quantidades[id], INGREDIENTES[id].unidade)}`;
+  const quanto = (id: string) => `${nomePara(id, cuidados[id])}: ${quantidade(quantidades[id], INGREDIENTES[id].unidade)}`;
 
   const linhas: Linha[] = [
     ...cesto.compras.map((c) => {
@@ -111,14 +113,15 @@ export default function Compras() {
             <Text style={s.suave}>Confirme se chega. Desmarque o que quer comprar.</Text>
             <View style={s.caixas}>
               {emCasa.map((id) => (
-                <Pressable key={id} role="checkbox" aria-checked aria-label={INGREDIENTES[id].nome} onPress={() => mudarPedido({ despensa: pedido.despensa.filter((x) => x !== id) })} style={[s.caixa, s.cartaoAtivo]}>
+                <Pressable key={id} role="checkbox" aria-checked aria-label={nomePara(id, cuidados[id])} onPress={() => mudarPedido({ despensa: pedido.despensa.filter((x) => x !== id) })} style={[s.caixa, s.cartaoAtivo]}>
                   <View style={[s.quadrado, s.quadradoMarcado]}><Text style={s.visto}>✓</Text></View>
-                  <Text style={s.texto}>{INGREDIENTES[id].nome}: {quantidade(tudo[id], INGREDIENTES[id].unidade)}</Text>
+                  <Text style={s.texto}>{nomePara(id, cuidados[id])}: {quantidade(tudo[id], INGREDIENTES[id].unidade)}</Text>
                 </Pressable>
               ))}
             </View>
           </>
         )}
+        {especiais && <Text style={s.suave}>As versões especiais são as que a loja anuncia no nome do produto. Confirme sempre o rótulo.</Text>}
         <Text style={s.suave}>Confirme também se tem: {[...new Set(['sal', 'pimenta', 'azeite', ...basicos])].join(', ')}. Não estão no total.</Text>
       </View>
     </ScrollView>

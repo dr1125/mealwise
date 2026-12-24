@@ -21,7 +21,7 @@ export default function Inicio() {
   const { cor, s } = useTema();
   const router = useRouter();
   const { top } = useSafeAreaInsets();
-  const { respondeu, hoje, entre, precos, recolha, lembretes, comprasDe, mesDe, orcamento } = useEstado();
+  const { respondeu, hoje, entre, precosDe, recolha, lembretes, comprasDe, mesDe, orcamento } = useEstado();
   if (!respondeu) return <Redirect href={{ pathname: '/etapa/[n]', params: { n: '1' } }} />;
 
   const segunda = segundaDe(hoje);
@@ -29,7 +29,7 @@ export default function Inicio() {
   const semana = entre(segunda, domingo);
   const deHoje = semana.filter((v) => v.dia === hoje);
   const porComprar = semana.filter((v) => v.dia >= hoje && v.r);
-  const [melhor] = compararCadeias(comprasDe(porComprar), precos);
+  const [melhor] = compararCadeias(comprasDe(porComprar), precosDe(porComprar));
   const doMes = mesDe(hoje.slice(0, 7)).reduce((t, x) => t + x.total, 0);
   // Também aqui, para quem não liga os avisos ou usa a versão web, que não os envia.
   const descongelar = avisosDe(entre(hoje, somarDias(hoje, 1)), { ...lembretes, descongelar: true, cozinhar: false }, new Date(`${hoje}T00:00:00`));

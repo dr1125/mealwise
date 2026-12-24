@@ -53,6 +53,7 @@ export function Restricoes({ p, mudar }: Campo) {
     <View style={{ gap: 20 }}>
       <Text role="heading" style={s.titulo}>Alergénios</Text>
       <Caixas opcoes={ALERGENIOS} escolhidas={p.restricoes} mudar={(restricoes) => mudar({ restricoes })} />
+      <Text style={s.suave}>«Leite» exclui tudo o que vem do leite, para quem tem alergia. Para a intolerância à lactose, marque só «Lactose», abaixo: aceita leite e queijos sem lactose.</Text>
       <Text role="heading" style={s.titulo}>Outros alimentos</Text>
       <Caixas opcoes={OUTRAS} escolhidas={p.restricoes} mudar={(restricoes) => mudar({ restricoes })} />
     </View>

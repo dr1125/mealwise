@@ -1,10 +1,11 @@
 // Os 14 alergénios de declaração obrigatória na UE.
 export const ALERGENIOS = {
-  gluten: 'Glúten', leite: 'Leite e lactose', ovos: 'Ovos', peixe: 'Peixe', crustaceos: 'Crustáceos', moluscos: 'Moluscos',
+  gluten: 'Glúten', leite: 'Leite', ovos: 'Ovos', peixe: 'Peixe', crustaceos: 'Crustáceos', moluscos: 'Moluscos',
   amendoim: 'Amendoim', frutosrija: 'Frutos de casca rija', soja: 'Soja', sesamo: 'Sésamo', mostarda: 'Mostarda', aipo: 'Aipo',
   tremoco: 'Tremoço', sulfitos: 'Sulfitos',
 } as const;
 export const OUTRAS = {
+  lactose: 'Lactose',
   porco: 'Carne de porco', vaca: 'Carne de vaca', aves: 'Aves', carne: 'Toda a carne', alcool: 'Álcool', milho: 'Milho', tomate: 'Tomate',
   cebola: 'Cebola', alho: 'Alho', leguminosas: 'Leguminosas', cogumelos: 'Cogumelos', citrinos: 'Citrinos', picante: 'Picante',
 } as const;
@@ -19,6 +20,8 @@ export type Ingrediente = {
   nomes: string[];
   /** kg (ou L) de uma unidade ou dente. */
   peso?: number;
+  /** O que a versão sem glúten costuma levar a mais do que a normal. */
+  extrasSemGluten?: Restricao[];
   /** Reconhece o produto na loja. Sem isto é um básico de despensa e não entra no custo. */
   produto?: RegExp;
 };
@@ -39,10 +42,11 @@ export function chave(texto: string): string {
   return uteis.join(' ');
 }
 
+const lista = (tags: string) => (tags.includes('leite') ? `${tags} lactose` : tags).split(' ').filter(Boolean) as Restricao[];
 const novo = (nome: string, unidade: Ingrediente['unidade'], tags: string, nomes: string, produto: RegExp, peso?: number): Ingrediente => ({
-  nome, unidade, tags: (tags ? tags.split(' ') : []) as Restricao[], nomes: nomes.split('|'), produto, peso,
+  nome, unidade, tags: lista(tags), nomes: nomes.split('|'), produto, peso,
 });
-const basico = (nome: string, tags: string, nomes: string): Ingrediente => ({ nome, unidade: 'kg', tags: (tags ? tags.split(' ') : []) as Restricao[], nomes: nomes.split('|') });
+const basico = (nome: string, tags: string, nomes: string): Ingrediente => ({ nome, unidade: 'kg', tags: lista(tags), nomes: nomes.split('|') });
 
 export const INGREDIENTES: Record<string, Ingrediente> = {
   // Legumes
@@ -137,7 +141,7 @@ export const INGREDIENTES: Record<string, Ingrediente> = {
   queijoralado: novo('Queijo ralado', 'kg', 'leite', 'queijo|queijo flamengo|queijo parmesao|parmesao|queijo emmental|queijo pizza', /^queijo(?!.*mozz).*ralado/),
   feta: novo('Queijo feta', 'kg', 'leite', 'queijo feta|feta', /^(queijo )?feta/),
   requeijao: novo('Requeijão', 'kg', 'leite', 'requeijao|requeijao vaca|requeijao ovelha|requeijao ovelha e cabra', /^requeijao/),
-  iogurte: novo('Iogurte natural', 'kg', 'leite', 'iogurte|iogurte grego', /^iogurte.*\bnatural\b(?!.*(lactose|soja|liquido))/, 0.125),
+  iogurte: novo('Iogurte natural', 'kg', 'leite', 'iogurte|iogurte grego', /^iogurte.*\bnatural\b(?!.*(lactose|soja|liquid|acucar))/, 0.125),
   queijocreme: novo('Queijo creme', 'kg', 'leite', 'queijo creme|queijo para barrar|queijo fresco para barrar', /^queijo (creme|para barrar|fresco para barrar|fresco de barrar)(?!.*(lactose|ervas|alho|salmao))/),
   ovos: novo('Ovos', 'un', 'ovos', 'ovo|gema ovo|gema|clara ovo|clara', /^ovos?(?!.*(codorniz|cozid|liquid|chocolate|moles|bio)).*(classe|solo|ar livre|\bm\b|\bl\b)/, 1),
   // Carne
@@ -188,6 +192,21 @@ export const INGREDIENTES: Record<string, Ingrediente> = {
   aipo: basico('Aipo', 'aipo', 'aipo'),
   caldo: basico('Caldo', 'aipo gluten leite soja ovos', 'caldo legume|caldo galinha|caldo carne|cubo caldo legume|cubo caldo galinha|caldo'),
 };
+
+for (const [ids, extras] of [['esparguete', 'milho soja ovos tremoco'], ['farinha pao paoralado massafolhada massafilo cuscuz', 'milho soja ovos tremoco leite sesamo frutosrija']])
+  for (const id of ids.split(' ')) INGREDIENTES[id].extrasSemGluten = lista(extras);
+
+/** O que o ingrediente tem de não levar para estas pessoas: «sem glúten». Só para os que se compram. */
+export const cuidadosCom = (id: string, restricoes: string[]) => (INGREDIENTES[id].produto ? INGREDIENTES[id].tags.filter((t) => restricoes.includes(t)) : []);
+/** «Pão sem glúten» */
+export const nomePara = (id: string, restricoes: string[]) => {
+  const sem = cuidadosCom(id, restricoes).map((t) => RESTRICOES[t].toLowerCase());
+  return INGREDIENTES[id].nome + (sem.length ? ` sem ${sem.join(' e ')}` : '');
+};
+
+/** O que muda na receita para estas pessoas: «pão sem glúten». */
+export const trocasDe = (r: { ingredientes: Record<string, number> }, restricoes: string[]) =>
+  Object.keys(r.ingredientes).filter((id) => cuidadosCom(id, restricoes).length).map((id) => nomePara(id, restricoes).toLowerCase());
 
 const POR_NOME = new Map(Object.entries(INGREDIENTES).flatMap(([id, i]) => i.nomes.filter(Boolean).map((n) => [n, id] as const)));
 

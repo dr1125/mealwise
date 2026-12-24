@@ -2,7 +2,7 @@ import { diaDaSemana, intervalo, segundaDe } from './datas.ts';
 import type { Ingrediente } from './ingredientes.ts';
 import type { Equipamento, Receita, Refeicao } from './receitas.ts';
 
-export type Oferta = { preco: number; tamanho: number | null; url: string };
+export type Oferta = { preco: number; tamanho: number | null; url: string; /** O que a embalagem diz não ter, como «gluten». */ sem?: string[] };
 export type Precos = Record<string, Record<string, Oferta[]>>;
 export type Compra = { id: string; quantidade: number; custo: number; embalagens: number | null; oferta: Oferta };
 export type Cesto = { cadeia: string; total: number; compras: Compra[]; faltam: string[] };
@@ -68,6 +68,29 @@ export const orcamentoPara = (p: Pedido, refeicoes: number) => {
 export const vagasDoPeriodo = (de: string, ate: string, dias: string[], refeicoes: string[]): Vaga[] =>
   intervalo(de, ate).filter((d) => dias.includes(diaDaSemana(d))).flatMap((dia) => refeicoes.map((m) => ({ dia, refeicao: m as Refeicao })));
 
+/** Os produtos deste ingrediente que estas pessoas podem comer. */
+export function ofertasPara(id: string, ofertas: Oferta[] = [], restricoes: string[], ingredientes: Ingredientes): Oferta[] {
+  const { tags, extrasSemGluten = [] } = ingredientes[id];
+  return ofertas.filter(({ sem = [] }) => {
+    // Sem leite também é sem lactose; sem lactose continua a ter leite.
+    const tem = [...tags, ...(sem.includes('gluten') ? extrasSemGluten : [])].filter((t) => !sem.includes(t) && !(t === 'lactose' && sem.includes('leite')));
+    return !tem.some((t) => restricoes.includes(t));
+  });
+}
+
+/** Os cuidados de cada ingrediente, juntando os de todas as refeições que o usam. */
+export function cuidadosDe(refeicoes: { r?: Receita; mesa?: Mesa }[], pedido: Pick<Pedido, 'restricoes'>): Record<string, string[]> {
+  const cuidados: Record<string, string[]> = {};
+  for (const { r, mesa } of refeicoes) for (const id of Object.keys(r?.ingredientes ?? {})) cuidados[id] = [...new Set([...(cuidados[id] ?? []), ...(mesa ?? pedido).restricoes])];
+  return cuidados;
+}
+
+/** Só os preços dos produtos que servem a quem vai comer estas refeições. */
+export function precosPara(refeicoes: { r?: Receita; mesa?: Mesa }[], pedido: Pick<Pedido, 'restricoes'>, ingredientes: Ingredientes, precos: Precos): Precos {
+  const cuidados = Object.entries(cuidadosDe(refeicoes, pedido));
+  return Object.fromEntries(Object.entries(precos).map(([c, itens]) => [c, Object.fromEntries(cuidados.map(([id, x]) => [id, ofertasPara(id, itens[id], x, ingredientes)] as const).filter(([, o]) => o.length))]));
+}
+
 export function comprar(id: string, quantidade: number, ofertas: Oferta[] = []): Compra | null {
   const opcoes = ofertas.map((oferta) => {
     // 3% de folga: não comprar outra embalagem por uns gramas
@@ -127,9 +150,20 @@ export function compararCadeias(quantidades: Record<string, number>, precos: Pre
     .sort((a, b) => a.faltam.length - b.faltam.length || a.total - b.total);
 }
 
+const tagsDaReceita = (r: Receita): string[] => [...(r.tags ?? []), ...(r.tags?.includes('leite') ? ['lactose'] : [])];
 export const restricoesDe = (r: Receita, ingredientes: Ingredientes): string[] => [
-  ...new Set([...Object.keys(r.ingredientes).flatMap((id) => ingredientes[id].tags), ...(r.tags ?? [])]),
+  ...new Set([...Object.keys(r.ingredientes).flatMap((id) => ingredientes[id].tags), ...tagsDaReceita(r)]),
 ];
+
+/** Há uma loja com tudo o que é preciso em versões que estas pessoas podem comer. */
+export function podeComer(r: Receita, restricoes: string[], ingredientes: Ingredientes, precos: Precos): boolean {
+  const proibido = (id: string) => ingredientes[id].tags.some((t) => restricoes.includes(t));
+  const ids = Object.keys(r.ingredientes);
+  if (tagsDaReceita(r).some((t) => restricoes.includes(t)) || ids.some((id) => !ingredientes[id].produto && proibido(id))) return false;
+  // As receitas da própria pessoa não precisam de preço, só de haver com que trocar o que não pode comer.
+  const comprados = ids.filter((id) => ingredientes[id].produto && (!r.minha || proibido(id)));
+  return !comprados.length || Object.values(precos).some((itens) => comprados.every((id) => ofertasPara(id, itens[id], restricoes, ingredientes).length));
+}
 
 export const temEquipamento = (precisa: Equipamento[], equipamento: string[]) => precisa.every((e) => equipamento.includes(e));
 
@@ -139,8 +173,7 @@ export function candidatas(pedido: Pedido, refeicao: Refeicao, receitas: Receita
     (r) =>
       r.refeicoes.includes(refeicao) &&
       r.modos.some((m) => temEquipamento(m.precisa, pedido.equipamento)) &&
-      !restricoesDe(r, ingredientes).some((a) => pedido.restricoes.includes(a)) &&
-      (r.minha || Object.values(precos).some((itens) => Object.keys(r.ingredientes).every((id) => !ingredientes[id].produto || itens[id]))),
+      podeComer(r, pedido.restricoes, ingredientes, precos),
   );
 }
 
@@ -154,7 +187,8 @@ function baralhar<T>(lista: T[], acaso: () => number): T[] {
 }
 
 /** Infinity: nenhuma cadeia tem todos os preços. Custo aproximado de uma dose, só da parte usada de cada embalagem, na cadeia mais barata que tem tudo. */
-export function custoPorDose(r: Receita, ingredientes: Ingredientes, precos: Precos): number {
+export function custoPorDose(r: Receita, ingredientes: Ingredientes, todos: Precos, restricoes: string[] = []): number {
+  const precos = precosPara([{ r }], { restricoes }, ingredientes, todos);
   const usados = Object.entries(r.ingredientes).filter(([id]) => ingredientes[id].produto);
   return Math.min(
     ...Object.values(precos)
@@ -177,7 +211,8 @@ export function planear(vagas: Vaga[], pedido: Pedido, escolhidas: Receita[], in
   }
 
   const limite = orcamentoPara(pedido, plano.length);
-  const custo = (rs: Receita[]) => compararCadeias(semDespensa(somar(rs, doses(pedido), ingredientes), pedido.despensa), precos)[0].total;
+  const servem = precosPara(escolhidas.map((r) => ({ r })), pedido, ingredientes, precos);
+  const custo = (rs: Receita[]) => compararCadeias(semDespensa(somar(rs, doses(pedido), ingredientes), pedido.despensa), servem)[0].total;
   if (limite !== null) {
     let total = custo(plano.map((v) => v.r));
     for (const [i, vaga] of plano.entries()) {
@@ -211,9 +246,10 @@ export function resumoDoMes(plano: (Planeada & { r?: Receita })[], mes: string, 
     const futuras = semDespensa(soma(vs.filter((v) => v.dia >= hoje)), pedido.despensa);
     const quantidades = soma(vs.filter((v) => v.dia < hoje));
     for (const [id, q] of Object.entries(futuras)) quantidades[id] = (quantidades[id] ?? 0) + q;
-    const cestos = compararCadeias(quantidades, precos);
+    const servem = precosPara(vs, pedido, ingredientes, precos);
+    const cestos = compararCadeias(quantidades, servem);
     const completos = cestos.filter((c) => !c.faltam.length);
-    const [semCasa] = compararCadeias(soma(vs), precos);
+    const [semCasa] = compararCadeias(soma(vs), servem);
     return {
       de: dias[0], ate: dias.at(-1)!, refeicoes: vs.length, total: cestos[0].total, cadeia: cestos[0].cadeia, faltam: cestos[0].faltam.length,
       diferenca: completos.length > 1 ? completos.at(-1)!.total - completos[0].total : 0,

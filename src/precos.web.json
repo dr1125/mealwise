@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-24T18:09:55.641Z",
+ "atualizado": "2026-12-24T18:15:33.850Z",
  "cadeias": {
   "auchan": {
    "cebola": [
@@ -747,6 +747,22 @@
      "preco": 0.69,
      "tamanho": 0.5,
      "url": "https://www.auchan.pt/pt/alimentacao/mercearia/arroz-e-massa/esparguete-aletria-e-meadas/esparguete-auchan-500g/3771760.html"
+    },
+    {
+     "preco": 1.69,
+     "tamanho": 0.5,
+     "url": "https://www.auchan.pt/pt/biologicos-e-alternativas/sem-gluten/mercearia-sem-gluten/massas-e-farinhas-sem-gluten/massa-auchan-cotovelos-sem-gluten-500g/2749325.html",
+     "sem": [
+      "gluten"
+     ]
+    },
+    {
+     "preco": 1.69,
+     "tamanho": 0.5,
+     "url": "https://www.auchan.pt/pt/biologicos-e-alternativas/sem-gluten/mercearia-sem-gluten/massas-e-farinhas-sem-gluten/massa-auchan-macarrao-sem-gluten-500g/2749311.html",
+     "sem": [
+      "gluten"
+     ]
     }
    ],
    "cuscuz": [
@@ -878,6 +894,22 @@
      "preco": 0.79,
      "tamanho": 1,
      "url": "https://www.auchan.pt/pt/alimentacao/mercearia/farinha/farinha-trigo/farinha-de-trigo-auchan-com-fermento-1kg/56782.html"
+    },
+    {
+     "preco": 2.22,
+     "tamanho": 0.5,
+     "url": "https://www.auchan.pt/pt/biologicos-e-alternativas/sem-gluten/mercearia-sem-gluten/massas-e-farinhas-sem-gluten/farinha-nacional-sem-gluten-500g/2184789.html",
+     "sem": [
+      "gluten"
+     ]
+    },
+    {
+     "preco": 5.9,
+     "tamanho": 1,
+     "url": "https://www.auchan.pt/pt/biologicos-e-alternativas/sem-gluten/mercearia-sem-gluten/massas-e-farinhas-sem-gluten/farinha-schar-para-pao-mix-b-sem-gluten-1kg/917240.html",
+     "sem": [
+      "gluten"
+     ]
     }
    ],
    "aveia": [
@@ -890,6 +922,22 @@
      "preco": 0.99,
      "tamanho": 0.5,
      "url": "https://www.auchan.pt/pt/alimentacao/mercearia/cereais-e-barras/flocos-cereais/flocos-de-aveia-auchan-finos-e-integrais-500g/3910503.html"
+    },
+    {
+     "preco": 1.98,
+     "tamanho": 0.4,
+     "url": "https://www.auchan.pt/pt/alimentacao/mercearia/cereais-e-barras/flocos-cereais/flocos-cem-porcento-aveia-finos-sem-gluten-400g/2405042.html",
+     "sem": [
+      "gluten"
+     ]
+    },
+    {
+     "preco": 1.98,
+     "tamanho": 0.4,
+     "url": "https://www.auchan.pt/pt/alimentacao/mercearia/cereais-e-barras/flocos-cereais/flocos-cem-porcento-aveia-grossos-sem-gluten-400g/2447182.html",
+     "sem": [
+      "gluten"
+     ]
     }
    ],
    "amidomilho": [
@@ -924,6 +972,38 @@
      "preco": 1.15,
      "tamanho": 0.599,
      "url": "https://www.auchan.pt/pt/alimentacao/mercearia/tostas-e-pao-embalado/pao-embalado/pao-de-forma-auchan-trigo-integral-600-g/3963430.html"
+    },
+    {
+     "preco": 4.09,
+     "tamanho": 0.5,
+     "url": "https://www.auchan.pt/pt/congelados/padaria-e-pastelaria/padaria-e-pao-de-queijo/pao-garcia-forma-cereais-sem-gluten-500g/3075949.html",
+     "sem": [
+      "gluten"
+     ]
+    },
+    {
+     "preco": 4.09,
+     "tamanho": 0.5,
+     "url": "https://www.auchan.pt/pt/congelados/padaria-e-pastelaria/padaria-e-pao-de-queijo/pao-garcia-forma-branco-sem-gluten-500g/3075964.html",
+     "sem": [
+      "gluten"
+     ]
+    },
+    {
+     "preco": 2.49,
+     "tamanho": 0.3,
+     "url": "https://www.auchan.pt/pt/alimentacao/mercearia/tostas-e-pao-embalado/pao-embalado/pao-auchan-forma-sem-gluten-300g/3241708.html",
+     "sem": [
+      "gluten"
+     ]
+    },
+    {
+     "preco": 3.17,
+     "tamanho": 0.3,
+     "url": "https://www.auchan.pt/pt/alimentacao/mercearia/tostas-e-pao-embalado/pao-embalado/pao-auchan-forma-multicereais-sem-gluten-300g/3241718.html",
+     "sem": [
+      "gluten"
+     ]
     }
    ],
    "paoralado": [
@@ -943,6 +1023,23 @@
      "preco": 1.09,
      "tamanho": 0.23,
      "url": "https://www.auchan.pt/pt/produtos-frescos/gastronomia/massas-culinarias/massa-folhada-retangular-auchan-230-g/2986543.html"
+    },
+    {
+     "preco": 3.29,
+     "tamanho": 0.28,
+     "url": "https://www.auchan.pt/pt/produtos-frescos/gastronomia/massas-culinarias/massa-folhada-sem-gluten-e-lactose-pasta-do-dia280g/2206842.html",
+     "sem": [
+      "gluten",
+      "lactose"
+     ]
+    },
+    {
+     "preco": 2.59,
+     "tamanho": 0.28,
+     "url": "https://www.auchan.pt/pt/produtos-frescos/gastronomia/massas-culinarias/massa-folhada-sem-gluten-auchan-280g/3352986.html",
+     "sem": [
+      "gluten"
+     ]
     }
    ],
    "massafilo": [
@@ -1106,6 +1203,22 @@
    ],
    "leite": [
     {
+     "preco": 1.07,
+     "tamanho": 1,
+     "url": "https://www.auchan.pt/pt/alimentacao/produtos-lacteos/sem-lactose/leite-sem-lactose/leite-uht-sem-lactose-auchan-meio-gordo-1l/3998315.html",
+     "sem": [
+      "lactose"
+     ]
+    },
+    {
+     "preco": 1.08,
+     "tamanho": 1,
+     "url": "https://www.auchan.pt/pt/alimentacao/produtos-lacteos/sem-lactose/leite-sem-lactose/leite-sem-lactose-gresso-meio-gordo-1l/3523363.html",
+     "sem": [
+      "lactose"
+     ]
+    },
+    {
      "preco": 0.85,
      "tamanho": 1,
      "url": "https://www.auchan.pt/pt/alimentacao/produtos-lacteos/leites/leite-uht/leite-uht-auchan-meio-gordo-1l/3010403.html"
@@ -1120,6 +1233,22 @@
     {
      "preco": 0.79,
      "tamanho": 0.2,
+     "url": "https://www.auchan.pt/pt/alimentacao/produtos-lacteos/natas-bechamel-e-chantilly/natas/nata-uht-auchan-para-culinaria-sem-lactose-200ml/2945855.html",
+     "sem": [
+      "lactose"
+     ]
+    },
+    {
+     "preco": 1.09,
+     "tamanho": 0.2,
+     "url": "https://www.auchan.pt/pt/alimentacao/produtos-lacteos/natas-bechamel-e-chantilly/natas/nata-mimosa-uht-cremosa-sem-lactose-200ml/2654882.html",
+     "sem": [
+      "lactose"
+     ]
+    },
+    {
+     "preco": 0.79,
+     "tamanho": 0.2,
      "url": "https://www.auchan.pt/pt/alimentacao/produtos-lacteos/natas-bechamel-e-chantilly/natas/natas-uht-auchan-para-culinaria--50-de-gordura-200ml/3290450.html"
     },
     {
@@ -1129,6 +1258,22 @@
     }
    ],
    "manteiga": [
+    {
+     "preco": 2.74,
+     "tamanho": 0.25,
+     "url": "https://www.auchan.pt/pt/alimentacao/produtos-lacteos/sem-lactose/manteiga-e-cremes-sem-lactose/manteiga-mimosa-sem-lactose-250g/3396302.html",
+     "sem": [
+      "lactose"
+     ]
+    },
+    {
+     "preco": 1.88,
+     "tamanho": 0.125,
+     "url": "https://www.auchan.pt/pt/alimentacao/produtos-lacteos/manteiga-cremes-e-margarina/manteiga/manteiga-primor-light-0-lactose-125g/2550457.html",
+     "sem": [
+      "lactose"
+     ]
+    },
     {
      "preco": 1.99,
      "tamanho": 0.25,
@@ -1165,6 +1310,14 @@
      "preco": 1.49,
      "tamanho": 0.15,
      "url": "https://www.auchan.pt/pt/produtos-frescos/queijaria/queijo-ralado-e-para-culinaria/queijo-mozzarella-auchan-ralado-light-150-g/2202607.html"
+    },
+    {
+     "preco": 2.59,
+     "tamanho": 0.15,
+     "url": "https://www.auchan.pt/pt/produtos-frescos/queijaria/queijo-sem-lactose/queijo-ralado-hochland-mozzarella-sem-lactose-150g/3486827.html",
+     "sem": [
+      "lactose"
+     ]
     }
    ],
    "queijoralado": [
@@ -1177,6 +1330,14 @@
      "preco": 1.49,
      "tamanho": 0.2,
      "url": "https://www.auchan.pt/pt/produtos-frescos/queijaria/queijo-ralado-e-para-culinaria/queijo-flamengo-auchan-ralado-200g/3285001.html"
+    },
+    {
+     "preco": 1.99,
+     "tamanho": 0.15,
+     "url": "https://www.auchan.pt/pt/produtos-frescos/queijaria/queijo-sem-lactose/queijo-flamengo-auchan-ralado-sem-lactose-150/3365570.html",
+     "sem": [
+      "lactose"
+     ]
     }
    ],
    "feta": [
@@ -1199,6 +1360,30 @@
     }
    ],
    "iogurte": [
+    {
+     "preco": 1.28,
+     "tamanho": 0.5,
+     "url": "https://www.auchan.pt/pt/alimentacao/produtos-lacteos/sem-lactose/iogurte-sem-lactose/iogurte-natural-magro-auchan-sem-lactose-4x125g/3921275.html",
+     "sem": [
+      "lactose"
+     ]
+    },
+    {
+     "preco": 3.99,
+     "tamanho": 1,
+     "url": "https://www.auchan.pt/pt/alimentacao/produtos-lacteos/sem-lactose/iogurte-sem-lactose/iogurte-sem-lactose-mimosa-natural-1-kg/4011004.html",
+     "sem": [
+      "lactose"
+     ]
+    },
+    {
+     "preco": 1.65,
+     "tamanho": 0.15,
+     "url": "https://www.auchan.pt/pt/alimentacao/produtos-lacteos/iogurtes/cremosos-gregos/iogurte-mevgal-sem-lactose-grego-natural-2-150g/2222439.html",
+     "sem": [
+      "lactose"
+     ]
+    },
     {
      "preco": 1.39,
      "tamanho": 1,
@@ -1225,6 +1410,22 @@
      "preco": 1.88,
      "tamanho": 0.125,
      "url": "https://www.auchan.pt/pt/produtos-frescos/queijaria/queijo-para-barrar/queijo-creme-classico-president-125g/822065.html"
+    },
+    {
+     "preco": 1.49,
+     "tamanho": 0.2,
+     "url": "https://www.auchan.pt/pt/produtos-frescos/queijaria/queijo-sem-lactose/queijo-fresco-auchan-para-barrar-sem-lactose-200-g/3771233.html",
+     "sem": [
+      "lactose"
+     ]
+    },
+    {
+     "preco": 2.49,
+     "tamanho": 0.15,
+     "url": "https://www.auchan.pt/pt/produtos-frescos/queijaria/queijo-sem-lactose/queijo-philadelphia-sem-lactose-150-g/2224597.html",
+     "sem": [
+      "lactose"
+     ]
     }
    ],
    "ovos": [
@@ -1601,13 +1802,6 @@
      "url": "https://www.aldi.pt/produto-detalhe/couve-portuguesa-61670000.html"
     }
    ],
-   "feijaoverde": [
-    {
-     "preco": 3.99,
-     "tamanho": 1,
-     "url": "https://www.aldi.pt/produto-detalhe/feijao-verde-62020000.html"
-    }
-   ],
    "laranja": [
     {
      "preco": 1.29,
@@ -1648,6 +1842,19 @@
      "preco": 0.89,
      "tamanho": 1,
      "url": "https://www.aldi.pt/produto-detalhe/leite-meio-gordo-6170000.html"
+    },
+    {
+     "preco": 1,
+     "tamanho": 1,
+     "url": "https://www.aldi.pt/produto-detalhe/leite-meio-gordo-6630000.html"
+    },
+    {
+     "preco": 1.14,
+     "tamanho": 1,
+     "url": "https://www.aldi.pt/produto-detalhe/leite-meio-gordo-sem-lactose-36110001.html",
+     "sem": [
+      "lactose"
+     ]
     }
    ],
    "manteiga": [
