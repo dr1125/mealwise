@@ -1,0 +1,45 @@
+# Todos os dias: recolhe os preços, gera a versão web e publica-a no GitHub Pages.
+name: Versão web
+on:
+  schedule:
+    - cron: '23 5 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency: web
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: github-pages
+      url: ${{ steps.pagina.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: node scripts/atualizar-precos.mjs --web
+        # Um dia sem preços novos não impede de publicar a app.
+        continue-on-error: true
+      - name: Guardar os preços
+        run: |
+          git diff --quiet src/precos.web.json && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Preços de hoje' src/precos.web.json
+          git push
+      - run: npm ci
+      - run: node scripts/web.mjs
+        env:
+          BASE_URL: /${{ github.event.repository.name }}
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+      - id: pagina
+        uses: actions/deploy-pages@v5

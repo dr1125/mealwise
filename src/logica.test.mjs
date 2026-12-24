@@ -1,0 +1,267 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import test from 'node:test';
+import { avisosDe, mudarHora, temposDe } from './avisos.ts';
+import { GRUPOS, INGREDIENTES, reconhecer, RESTRICOES } from './ingredientes.ts';
+import { candidatas, chaveVaga, comprar, cumpreCasa, emFalta, juntarNaAgenda, lerMesa, mesaPropria, resumoDoMes, somarRefeicoes, semDespensa, compararCadeias, custoPorDose, doses, lerOrcamento, orcamentoPara, planear, restricoesDe, somar, vagasDoPeriodo } from './logica.ts';
+import { diaDaSemana, eData, intervalo, mudarMes, periodo, segundaDe, semanasDoMes, somarDias } from './datas.ts';
+import { fotoDe } from './fotos.ts';
+import { cumpreTodos, fiavel, kcalDe, nutricao, OBJETIVOS, objetivosDe, TABELA } from './nutricao.ts';
+import { EQUIPAMENTO, RECEITAS } from './receitas.ts';
+import { associar, lerAldi, lerAuchan, lerIngrediente, lerPingoDoce, lerReceita } from './recolha.ts';
+
+const { cadeias } = JSON.parse(readFileSync(new URL('./precos.json', import.meta.url), 'utf8'));
+const DIAS = ['seg', 'ter', 'qua', 'qui', 'sex', 'sab', 'dom'];
+const pedido = { adultos: 2, criancas: 1, restricoes: [], despensa: [], casa: 'todas', equipamento: Object.keys(EQUIPAMENTO), dias: DIAS, refeicoes: ['pequenoalmoco', 'almoco', 'lanche', 'jantar'], orcamento: '' };
+const acaso = () => { let s = 7; return () => (s = (s * 16807) % 2147483647) / 2147483647; };
+const semana = (p) => vagasDoPeriodo('2026-12-28', '2027-01-03', p.dias, p.refeicoes); // de segunda a domingo
+const planearSemana = (p, escolhidas) => planear(semana(p), p, escolhidas, INGREDIENTES, cadeias, acaso());
+const plano = (p) => planearSemana({ ...pedido, ...p }, RECEITAS);
+const receita = (id) => RECEITAS.find((r) => r.id === id);
+const custo = (vagas) => compararCadeias(somar(vagas.map((v) => receita(v.receita)), doses(pedido), INGREDIENTES), cadeias)[0];
+
+test('compra embalagens inteiras, ou ao peso, e escolhe a mais barata para a quantidade', () => {
+  const avulso = { preco: 1.5, tamanho: null, url: '' };
+  const saco = { preco: 2, tamanho: 2, url: '' };
+  assert.equal(comprar('x', 0.2, [saco, avulso]).custo, 0.3);
+  assert.equal(comprar('x', 1.8, [saco, avulso]).custo, 2);
+  assert.equal(comprar('x', 2.5, [saco]).embalagens, 2);
+  assert.equal(comprar('x', 12, [{ preco: 3, tamanho: 11.96, url: '' }]).embalagens, 1);
+  assert.equal(comprar('x', 1, undefined), null);
+});
+
+test('nenhuma refeição planeada tem algo que a pessoa não pode comer', () => {
+  for (const x of Object.keys(RESTRICOES))
+    for (const v of plano({ restricoes: [x] })) assert.ok(!restricoesDe(receita(v.receita), INGREDIENTES).includes(x), `${v.receita} tem ${x}`);
+  const ids = (restricoes) => candidatas({ ...pedido, restricoes }, 'jantar', RECEITAS, INGREDIENTES, cadeias).map((r) => r.id);
+  assert.ok(ids([]).includes('bifanas-arroz'));
+  assert.ok(!ids(['porco']).includes('bifanas-arroz') && ids(['porco']).includes('bolonhesa'));
+  assert.ok(!ids(['carne']).some((id) => /frango|bifanas|^bolonhesa$/.test(id)));
+});
+
+test('só sugere o que se faz com o equipamento escolhido', () => {
+  const ids = (equipamento) => candidatas({ ...pedido, equipamento }, 'jantar', RECEITAS, INGREDIENTES, cadeias).map((r) => r.id);
+  assert.ok(ids(['airfryer']).includes('frango-assado') && !ids(['airfryer']).includes('esparguete-atum'));
+  assert.deepEqual(ids(['varinha']), ['gaspacho']);
+});
+
+test('o plano preenche os dias e refeições pedidos, cada uma do tipo certo e sem repetir à toa', () => {
+  const v = plano({ dias: ['seg', 'sab'], refeicoes: ['almoco', 'jantar'] });
+  assert.deepEqual(v.map((x) => x.dia + x.refeicao), ['2026-12-28almoco', '2026-12-28jantar', '2027-01-02almoco', '2027-01-02jantar']);
+  assert.equal(new Set(v.map((x) => x.receita)).size, 4);
+  for (const x of plano({})) assert.ok(receita(x.receita).refeicoes.includes(x.refeicao));
+});
+
+test('a semana só usa as refeições escolhidas, e todas entram se couberem', () => {
+  const escolhidas = ['tortilha', 'bolonhesa', 'caril-grao'].map(receita);
+  const p = { ...pedido, dias: ['seg', 'ter'], refeicoes: ['almoco', 'jantar'] };
+  for (const orcamento of ['', '1']) {
+    const ids = planearSemana({ ...p, orcamento }, escolhidas).map((v) => v.receita);
+    assert.deepEqual([...new Set(ids)].sort(), ['bolonhesa', 'caril-grao', 'tortilha']);
+  }
+  const semPequenoAlmoco = planearSemana({ ...p, refeicoes: ['pequenoalmoco', 'jantar'] }, escolhidas);
+  assert.deepEqual(semPequenoAlmoco.map((v) => v.refeicao), ['jantar', 'jantar']); // sem escolha, o lugar fica por planear
+  assert.ok(planearSemana({ ...p, restricoes: ['vaca'] }, escolhidas).every((v) => v.receita !== 'bolonhesa'));
+});
+
+test('com poucas escolhidas, o mesmo prato não calha sempre na mesma refeição', () => {
+  const v = planearSemana({ ...pedido, refeicoes: ['almoco', 'jantar'] }, ['tortilha', 'bolonhesa'].map(receita));
+  assert.equal(new Set(v.filter((x) => x.refeicao === 'almoco').map((x) => x.receita)).size, 2);
+  for (const dia of new Set(v.map((x) => x.dia))) assert.equal(new Set(v.filter((x) => x.dia === dia).map((x) => x.receita)).size, 2);
+});
+
+test('o orçamento mensal baixa o custo da semana', () => {
+  const livre = custo(plano({})).total;
+  const alvo = livre * 0.93;
+  const p = { orcamento: String((alvo * 52) / 12) };
+  assert.ok(Math.abs(orcamentoPara({ ...pedido, ...p }, 28) - alvo) < 0.01);
+  assert.ok(custo(plano(p)).total <= alvo);
+  assert.ok(custo(plano({ orcamento: '1' })).total < livre); // impossível: aproxima-se o mais que consegue
+});
+
+test('datas: meses, anos bissextos, mudança da hora e fim do ano', () => {
+  assert.equal(somarDias('2026-12-31', 1), '2027-01-01');
+  assert.equal(somarDias('2028-02-28', 1), '2028-02-29');
+  assert.equal(intervalo('2027-03-20', '2027-04-05').length, 17); // muda a hora a 28 de março
+  assert.equal(diaDaSemana('2026-12-24'), 'qui');
+  assert.equal(segundaDe('2026-12-27'), '2026-12-21');
+  assert.equal(segundaDe('2026-12-28'), '2026-12-28');
+  assert.equal(mudarMes('2026-12', 1), '2027-01');
+  assert.equal(mudarMes('2027-01', -1), '2026-12');
+  assert.ok(eData('2026-12-24') && !eData('2026-02-30') && !eData('x') && !eData(undefined));
+  assert.equal(periodo('2026-12-28', '2027-01-03'), '28 de dezembro a 3 de janeiro');
+  for (const mes of ['2026-12', '2027-01', '2027-02', '2028-02']) {
+    const semanas = semanasDoMes(mes);
+    assert.ok(semanas.every((x) => x.length === 7) && semanas.every((x) => x.some(Boolean)));
+    assert.deepEqual(semanas.flat().filter(Boolean), intervalo(`${mes}-01`, somarDias(`${mudarMes(mes, 1)}-01`, -1)));
+  }
+});
+
+test('um período só tem os dias da semana e as refeições pedidos', () => {
+  const v = vagasDoPeriodo('2026-12-24', '2027-01-02', ['sab', 'dom'], ['jantar']);
+  assert.deepEqual(v.map((x) => x.dia), ['2026-12-26', '2026-12-27', '2027-01-02']);
+  assert.ok(Math.abs(orcamentoPara({ ...pedido, orcamento: '520', dias: ['sab', 'dom'], refeicoes: ['jantar'] }, 1) - 60) < 0.01);
+});
+
+test('custo por dose: só a parte usada, na cadeia mais barata que tem tudo', () => {
+  const o = (preco, tamanho) => [{ preco, tamanho, url: '' }];
+  const r = { ingredientes: { arroz: 0.1, sal: 0, ovos: 2 } };
+  assert.equal(custoPorDose(r, INGREDIENTES, { a: { arroz: o(1, 1), ovos: o(3, 12) }, b: { arroz: o(0.1, 1) } }), 0.6);
+});
+
+test('uma cadeia com preços em falta nunca aparece como a mais barata', () => {
+  const cestos = compararCadeias({ cebola: 1 }, { vazia: {}, ...cadeias });
+  assert.equal(cestos[0].faltam.length, 0);
+  assert.equal(cestos.at(-1).cadeia, 'vazia');
+});
+
+test('doses e orçamento', () => {
+  assert.equal(doses(pedido), 2.5);
+  assert.equal(lerOrcamento('12,50'), 12.5);
+  assert.equal(lerOrcamento(' '), null);
+  assert.ok(Number.isNaN(lerOrcamento('abc')) && Number.isNaN(lerOrcamento('-3')));
+});
+
+test('as receitas próprias só usam ingredientes conhecidos e têm preço em alguma cadeia', () => {
+  for (const r of RECEITAS) {
+    for (const id of Object.keys(r.ingredientes)) assert.ok(INGREDIENTES[id], `${r.id}: ${id}`);
+    assert.ok(compararCadeias(somar([r], 2, INGREDIENTES), cadeias)[0].faltam.length === 0, `${r.id} sem preço completo`);
+  }
+});
+
+test('reconhece ingredientes sem confundir os que mudam as intolerâncias', () => {
+  assert.equal(reconhecer('cebola-roxa picada Pingo Doce'), 'cebola');
+  assert.equal(reconhecer('leite de coco'), 'leitecoco');
+  assert.equal(reconhecer('ovo M (gema)'), 'ovos');
+  for (const x of ['massa sem glúten', 'leite sem lactose', 'manteiga de amendoim', 'manteiga ou margarina', 'bebida de amêndoa', 'molho pesto']) assert.equal(reconhecer(x), null, x);
+});
+
+test('lê quantidades', () => {
+  const q = (t) => lerIngrediente(t)?.quantidade.toFixed(3);
+  assert.equal(q('2 unid. (300 g) cenoura'), '0.300');
+  assert.equal(q('1 e ½ unid. pepino'), '0.375');
+  assert.equal(q('2 dente alho'), '0.010');
+  assert.equal(q('1,5 dl natas'), '0.150');
+  assert.equal(q('3 unid. ovo M'), '3.000');
+  assert.equal(lerIngrediente('1 emb. cebola'), null);
+});
+
+test('lê preços das páginas, incluindo acentos, granel e artigos à unidade', () => {
+  const auchan = (nome, preco, url, medida) => `<div class="product" data-pid="1"><div data-gtm="{&quot;name&quot;:&quot;${nome}&quot;,&quot;id&quot;:&quot;1&quot;,&quot;price&quot;:&quot;${preco}&quot;}"><a href="/pt/x/${url}/1.html"><span class="auc-measures--price-per-unit">${medida}</span>`;
+  const itens = associar(lerAuchan(auchan('BR&amp;Oacute;COLOS KG', '2.99', 'brocolos-kg', '1.64 &euro;/un') + auchan('MANJERICAO VASO', '1.79', 'manjericao-vaso', '1.79 &euro;/Un')));
+  assert.deepEqual(itens.brocolos, [{ preco: 2.99, tamanho: null, url: 'https://www.auchan.pt/pt/x/brocolos-kg/1.html' }]);
+  assert.equal(itens.manjericao, undefined);
+  const pd = lerPingoDoce(`<div class="product-tile-pd" data-gtm-info='{&quot;value&quot;:1.19,&quot;items&quot;:[{&quot;item_name&quot;:&quot;Arroz Agulha&quot;,&quot;x&quot;:1}]}'><a href="/home/produtos/a-1.html"><div class="product-unit"> 1 Kg | 1,19 €/Kg </div>`);
+  assert.equal(associar(pd).arroz[0].tamanho, 1);
+  const aldi = (t) => lerAldi(`<p>Página inicial Produto ${t} ALDI Newsletter</p>{"price":2.89}`, 'u');
+  assert.equal(aldi('Cebola 21.12 - 27.12 Cebola 2.89 Embalagem - 3000 g kg = 0.96')[0].tamanho, 3);
+  assert.deepEqual(aldi('Cebola Promoção de 28.12 Cebola 2.89 - 3000 g'), []);
+});
+
+test('receitas recolhidas: rejeita ingredientes desconhecidos e deteta alergénios escondidos nos passos', () => {
+  const pagina = (ingredientes, passos) => `<script type="application/ld+json">${JSON.stringify({ '@type': 'Recipe', name: 'Arroz de frango', recipeYield: 4, recipeCategory: 'Carne', prepTime: 'PT30M', recipeIngredient: ingredientes, recipeInstructions: [{ text: passos }] })}</script>`;
+  const base = ['400 g peito de frango', '300 g arroz agulha', '1 q.b. sal'];
+  const r = lerReceita(pagina(base, 'Unte com manteiga e leve ao forno. Triture o molho.'), 'https://x/receitas/arroz-de-frango/');
+  assert.equal(r.ingredientes.frango, 0.1);
+  assert.ok(r.tags.includes('leite'));
+  assert.deepEqual(r.modos.map((m) => m.precisa.join()), ['forno,varinha', 'forno,liquidificadora', 'forno,robo']);
+  assert.equal(lerReceita(pagina([...base, '20 g ingrediente misterioso'], 'Coza no tacho.'), 'https://x/receitas/a/'), null);
+});
+
+test('as fotografias das receitas da app têm crédito; das recolhidas só se aceita a do próprio site', () => {
+  for (const r of RECEITAS) {
+    const f = fotoDe(r);
+    if (f) assert.ok(f.url.startsWith('https://upload.wikimedia.org/') && f.pagina.startsWith('https://commons.wikimedia.org/') && /CC|domínio público/.test(f.credito), r.id);
+  }
+  assert.equal(fotoDe({ id: 'x', url: 'https://p/r' }), null);
+  assert.equal(fotoDe({ id: 'x', url: 'https://p/r', foto: 'https://p/f.jpg' }).pagina, 'https://p/r');
+});
+
+test('todos os ingredientes à venda têm valores nutricionais coerentes', () => {
+  for (const [id, i] of Object.entries(INGREDIENTES)) assert.ok(!i.produto || TABELA[id], id);
+  // Proteína e hidratos dão 4 kcal por grama, a gordura 9 e a fibra 2.
+  for (const [id, [kcal, p, g, h, f]] of Object.entries(TABELA)) assert.ok(Math.abs(p * 4 + g * 9 + h * 4 + f * 2 - kcal) <= Math.max(10, kcal * 0.12), `${id}: ${kcal} e não ${p * 4 + g * 9 + h * 4 + f * 2}`);
+});
+
+test('cada objetivo tem ideias para as refeições principais e para as leves', () => {
+  for (const o of Object.keys(OBJETIVOS))
+    for (const m of ['almoco', 'lanche']) assert.ok(RECEITAS.filter((r) => r.refeicoes.includes(m) && cumpreTodos(r, [o])).length >= 2, `${o}, ${m}`);
+});
+
+test('sem objetivos tudo serve; com vários, só o que cumpre todos', () => {
+  assert.ok(RECEITAS.every((r) => cumpreTodos(r, [])));
+  const frango = receita('frango-grelhado');
+  assert.ok(cumpreTodos(frango, ['proteina', 'musculo', 'poucagordura']) && !cumpreTodos(frango, ['proteina', 'poucoshidratos']));
+});
+
+test('uma receita recolhida só conta para objetivos se bater certo com as calorias publicadas', () => {
+  const r = { ...receita('frango-grelhado'), url: 'x' };
+  const kcal = nutricao(r).kcal;
+  assert.ok(!fiavel(r) && objetivosDe(r).length === 0);
+  assert.ok(fiavel({ ...r, kcal: kcal * 1.1 }) && !fiavel({ ...r, kcal: kcal * 2 }));
+  assert.equal(kcalDe({ ...r, kcal: 480 }), 480);
+});
+
+test('a despensa decide que receitas aparecem e o que se compra', () => {
+  const r = receita('omelete');
+  const ids = Object.keys(r.ingredientes).filter((id) => INGREDIENTES[id].produto);
+  assert.equal(emFalta(r, ids, INGREDIENTES).length, 0);
+  assert.equal(emFalta({ ...r, outros: ['alheira'] }, ids, INGREDIENTES).join(), 'alheira');
+  assert.ok(cumpreCasa(r, { despensa: ids, casa: 'so' }, INGREDIENTES) && !cumpreCasa(r, { despensa: ids.slice(1), casa: 'so' }, INGREDIENTES));
+  assert.ok(cumpreCasa(r, { despensa: ids.slice(1), casa: 'quase' }, INGREDIENTES) && cumpreCasa(r, { despensa: [], casa: 'todas' }, INGREDIENTES));
+  assert.deepEqual(semDespensa({ arroz: 1, ovos: 6 }, ['arroz']), { ovos: 6 });
+  const arrumados = Object.values(GRUPOS).flat();
+  assert.deepEqual([...arrumados].sort(), Object.keys(INGREDIENTES).filter((id) => INGREDIENTES[id].produto).sort());
+});
+
+test('as sobras saem da agenda quando a refeição de origem muda ou desaparece', () => {
+  const origem = { dia: '2026-12-28', refeicao: 'jantar', receita: 'a' };
+  const sobra = { dia: '2026-12-29', refeicao: 'almoco', receita: 'a', sobraDe: chaveVaga(origem) };
+  const agenda = juntarNaAgenda([origem], [sobra]);
+  assert.equal(agenda.length, 2);
+  assert.deepEqual(juntarNaAgenda(agenda, [{ ...origem, receita: 'b' }]).map((v) => v.receita), ['b']);
+  assert.equal(juntarNaAgenda([sobra], []).length, 0);
+  assert.equal(juntarNaAgenda(agenda, [{ ...sobra, receita: 'c', sobraDe: undefined }]).length, 2);
+});
+
+test('os lembretes chegam a tempo de descongelar e de cozinhar', () => {
+  const l = { descongelar: true, cozinhar: true, almoco: '13:00', jantar: '20:00' };
+  const r = receita('frango-grelhado'); // 30 minutos
+  const v = { dia: '2026-12-28', refeicao: 'jantar', receita: r.id, r };
+  const hora = (a) => a.map((x) => `${x.quando.getDate()} ${x.quando.getHours()}:${x.quando.getMinutes()}`);
+  assert.deepEqual(hora(avisosDe([v], l, new Date('2026-12-27T10:00:00'))), ['27 20:0', '28 19:30']);
+  assert.deepEqual(hora(avisosDe([v], l, new Date('2026-12-27T21:00:00'))), ['28 19:30']);
+  assert.deepEqual(hora(avisosDe([{ ...v, sobraDe: 'x' }], l, new Date('2026-12-27T10:00:00'))), ['28 19:45']);
+  assert.equal(avisosDe([v, { ...v, r: undefined }], { ...l, descongelar: false, cozinhar: false }, new Date(0)).length, 0);
+  assert.equal(mudarHora('13:00', -30), '12:30');
+  assert.equal(mudarHora('23:30', 30), '23:30');
+});
+
+test('os temporizadores leem os minutos dos passos, e não as temperaturas', () => {
+  assert.deepEqual(temposDe('Asse a 200 °C durante 15 minutos e vire. Mais 10 a 12 min.'), [15, 10]);
+  assert.deepEqual(temposDe('Deixe 1 hora no frigorífico.'), [60]);
+  assert.deepEqual(temposDe('Junte 200 g de arroz a 74 °C.'), []);
+});
+
+test('o resumo do mês soma as semanas e desconta o que há em casa só daqui para a frente', () => {
+  const r = receita('frango-grelhado');
+  const v = (dia) => ({ dia, refeicao: 'jantar', receita: r.id, r });
+  const plano = [v('2026-12-01'), v('2026-12-29'), v('2026-12-30'), v('2027-01-02')];
+  const sem = resumoDoMes(plano, '2026-12', '2026-12-24', pedido, INGREDIENTES, cadeias);
+  assert.deepEqual(sem.map((s) => [s.de, s.ate, s.refeicoes]), [['2026-12-01', '2026-12-01', 1], ['2026-12-29', '2026-12-30', 2]]);
+  const com = resumoDoMes(plano, '2026-12', '2026-12-24', { ...pedido, despensa: ['arroz', 'frango'] }, INGREDIENTES, cadeias);
+  assert.equal(com[0].total, sem[0].total);
+  assert.ok(com[1].total < sem[1].total && com[1].casa > 0 && sem[1].casa === 0);
+});
+
+test('cada refeição conta com quem lá come, e sem mudanças segue as definições', () => {
+  const p = { ...pedido, objetivos: [], restricoes: ['leite', 'gluten'] };
+  assert.equal(mesaPropria({ adultos: 2, criancas: 1, restricoes: ['gluten', 'leite'], objetivos: [] }, p), undefined);
+  const festa = { adultos: 6, criancas: 0, restricoes: ['leite'], objetivos: [] };
+  assert.deepEqual(mesaPropria(festa, p), festa);
+  assert.deepEqual(lerMesa(JSON.stringify(festa)), festa);
+  for (const mau of [undefined, '', 'x', '3', '{}', JSON.stringify({ ...festa, adultos: 0 }), JSON.stringify({ ...festa, adultos: -1 }), JSON.stringify({ ...festa, restricoes: 'leite' })]) assert.equal(lerMesa(mau), undefined);
+  const r = receita('frango-grelhado');
+  const [id, dose] = Object.entries(r.ingredientes).find(([i]) => INGREDIENTES[i].produto);
+  assert.ok(Math.abs(somarRefeicoes([{ r }, { r, mesa: festa }, { r: undefined }], p, INGREDIENTES)[id] - dose * 8.5) < 1e-9);
+});

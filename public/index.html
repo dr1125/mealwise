@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="MealWise" />
+    <title>MealWise</title>
+    <link rel="manifest" href="__BASE__/manifest.json" />
+    <link rel="apple-touch-icon" href="__BASE__/icone-180.png" />
+    <style>
+      html, body { height: 100%; background: #fbf4e6; }
+      @media (prefers-color-scheme: dark) { html, body { background: #1a1612; } }
+      body { overflow: hidden; margin: 0; }
+      #root { display: flex; height: 100%; flex: 1; }
+    </style>
+    <script>navigator.serviceWorker?.register('__BASE__/sw.js').catch(() => {});</script>
+  </head>
+  <body>
+    <noscript>Ative o JavaScript para usar o MealWise.</noscript>
+    <div id="root"></div>
+  </body>
+</html>
