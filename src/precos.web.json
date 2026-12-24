@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-24T18:15:33.850Z",
+ "atualizado": "2026-12-24T18:17:27.683Z",
  "cadeias": {
   "auchan": {
    "cebola": [
@@ -1402,16 +1402,6 @@
    ],
    "queijocreme": [
     {
-     "preco": 1.69,
-     "tamanho": 0.125,
-     "url": "https://www.auchan.pt/pt/produtos-frescos/queijaria/queijo-para-barrar/queijo-para-barrar-fresquinho-natural-125g/1169000.html"
-    },
-    {
-     "preco": 1.88,
-     "tamanho": 0.125,
-     "url": "https://www.auchan.pt/pt/produtos-frescos/queijaria/queijo-para-barrar/queijo-creme-classico-president-125g/822065.html"
-    },
-    {
      "preco": 1.49,
      "tamanho": 0.2,
      "url": "https://www.auchan.pt/pt/produtos-frescos/queijaria/queijo-sem-lactose/queijo-fresco-auchan-para-barrar-sem-lactose-200-g/3771233.html",
@@ -1426,6 +1416,16 @@
      "sem": [
       "lactose"
      ]
+    },
+    {
+     "preco": 1.69,
+     "tamanho": 0.125,
+     "url": "https://www.auchan.pt/pt/produtos-frescos/queijaria/queijo-para-barrar/queijo-para-barrar-fresquinho-natural-125g/1169000.html"
+    },
+    {
+     "preco": 1.88,
+     "tamanho": 0.125,
+     "url": "https://www.auchan.pt/pt/produtos-frescos/queijaria/queijo-para-barrar/queijo-creme-classico-president-125g/822065.html"
     }
    ],
    "ovos": [
@@ -1802,6 +1802,13 @@
      "url": "https://www.aldi.pt/produto-detalhe/couve-portuguesa-61670000.html"
     }
    ],
+   "feijaoverde": [
+    {
+     "preco": 3.99,
+     "tamanho": 1,
+     "url": "https://www.aldi.pt/produto-detalhe/feijao-verde-62020000.html"
+    }
+   ],
    "laranja": [
     {
      "preco": 1.29,
@@ -1842,11 +1849,6 @@
      "preco": 0.89,
      "tamanho": 1,
      "url": "https://www.aldi.pt/produto-detalhe/leite-meio-gordo-6170000.html"
-    },
-    {
-     "preco": 1,
-     "tamanho": 1,
-     "url": "https://www.aldi.pt/produto-detalhe/leite-meio-gordo-6630000.html"
     },
     {
      "preco": 1.14,
