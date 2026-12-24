@@ -112,7 +112,7 @@ export const INGREDIENTES: Record<string, Ingrediente> = {
   tomate: novo('Tomate em conserva', 'kg', 'tomate', 'polpa tomate|tomate pelado|tomate lata|passata|tomate oregao e manjericao|polpa tomate manjericao|polpa tomate manjericao e oregao', /^(tomate (triturado|pelado|auchan triturado)|polpa (de )?tomate)(?!.*(cebola|manjeric|alho|oregao|\d ?x))/),
   atum: novo('Atum em conserva', 'kg', 'peixe', 'atum lata|atum agua|atum conserva|lata atum|atum azeite|atum oleo', /^atum(?!.*(pate|fresco|salada|molho|tomate|picante|caldeirada|lombo|bife)).*(natural|oleo|azeite)/, 0.08),
   leitecoco: novo('Leite de coco', 'L', '', 'leite coco|bebida coco', /^leite de coco(?!.*(light|condensado))/),
-  farinha: novo('Farinha de trigo', 'kg', 'gluten', 'farinha|farinha integral|farinha trigo integral|farinha trigo|farinha fermento|farinha trigo fermento|farinha t55', /^farinha (de )?trigo(?!.*(integral|bolos|sem gluten))/),
+  farinha: novo('Farinha', 'kg', 'gluten', 'farinha|farinha integral|farinha trigo integral|farinha trigo|farinha fermento|farinha trigo fermento|farinha t55', /^farinha (de )?trigo(?!.*(integral|bolos|sem gluten))/),
   aveia: novo('Flocos de aveia', 'kg', 'gluten', 'floco aveia|aveia|floco aveia integral|floco aveia fino', /^flocos( de)?( \w+)? aveia/),
   amidomilho: novo('Amido de milho', 'kg', 'milho', 'amido milho|farinha milho fina|maizena', /^(amido de milho|maizena|farinha.*maizena)/),
   pao: novo('Pão', 'kg', 'gluten', 'pao|carcaca|pao integral|pao forma|pao alentejano|pao mistura|fatia pao|pao mafra|pao caseiro rijo|fatia pao mafra|carcaca ou pao mistura', /^pao( de)? (forma|alentejano|mistura)(?!.*(sem gluten|brioche))/, 0.03),
