@@ -188,6 +188,16 @@ test('cada objetivo tem ideias para as refeições principais e para as leves', 
     for (const m of ['almoco', 'lanche']) assert.ok(RECEITAS.filter((r) => r.refeicoes.includes(m) && cumpreTodos(r, [o])).length >= 2, `${o}, ${m}`);
 });
 
+test('os cuidados de saúde deixam de fora o que faz mal a cada um', () => {
+  const serve = (id, o) => cumpreTodos(receita(id), [o]);
+  for (const id of ['carbonara', 'quiche', 'bacalhau-natas']) assert.ok(!serve(id, 'colesterol'), id);
+  for (const id of ['feijoada', 'pao-tomate-presunto', 'frango-teriyaki', 'bacalhau-bras', 'taca-salmao']) assert.ok(!serve(id, 'tensao'), id);
+  for (const id of ['arroz-doce', 'granola', 'bolinhas-tamara']) assert.ok(!serve(id, 'diabetes'), id);
+  assert.ok(!serve('risoto-cogumelos', 'triglicerideos') && serve('salada-quinoa', 'colesterol'));
+  // Uma receita recolhida pode referir álcool só nos passos.
+  assert.ok(!cumpreTodos({ ...receita('salada-quinoa'), tags: ['alcool'] }, ['triglicerideos']));
+});
+
 test('sem objetivos tudo serve; com vários, só o que cumpre todos', () => {
   assert.ok(RECEITAS.every((r) => cumpreTodos(r, [])));
   const frango = receita('frango-grelhado');

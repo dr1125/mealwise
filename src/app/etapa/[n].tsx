@@ -29,7 +29,7 @@ const ETAPAS: Etapa[] = [
     Corpo: Restricoes,
   },
   {
-    pergunta: 'Tem algum objetivo?',
+    pergunta: 'Tem algum objetivo ou cuidado de saúde?',
     ajuda: 'Opcional. As ideias mostram só o que cumpre tudo o que marcar.',
     Corpo: Objetivos,
     erro: erroDosObjetivos,

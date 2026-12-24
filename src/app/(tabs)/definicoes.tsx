@@ -49,7 +49,7 @@ export default function Definicoes() {
   const perfil: [number, NomeIcone, string, string][] = [
     [1, 'pessoas', 'Pessoas', `${p.adultos} ${p.adultos === 1 ? 'adulto' : 'adultos'}${p.criancas ? ` e ${p.criancas} ${p.criancas === 1 ? 'criança' : 'crianças'}` : ''}`],
     [2, 'proibido', 'Intolerâncias', nomes(p.restricoes, RESTRICOES, 'Nenhuma')],
-    [3, 'alvo', 'Dieta e objetivos', nomes(p.objetivos, OBJETIVOS, 'Nenhum')],
+    [3, 'alvo', 'Dieta e saúde', nomes(p.objetivos, OBJETIVOS, 'Nenhum')],
     [4, 'tacho', 'Cozinha', nomes(p.equipamento, EQUIPAMENTO, 'Nada escolhido')],
     [5, 'casa', 'O que tenho em casa', p.despensa.length ? `${p.casa === 'todas' ? '' : `${CASA[p.casa]}: `}${nomes(p.despensa, Object.fromEntries(p.despensa.map((i) => [i, INGREDIENTES[i]?.nome])), '')}` : 'Nada marcado'],
     [6, 'calendario', 'Dias habituais', nomes(p.dias, DIAS, 'Nenhum')],

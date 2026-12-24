@@ -1,6 +1,6 @@
 import type { Receita, Refeicao } from './receitas.ts';
 
-export type Nutricao = { kcal: number; proteina: number; gordura: number; hidratos: number; fibra: number };
+export type Nutricao = { kcal: number; proteina: number; gordura: number; hidratos: number; fibra: number; saturada: number; sal: number };
 
 // Valores médios aproximados por 100 g (ou 100 ml; ovos: por unidade), já descontando cascas e ossos do que se compra.
 // Ordem: kcal, proteína, gordura, hidratos, fibra.
@@ -31,19 +31,29 @@ export const TABELA: Record<string, [number, number, number, number, number]> = 
   azeite: [900, 0, 100, 0, 0], oleo: [900, 0, 100, 0, 0], acucar: [400, 0, 0, 100, 0], sesamo: [600, 18, 52, 9, 12],
 };
 
-/** Valores por dose de adulto. */
+// Gordura saturada e sal, em gramas por 100 g (ovos: por unidade), só dos ingredientes que têm quantidades que contam.
+const SATURADA_E_SAL: Record<string, [number, number]> = {
+  leite: [1, 0.1], natas: [22, 0.1], manteiga: [52, 1.2], queijomozzarella: [12, 0.6], queijoralado: [18, 1.7], feta: [14, 2.5], requeijao: [8, 0.4], queijocreme: [14, 0.8], iogurte: [2, 0.13],
+  ovos: [1.6, 0.2], frango: [0.5, 0.15], pernafrango: [2.2, 0.15], frangointeiro: [2.5, 0.15], peru: [0.4, 0.15], carnepicada: [6.5, 0.2], bifevaca: [1.8, 0.15], lomboporco: [1.9, 0.15], costeletaporco: [3.5, 0.15], coelho: [1.3, 0.1],
+  bacon: [11, 2.8], chourico: [12, 3.5], presunto: [5, 5], fiambre: [1.2, 2.2], salmaofumado: [1.8, 3], bacalhau: [0.1, 2.5], atum: [0.6, 1], bifeatum: [1, 0.1], salmao: [2.5, 0.12], dourada: [0.7, 0.1], pescada: [0.2, 0.25],
+  camarao: [0.2, 1.2], ameijoa: [0.1, 0.4], polvo: [0.2, 0.6], lulas: [0.4, 0.5], leitecoco: [16, 0.05], azeite: [14, 0], oleo: [11, 0], maionese: [8, 1.2], azeitonas: [2, 3], abacate: [2.2, 0],
+  noz: [6, 0], amendoa: [4, 0], caju: [9, 0], avela: [4.5, 0], girassol: [5, 0], sesamo: [7, 0], aveia: [1.2, 0], quinoa: [0.7, 0], esparguete: [0.3, 0], pao: [0.4, 1.2], paoralado: [0.6, 1.3], massafolhada: [12, 1], massafilo: [0.5, 1],
+  grao: [0.3, 0.5], feijao: [0.1, 0.5], milhodoce: [0.2, 0.4], tomate: [0, 0.2], tomateseco: [0.4, 3], beterraba: [0, 0.15], espinafres: [0, 0.15],
+};
+
+/** Valores por dose de adulto. `sal`: só o que já vem nos ingredientes. */
 export function nutricao(r: Receita): Nutricao {
   const quantidades = { ...r.ingredientes };
   // As receitas próprias só referem o azeite nos passos: conta-se uma colher de sopa rasa por dose.
   if (!r.url && !r.minha && r.modos[0]?.passos.some((p) => /azeite|refog/i.test(p))) quantidades.azeite = 0.01;
-  const soma = [0, 0, 0, 0, 0];
+  const soma = [0, 0, 0, 0, 0, 0, 0];
   for (const [id, q] of Object.entries(quantidades)) {
     // Para fritar usa-se muito mais gordura do que a que se come.
     const usada = id === 'ovos' ? q : (id === 'oleo' || id === 'azeite' ? Math.min(q, 0.03) : q) * 10;
-    TABELA[id]?.forEach((v, i) => (soma[i] += v * usada));
+    [...(TABELA[id] ?? [0, 0, 0, 0, 0]), ...(SATURADA_E_SAL[id] ?? [])].forEach((v, i) => (soma[i] += v * usada));
   }
-  const [kcal, proteina, gordura, hidratos, fibra] = soma;
-  return { kcal, proteina, gordura, hidratos, fibra };
+  const [kcal, proteina, gordura, hidratos, fibra, saturada, sal] = soma;
+  return { kcal, proteina, gordura, hidratos, fibra, saturada, sal };
 }
 
 /** Os valores calculados afastam-se muito das calorias que a página publica: não servem para decidir uma dieta. */
@@ -56,15 +66,19 @@ export const fiavel = (r: Receita) => {
 /** Prefere as calorias publicadas às calculadas. */
 export const kcalDe = (r: Receita) => r.kcal ?? nutricao(r).kcal;
 
-export const OBJETIVOS = {
+/** Cuidados de saúde: ajudam a escolher, não substituem o médico. */
+export const SAUDE = { colesterol: 'Para colesterol alto', tensao: 'Para tensão alta', diabetes: 'Para diabetes tipo 2', triglicerideos: 'Para triglicéridos altos' } as const;
+export const DIETAS = {
   proteina: 'Alta em proteína', musculo: 'Ganhar músculo', peso: 'Perder peso', poucagordura: 'Baixa em gordura',
   poucoshidratos: 'Baixa em hidratos', hidratos: 'Rica em hidratos', fibra: 'Rica em fibra',
 } as const;
+export const OBJETIVOS = { ...DIETAS, ...SAUDE };
 export type Objetivo = keyof typeof OBJETIVOS;
 
 const LEVES: Refeicao[] = ['pequenoalmoco', 'lanche'];
+const CHARCUTARIA = 'bacon chourico presunto fiambre salmaofumado';
 /** Limites por dose de adulto; `leve` é pequeno-almoço ou lanche. */
-const REGRAS: Record<Objetivo, { regra: string; cumpre: (n: Nutricao, leve: boolean, kcal: number) => boolean }> = {
+const REGRAS: Record<Objetivo, { regra: string; cumpre: (n: Nutricao, leve: boolean, kcal: number, tem: (ids: string) => boolean) => boolean }> = {
   proteina: { regra: 'pelo menos 20% das calorias vêm de proteína', cumpre: (n) => n.proteina * 4 >= n.kcal * 0.2 },
   musculo: { regra: 'pelo menos 30 g de proteína ao almoço e jantar, 12 g nas refeições leves', cumpre: (n, leve) => n.proteina >= (leve ? 12 : 30) },
   peso: { regra: 'até 500 kcal ao almoço e jantar, 300 kcal nas refeições leves', cumpre: (_, leve, kcal) => kcal <= (leve ? 300 : 500) },
@@ -72,6 +86,11 @@ const REGRAS: Record<Objetivo, { regra: string; cumpre: (n: Nutricao, leve: bool
   poucoshidratos: { regra: 'até 30% das calorias vêm de hidratos', cumpre: (n) => n.hidratos * 4 <= n.kcal * 0.3 },
   hidratos: { regra: 'pelo menos 55% das calorias vêm de hidratos', cumpre: (n) => n.hidratos * 4 >= n.kcal * 0.55 },
   fibra: { regra: 'pelo menos 8 g de fibra ao almoço e jantar, 4 g nas refeições leves', cumpre: (n, leve) => n.fibra >= (leve ? 4 : 8) },
+  // A OMS aponta até 10% das calorias em gordura saturada e 5 g de sal por dia; aqui a gordura é mais apertada e o sal reparte-se pelas refeições.
+  colesterol: { regra: 'até 7% das calorias vêm de gordura saturada, sem charcutaria', cumpre: (n, _, __, tem) => n.saturada * 9 <= n.kcal * 0.07 && !tem(CHARCUTARIA) },
+  tensao: { regra: 'até 1,2 g de sal nos ingredientes ao almoço e jantar, 0,8 g nas refeições leves, sem charcutaria, caldos nem molho de soja. Cozinhe sem juntar sal: use ervas, limão ou alho', cumpre: (n, leve, _, tem) => n.sal <= (leve ? 0.8 : 1.2) && !tem(`${CHARCUTARIA} caldo molhosoja`) },
+  diabetes: { regra: 'sem açúcar, mel nem fruta seca; até 60 g de hidratos e pelo menos 5 g de fibra ao almoço e jantar, 30 g e 3 g nas refeições leves', cumpre: (n, leve, _, tem) => !tem('acucar mel tamaras sultanas') && n.hidratos <= (leve ? 30 : 60) && n.fibra >= (leve ? 3 : 5) },
+  triglicerideos: { regra: 'sem açúcar, mel nem álcool; até 10% das calorias vêm de gordura saturada', cumpre: (n, _, __, tem) => !tem('acucar mel vinhobranco') && n.saturada * 9 <= n.kcal * 0.1 },
 };
 export const regraDe = (o: Objetivo) => REGRAS[o].regra;
 
@@ -79,7 +98,8 @@ export const objetivosDe = (r: Receita): Objetivo[] => {
   if (!fiavel(r)) return [];
   const n = nutricao(r);
   const leve = r.refeicoes.every((m) => LEVES.includes(m));
-  return (Object.keys(REGRAS) as Objetivo[]).filter((o) => REGRAS[o].cumpre(n, leve, kcalDe(r)));
+  const tem = (ids: string) => ids.split(' ').some((i) => i in r.ingredientes) || (ids.includes('vinhobranco') && Boolean(r.tags?.includes('alcool')));
+  return (Object.keys(REGRAS) as Objetivo[]).filter((o) => REGRAS[o].cumpre(n, leve, kcalDe(r), tem));
 };
 export const cumpreTodos = (r: Receita, objetivos: string[]) => {
   const dela: string[] = objetivos.length ? objetivosDe(r) : [];

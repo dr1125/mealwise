@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { ALERGENIOS, OUTRAS, RESTRICOES } from './ingredientes';
 import type { Mesa } from './logica';
-import { OBJETIVOS, regraDe, type Objetivo } from './nutricao';
+import { DIETAS, OBJETIVOS, regraDe, SAUDE, type Objetivo } from './nutricao';
 import { useTema } from './tema';
 import { Caixas } from './ui';
 
@@ -77,9 +77,11 @@ export function Objetivos({ p, mudar }: Campo) {
   const { s } = useTema();
   return (
     <View style={{ gap: 16 }}>
-      <Caixas opcoes={OBJETIVOS} escolhidas={p.objetivos} mudar={(objetivos) => mudar({ objetivos })} />
+      <Caixas opcoes={DIETAS} escolhidas={p.objetivos} mudar={(objetivos) => mudar({ objetivos })} />
+      <Text role="heading" style={s.forte}>Cuidados de saúde</Text>
+      <Caixas opcoes={SAUDE} escolhidas={p.objetivos} mudar={(objetivos) => mudar({ objetivos })} />
       {(p.objetivos as Objetivo[]).map((o) => <Text key={o} style={s.suave}><Text style={{ fontWeight: '700' }}>{OBJETIVOS[o]}:</Text> {regraDe(o)}.</Text>)}
-      <Text style={s.suave}>Os valores são aproximados e por dose de adulto. Não são para dietas de crianças. Se tem uma doença ou está grávida, siga o que o seu médico ou nutricionista indicar.</Text>
+      <Text style={s.suave}>Os valores são aproximados e por dose de adulto. Não são para dietas de crianças. Os cuidados de saúde ajudam a escolher receitas, mas não são conselho médico: se tem uma doença, toma medicação ou está grávida, siga o que o seu médico ou nutricionista indicar.</Text>
     </View>
   );
 }

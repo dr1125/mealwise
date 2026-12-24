@@ -10,12 +10,14 @@ import { useEstado } from '../../estado';
 import { INGREDIENTES, RESTRICOES } from '../../ingredientes';
 import { doses, lerMesa, restricoesDe, temEquipamento } from '../../logica';
 import { quemCome } from '../../mesa';
-import { fiavel, kcalDe, nutricao, OBJETIVOS, objetivosDe } from '../../nutricao';
+import { fiavel, kcalDe, nutricao, OBJETIVOS, objetivosDe, SAUDE } from '../../nutricao';
 import { EQUIPAMENTO, REFEICOES, type Modo, type Refeicao } from '../../receitas';
 import { useTema } from '../../tema';
 import { Botao, quantidade } from '../../ui';
 
 const nomeModo = (m: Modo) => m.precisa.map((e) => EQUIPAMENTO[e]).join(' + ') || 'Sem cozinhar';
+
+const quantia = (n: number) => n.toFixed(1).replace('.', ',');
 
 export default function DetalheReceita() {
   const { cor, s } = useTema();
@@ -41,6 +43,7 @@ export default function DetalheReceita() {
   const nutri = nutricao(receita);
   const valores = [['kcal', kcalDe(receita)], ['proteína', nutri.proteina], ['hidratos', nutri.hidratos], ['gordura', nutri.gordura], ['fibra', nutri.fibra]] as const;
   const escolhida = gostei.includes(receita);
+  const cuidados = (mesa ?? pedido).objetivos.filter((o) => o in SAUDE);
 
   return (
     <View style={{ flex: 1 }}>
@@ -52,7 +55,7 @@ export default function DetalheReceita() {
         {receita.minutos > 0 && <Text style={s.texto}>{receita.minutos} min</Text>}
         {fiavel(receita) && (
           <View style={[s.caixas, { justifyContent: 'center' }]}>
-            {objetivosDe(receita).map((o) => <View key={o} style={s.selo}><Text style={{ color: cor.texto, fontSize: 13, fontWeight: '600' }}>{OBJETIVOS[o]}</Text></View>)}
+            {objetivosDe(receita).filter((o) => !(o in SAUDE) || cuidados.includes(o)).map((o) => <View key={o} style={s.selo}><Text style={{ color: cor.texto, fontSize: 13, fontWeight: '600' }}>{OBJETIVOS[o]}</Text></View>)}
           </View>
         )}
       </Surgir>
@@ -70,6 +73,7 @@ export default function DetalheReceita() {
               ))}
             </View>
             <Text style={s.suave}>Valores aproximados, calculados pelos ingredientes.</Text>
+            {cuidados.length > 0 && <Text style={s.texto}>Gordura saturada: {quantia(nutri.saturada)} g. Sal que já vem nos ingredientes: {quantia(nutri.sal)} g.{cuidados.includes('tensao') && ' Para a tensão alta, cozinhe sem juntar sal, mesmo que os passos o refiram.'}</Text>}
           </>
         ) : (
           <Text style={s.suave}>Não há valores nutricionais fiáveis para esta receita.</Text>
