@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Platform, Pressable, Text, View } from 'react-native';
+import { Platform, Pressable, Text, TextInput, View, type TextInputProps } from 'react-native';
 import { Pulo, Toque } from './animacoes';
 import { useTema } from './tema';
 
@@ -36,6 +36,17 @@ export function Caixas({ opcoes, escolhidas, mudar, uma }: { opcoes: Record<stri
           </Pressable>
         );
       })}
+    </View>
+  );
+}
+
+export function Campo({ nome, nota, ...resto }: { nome: string; nota?: string } & TextInputProps) {
+  const { cor, s } = useTema();
+  return (
+    <View style={{ gap: 6 }}>
+      <Text style={s.forte}>{nome}</Text>
+      {nota && <Text style={s.suave}>{nota}</Text>}
+      <TextInput aria-label={nome} placeholderTextColor={cor.suave} {...resto} style={[s.campo, resto.multiline && { minHeight: 130, textAlignVertical: 'top' }]} />
     </View>
   );
 }

@@ -20,6 +20,7 @@ export default function Separadores() {
       }}
     >
       <Tabs.Screen name="index" options={{ title: 'Início', headerShown: false, tabBarIcon: icone('inicio') }} />
+      <Tabs.Screen name="diario" options={{ title: 'Diário', tabBarIcon: icone('diario') }} />
       <Tabs.Screen name="ideias" options={{ title: 'Ideias', tabBarIcon: icone('ideias') }} />
       <Tabs.Screen name="definicoes" options={{ title: 'Definições', tabBarIcon: icone('definicoes') }} />
     </Tabs>

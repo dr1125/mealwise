@@ -5,6 +5,7 @@ import { Pressable, ScrollView, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Surgir } from '../../animacoes';
 import { diaEMes, eData } from '../../datas';
+import { comer } from '../../diario';
 import { Foto } from '../../desenhos';
 import { useEstado } from '../../estado';
 import { INGREDIENTES, nomePara, RESTRICOES, trocasDe } from '../../ingredientes';
@@ -26,10 +27,11 @@ export default function DetalheReceita() {
   // `mesa`: quem come, se não for o das definições. `porcoes`: doses a cozinhar, com as das sobras.
   const { id, data, refeicao, mesa: textoMesa, porcoes } = useLocalSearchParams<{ id: string; data?: string; refeicao?: Refeicao; mesa?: string; porcoes?: string }>();
   const { bottom } = useSafeAreaInsets();
-  const { pedido, precos, receita: procurar, ideiasPara, alternarEscolha, marcar } = useEstado();
+  const { pedido, precos, receita: procurar, ideiasPara, alternarEscolha, marcar, hoje, registar } = useEstado();
   const mesa = lerMesa(textoMesa);
   const { permitidas, gostei } = ideiasPara(mesa);
   const [aberto, setAberto] = useState(0);
+  const [registada, setRegistada] = useState(false);
   const receita = procurar(id);
   if (!receita) return <Text style={[s.texto, { padding: 20 }]}>Esta receita não está disponível.</Text>;
 
@@ -81,6 +83,7 @@ export default function DetalheReceita() {
               ))}
             </View>
             <Text style={s.suave}>Valores aproximados, calculados pelos ingredientes.</Text>
+            {registada ? <Text role="status" style={s.texto}>Registada no diário de hoje.</Text> : <Botao secundario aoTocar={() => { registar(comer(hoje, receita)!); setRegistada(true); }}>Comi uma dose hoje</Botao>}
             {cuidados.length > 0 && <Text style={s.texto}>Gordura saturada: {quantia(nutri.saturada)} g. Sal que já vem nos ingredientes: {quantia(nutri.sal)} g.{cuidados.includes('tensao') && ' Para a tensão alta, cozinhe sem juntar sal, mesmo que os passos o refiram.'}</Text>}
           </>
         ) : (

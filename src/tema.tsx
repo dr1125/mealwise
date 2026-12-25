@@ -6,12 +6,12 @@ import { AccessibilityInfo, StyleSheet, useColorScheme } from 'react-native';
 const claro = {
   fundo: '#FBF4E6', cartao: '#FFFDF7', texto: '#2B2A20', suave: '#645E4F', linha: '#E8DCC4', inativo: '#A59C88',
   acento: '#1E6E33', acentoClaro: '#E3F0D9', sobreAcento: '#FFFFFF', laranja: '#F2A541', laranjaClaro: '#FCEBD0', erro: '#A3291F',
-  heroi: '#1E6E33', sobreHeroi: '#FFFFFF', heroiSuave: '#CFE6D8', prato: '#FFFFFF', pratoFundo: '#F0EDE2',
+  heroi: '#1E6E33', sobreHeroi: '#FFFFFF', heroiSuave: '#CFE6D8', prato: '#FFFFFF', pratoFundo: '#F0EDE2', agua: '#2B78B0',
 };
 const escuro: typeof claro = {
   fundo: '#1A1612', cartao: '#26201A', texto: '#F5ECDD', suave: '#BDB09C', linha: '#40372C', inativo: '#7D715F',
   acento: '#8FD17A', acentoClaro: '#2C3A22', sobreAcento: '#14210E', laranja: '#F2A541', laranjaClaro: '#4A351B', erro: '#FF9E8F',
-  heroi: '#28492B', sobreHeroi: '#F2F8F3', heroiSuave: '#A9CDB8', prato: '#E9E6DB', pratoFundo: '#CFCBBD',
+  heroi: '#28492B', sobreHeroi: '#F2F8F3', heroiSuave: '#A9CDB8', prato: '#E9E6DB', pratoFundo: '#CFCBBD', agua: '#7DBDE8',
 };
 type Cores = typeof claro;
 

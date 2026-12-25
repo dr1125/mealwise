@@ -1,6 +1,6 @@
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
-import { Image, Pressable, ScrollView, Text, TextInput, View, type TextInputProps } from 'react-native';
+import { Image, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Cozinha } from '../cozinha';
 import { useEstado } from '../estado';
@@ -9,7 +9,7 @@ import { ALERGENIOS, INGREDIENTES, normalizar, OUTRAS, type Restricao } from '..
 import { TABELA } from '../nutricao';
 import { REFEICOES, type Equipamento, type Refeicao } from '../receitas';
 import { useTema } from '../tema';
-import { Botao, Caixas } from '../ui';
+import { Botao, Caixas, Campo } from '../ui';
 
 const numero = (t: string) => Number(t.trim().replace(',', '.'));
 const linhas = (t: string) => t.split('\n').map((l) => l.trim()).filter(Boolean);
@@ -17,17 +17,6 @@ const linhas = (t: string) => t.split('\n').map((l) => l.trim()).filter(Boolean)
 const UNIDADE = { kg: 'g', L: 'ml', un: 'un.' };
 const fator = (id: string) => (INGREDIENTES[id].unidade === 'un' ? 1 : 1000);
 const contaQuantidade = (id: string) => Boolean(INGREDIENTES[id].produto || TABELA[id]);
-
-function Campo({ nome, nota, ...resto }: { nome: string; nota?: string } & TextInputProps) {
-  const { cor, s } = useTema();
-  return (
-    <View style={{ gap: 6 }}>
-      <Text style={s.forte}>{nome}</Text>
-      {nota && <Text style={s.suave}>{nota}</Text>}
-      <TextInput aria-label={nome} placeholderTextColor={cor.suave} {...resto} style={[s.campo, resto.multiline && { minHeight: 130, textAlignVertical: 'top' }]} />
-    </View>
-  );
-}
 
 export default function Minha() {
   const { s } = useTema();

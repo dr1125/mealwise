@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { Platform, Pressable, ScrollView, Text, View } from 'react-native';
 import { mudarHora } from '../../avisos';
 import { Icone, Logotipo, type NomeIcone } from '../../desenhos';
+import { lerValor, type Metas } from '../../diario';
 import { useEstado } from '../../estado';
 import { INGREDIENTES, RESTRICOES } from '../../ingredientes';
 import { CASA, lerOrcamento } from '../../logica';
@@ -10,7 +11,7 @@ import { pedirPermissao } from '../../notificacoes';
 import { OBJETIVOS } from '../../nutricao';
 import { EQUIPAMENTO, REFEICOES } from '../../receitas';
 import { MODOS, useTema, type ModoCor } from '../../tema';
-import { Botao, Caixas, DIAS, euros } from '../../ui';
+import { Botao, Caixas, Campo, DIAS, euros } from '../../ui';
 
 const nomes = (ids: string[], todos: Record<string, string>, nada: string) => ids.map((id) => todos[id]).join(', ') || nada;
 
@@ -28,13 +29,28 @@ function Hora({ nome, valor, mudar }: { nome: string; valor: string; mudar: (h: 
   );
 }
 
+const METAS_NOMES: Record<keyof Metas, string> = { kcal: 'Calorias (kcal)', proteina: 'Proteína (g)', hidratos: 'Hidratos (g)', gordura: 'Gordura (g)', agua: 'Água e bebidas (ml)' };
+
+function Meta({ id }: { id: keyof Metas }) {
+  const { s } = useTema();
+  const { metas, mudarMetas } = useEstado();
+  const [texto, setTexto] = useState(() => String(metas[id]).replace('.', ','));
+  const mal = !(lerValor(texto) > 0);
+  return (
+    <View style={{ gap: 6 }}>
+      <Campo nome={METAS_NOMES[id]} value={texto} keyboardType="decimal-pad" onChangeText={(t) => { setTexto(t); if (lerValor(t) > 0) mudarMetas({ [id]: lerValor(t) }); }} />
+      {mal && <Text role="alert" style={s.erro}>Escreva um número entre 1 e 20000. Até lá, conta o objetivo anterior: {String(metas[id]).replace('.', ',')}.</Text>}
+    </View>
+  );
+}
+
 const WEB = Platform.OS === 'web';
 const LEMBRAR = { descongelar: 'Descongelar na véspera', cozinhar: 'Hora de cozinhar' };
 
 export default function Definicoes() {
   const { cor, s, modo, mudarModo } = useTema();
   const router = useRouter();
-  const { pedido: p, minhas, lembretes, mudarLembretes, dataPrecos, recolha, atualizarAgora } = useEstado();
+  const { pedido: p, minhas, lembretes, mudarLembretes, metas, dataPrecos, recolha, atualizarAgora } = useEstado();
   const [recusado, setRecusado] = useState(false);
   async function lembrar(ligados: string[]) {
     const novos = { descongelar: ligados.includes('descongelar'), cozinhar: ligados.includes('cozinhar') };
@@ -58,7 +74,7 @@ export default function Definicoes() {
   ];
 
   return (
-    <ScrollView contentContainerStyle={[s.pagina, { paddingTop: 8 }]}>
+    <ScrollView automaticallyAdjustKeyboardInsets keyboardShouldPersistTaps="handled" contentContainerStyle={[s.pagina, { paddingTop: 8 }]}>
       <View style={s.seccao}>
         <Text role="heading" style={s.titulo}>Sobre mim</Text>
         <Text style={s.suave}>Fica guardado neste telemóvel e conta em todas as ideias e planos.</Text>
@@ -80,6 +96,13 @@ export default function Definicoes() {
             </Pressable>
           ))}
         </View>
+      </View>
+
+      <View style={s.seccao}>
+        <Text role="heading" style={s.titulo}>Objetivos do dia</Text>
+        <Text style={s.suave}>São os totais do Diário. Começam nos valores de referência da UE para um adulto médio: ajuste-os a si, de preferência com um profissional de saúde.</Text>
+        {(Object.keys(METAS_NOMES) as (keyof Metas)[]).map((id) => <Meta key={id} id={id} />)}
+        {metas.kcal < 1200 && <Text style={s.erro}>Menos de 1200 kcal por dia é muito pouco para a maioria dos adultos. Fale primeiro com um profissional de saúde.</Text>}
       </View>
 
       <View style={s.seccao}>

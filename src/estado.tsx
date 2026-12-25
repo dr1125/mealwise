@@ -3,6 +3,7 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from '
 import { AppState, Platform } from 'react-native';
 import { avisosDe, type Lembretes } from './avisos';
 import { paraIso, somarDias } from './datas';
+import { METAS, type Metas, type Registo } from './diario';
 import { INGREDIENTES } from './ingredientes';
 import { candidatas, juntarNaAgenda, lerOrcamento, planear, precosPara, resumoDoMes, semDespensa, somarRefeicoes, type Mesa, type Pedido, type Planeada, type Precos, type Vaga } from './logica';
 import { agendar } from './notificacoes';
@@ -39,6 +40,8 @@ function useEstadoInterno() {
   /** O que já está no carrinho das compras. */
   const [carrinho, setCarrinho] = useState<string[]>([]);
   const [lembretes, setLembretes] = useState(LEMBRETES);
+  const [diario, setDiario] = useState<Registo[]>([]);
+  const [metas, setMetas] = useState(METAS);
   const [hoje, setHoje] = useState(() => paraIso(new Date()));
   const [dados, setDados] = useState<Dados>({ atualizado: iniciais.atualizado, precos: iniciais.cadeias as Precos, receitas: [], vistas: [], versao: VERSAO });
   const [recolha, setRecolha] = useState<Recolha>('parada');
@@ -62,8 +65,9 @@ function useEstadoInterno() {
 
   useEffect(() => {
     (async () => {
-      const [d, p, v, e, m, c, l] = await Promise.all([
-        ler<Dados>('dados'), ler<Pedido>('pedido'), ler<Planeada[]>('agenda'), ler<string[]>('escolhidas'), ler<Receita[]>('minhas'), ler<string[]>('carrinho'), ler<Lembretes>('lembretes'),
+      const meses = (await AsyncStorage.getAllKeys().catch(() => [])).filter((k) => k.startsWith('diario:'));
+      const [d, p, v, e, m, c, l, o, ...g] = await Promise.all([
+        ler<Dados>('dados'), ler<Pedido>('pedido'), ler<Planeada[]>('agenda'), ler<string[]>('escolhidas'), ler<Receita[]>('minhas'), ler<string[]>('carrinho'), ler<Lembretes>('lembretes'), ler<Metas>('metas'), ...meses.map((k) => ler<Registo[]>(k)),
       ]);
       // Uma versão nova da app pode trazer preços mais recentes do que os guardados.
       const atuais = d ? { ...d, ...(d.atualizado < iniciais.atualizado && { atualizado: iniciais.atualizado, precos: iniciais.cadeias as Precos }), ...(d.versao !== VERSAO && { vistas: [] }) } : dados;
@@ -73,6 +77,8 @@ function useEstadoInterno() {
       setMinhas(m ?? []);
       setCarrinho(c ?? []);
       if (l) setLembretes({ ...LEMBRETES, ...l });
+      if (o) setMetas({ ...METAS, ...o });
+      setDiario(g.flatMap((x) => x ?? []));
       setEscolhidas(e);
       setPronto(true);
       // Os sites não aceitam pedidos de um browser: a versão web usa os preços que são publicados com ela todos os dias.
@@ -118,6 +124,12 @@ function useEstadoInterno() {
     setCarrinho(c);
     guardar('carrinho', c);
   };
+  /** Um ficheiro por mês: o Android não lê valores guardados com mais de 2 MB. */
+  const mudarDiario = (novo: Registo[], dia: string) => {
+    const mes = dia.slice(0, 7);
+    setDiario(novo);
+    guardar(`diario:${mes}`, novo.filter((r) => r.dia.startsWith(mes)));
+  };
   const mudarPedido = (mudanca: Partial<Pedido>) => {
     const p = { ...pedido, ...mudanca };
     setPedido(p);
@@ -139,7 +151,14 @@ function useEstadoInterno() {
     if (avisos) agendar(avisos);
   }, [marcaAvisos]);
   return {
-    pronto, pedido, mudarPedido, entre, minhas, carrinho, lembretes, agenda, hoje, ideiasPara, recolha,
+    pronto, pedido, mudarPedido, entre, minhas, carrinho, lembretes, agenda, hoje, ideiasPara, recolha, diario, metas,
+    registar: (r: Registo) => mudarDiario([...diario, r], r.dia),
+    apagarRegisto: (r: Registo) => mudarDiario(diario.filter((x) => x !== r), r.dia),
+    mudarMetas: (mudanca: Partial<Metas>) => {
+      const m = { ...metas, ...mudanca };
+      setMetas(m);
+      guardar('metas', m);
+    },
     respondeu: escolhidas !== null,
     precos: dados.precos,
     dataPrecos: new Date(dados.atualizado).toLocaleDateString('pt-PT'),

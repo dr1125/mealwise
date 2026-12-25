@@ -53,6 +53,36 @@ export function Encher({ style }: { style: StyleProp<ViewStyle> }) {
   return <Animated.View style={[style, { transformOrigin: 'left', transform: [{ scaleX: v }] }]} />;
 }
 
+/** Círculo que se enche até `parte` (0 a 1), com o conteúdo no meio. */
+export function Anel({ parte, tamanho, grossura, cor: tinta, children }: { parte: number; tamanho: number; grossura: number; cor: string; children?: ReactNode }) {
+  const { cor, parado } = useTema();
+  const alvo = Math.min(1, parte);
+  const v = useValor(parado ? alvo : 0);
+  const [cheio, setCheio] = useState(parado ? alvo : 0);
+  useEffect(() => {
+    const escuta = v.addListener(({ value }) => setCheio(value));
+    return () => v.removeListener(escuta);
+  }, []);
+  useEffect(() => {
+    if (parado) return v.setValue(alvo);
+    const a = Animated.timing(v, { toValue: alvo, duration: 700, easing: Easing.out(Easing.cubic), useNativeDriver: false });
+    a.start();
+    return () => a.stop();
+  }, [alvo, parado]);
+  const meio = tamanho / 2;
+  const raio = meio - grossura / 2;
+  const volta = 2 * Math.PI * raio;
+  return (
+    <View style={{ width: tamanho, height: tamanho, alignItems: 'center', justifyContent: 'center' }}>
+      <Svg width={tamanho} height={tamanho} style={StyleSheet.absoluteFill} aria-hidden>
+        <Circle cx={meio} cy={meio} r={raio} stroke={cor.linha} strokeWidth={grossura} fill="none" />
+        {cheio > 0 && <Circle cx={meio} cy={meio} r={raio} stroke={tinta} strokeWidth={grossura} strokeLinecap="round" strokeDasharray={[volta, volta]} strokeDashoffset={volta * (1 - cheio)} transform={`rotate(-90 ${meio} ${meio})`} fill="none" />}
+      </Svg>
+      {children}
+    </View>
+  );
+}
+
 /** Valor em ciclo de 0 a 1; com `volta`, vai e vem. */
 function useCiclo(duracao: number, volta = false, atraso = 0) {
   const { parado } = useTema();

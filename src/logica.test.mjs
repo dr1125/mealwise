@@ -5,6 +5,7 @@ import { avisosDe, mudarHora, temposDe } from './avisos.ts';
 import { GRUPOS, INGREDIENTES, nomePara, normalizar, reconhecer, RESTRICOES, trocasDe } from './ingredientes.ts';
 import { candidatas, chaveVaga, comprar, cumpreCasa, emFalta, juntarNaAgenda, lerMesa, mesaPropria, resumoDoMes, somarRefeicoes, semDespensa, compararCadeias, custoPorDose, podeComer, precosPara, doses, lerOrcamento, orcamentoPara, planear, restricoesDe, somar, vagasDoPeriodo } from './logica.ts';
 import { diaDaSemana, eData, intervalo, mudarMes, periodo, segundaDe, semanasDoMes, somarDias } from './datas.ts';
+import { beber, BEBIDAS, comer, lerValor, somarDia } from './diario.ts';
 import { fotoDe } from './fotos.ts';
 import { cumpreTodos, fiavel, kcalDe, nutricao, OBJETIVOS, objetivosDe, TABELA } from './nutricao.ts';
 import { EQUIPAMENTO, RECEITAS } from './receitas.ts';
@@ -316,4 +317,17 @@ test('cada refeição conta com quem lá come, e sem mudanças segue as definiç
   const r = receita('frango-grelhado');
   const [id, dose] = Object.entries(r.ingredientes).find(([i]) => INGREDIENTES[i].produto);
   assert.ok(Math.abs(somarRefeicoes([{ r }, { r, mesa: festa }, { r: undefined }], p, INGREDIENTES)[id] - dose * 8.5) < 1e-9);
+});
+
+test('o diário soma só o dia pedido, e cada bebida hidrata à sua maneira', () => {
+  const r = receita('frango-grelhado');
+  const almoco = comer('2026-12-25', r, 'almoco');
+  const dia = [almoco, beber('2026-12-25', 'agua', 250), beber('2026-12-25', 'sumo', 200), beber('2026-12-25', 'vinho', 150), beber('2026-12-24', 'agua', 999)];
+  const t = somarDia(dia, '2026-12-25');
+  assert.ok(Math.abs(t.agua - (250 + 200 * BEBIDAS.sumo.hidrata)) < 1e-9);
+  assert.ok(Math.abs(t.kcal - (kcalDe(r) + 90 + 124.5)) < 1e-9);
+  assert.equal(somarDia(dia, '2026-12-23').kcal, 0);
+  assert.equal(comer('2026-12-25', { ...r, url: 'x', kcal: undefined }), null);
+  assert.deepEqual(['1.500', '1,5', '', '250'].map(lerValor), [1500, 1.5, 0, 250]);
+  for (const mau of ['abc', '-5', '99999', '1,2,3']) assert.ok(Number.isNaN(lerValor(mau)));
 });
