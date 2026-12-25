@@ -2,7 +2,7 @@
   "expo": {
     "name": "MealWise",
     "slug": "mealwise",
-    "version": "1.6.0",
+    "version": "1.7.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
@@ -27,7 +27,7 @@
         "android.permission.SYSTEM_ALERT_WINDOW",
         "android.permission.VIBRATE"
       ],
-      "versionCode": 8
+      "versionCode": 9
     },
     "web": {
       "favicon": "./assets/favicon.png"
@@ -59,7 +59,7 @@
         "expo-image-picker",
         {
           "photosPermission": "Para juntar uma fotografia às suas receitas.",
-          "cameraPermission": false,
+          "cameraPermission": "Para fotografar a comida e registar as calorias.",
           "microphonePermission": false
         }
       ]

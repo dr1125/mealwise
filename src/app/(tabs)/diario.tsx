@@ -1,16 +1,17 @@
 import { useRouter } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
-import { Image, Pressable, ScrollView, Text, View } from 'react-native';
+import { Image, Platform, Pressable, ScrollView, Text, View } from 'react-native';
 import { Anel, Pulo } from '../../animacoes';
 import { curta, intervalo, porExtenso, segundaDe, somarDias } from '../../datas';
 import { Icone } from '../../desenhos';
 import { beber, BEBIDAS, comer, comerPrato, lerValor, somarDia } from '../../diario';
 import { useEstado } from '../../estado';
-import { escolherFoto, uriDaFoto } from '../../fotominha';
+import { fotoDaComida } from '../../fotominha';
 import { normalizar } from '../../ingredientes';
+import { MB } from '../../parecidos';
 import { PRATOS, type PratoFoto } from '../../pratos';
 import { REFEICOES } from '../../receitas';
-import { reconhecedor } from '../../reconhecer';
+import { jaDescarregado, Motor, reconhecer } from '../../reconhecer';
 import { useTema } from '../../tema';
 import { Botao, Caixas, Campo } from '../../ui';
 
@@ -66,20 +67,21 @@ function Fotografar({ dia }: { dia: string }) {
   const [erro, setErro] = useState('');
   /** A resposta de uma fotografia cancelada não pode cair na seguinte. */
   const atual = useRef(0);
-  useEffect(() => void reconhecedor?.descarregado().then(setDescarregado, () => setDescarregado(false)), []);
-  if (!reconhecedor) return null;
+  useEffect(() => void jaDescarregado().then(setDescarregado, () => setDescarregado(false)), []);
 
-  async function tirar() {
+  async function tirar(camara: boolean) {
     setErro('');
     const esta = ++atual.current;
     try {
-      const escolhida = await escolherFoto();
+      const escolhida = await fotoDaComida(camara);
+      if (escolhida === 'semCamara') return setErro('Autorize a câmara nas definições do telemóvel, ou escolha uma fotografia da galeria.');
       if (!escolhida) return;
-      setFoto(uriDaFoto(escolhida));
+      setFoto(escolhida);
+      setParte(0);
       setOpcoes(null);
       setProcura('');
       setVezes('1.0');
-      const vistos = await reconhecedor!.reconhecer(uriDaFoto(escolhida), setParte);
+      const vistos = await reconhecer(escolhida, setParte);
       setDescarregado(true);
       if (esta !== atual.current) return;
       setOpcoes(vistos);
@@ -93,8 +95,9 @@ function Fotografar({ dia }: { dia: string }) {
   if (!foto) {
     return (
       <View style={{ gap: 8 }}>
-        <Botao aoTocar={tirar}>Fotografar a comida</Botao>
-        {!descarregado && <Text style={s.suave}>Da primeira vez descarrega cerca de {reconhecedor.mb} MB: use Wi-Fi. A fotografia não sai do telemóvel.</Text>}
+        <Botao aoTocar={() => tirar(true)}>Fotografar a comida</Botao>
+        {Platform.OS !== 'web' && <Botao secundario aoTocar={() => tirar(false)}>Escolher da galeria</Botao>}
+        {!descarregado && <Text style={s.suave}>Da primeira vez descarrega cerca de {MB} MB: use Wi-Fi. A fotografia não sai do telemóvel.</Text>}
         {erro !== '' && <Text role="alert" style={s.erro}>{erro}</Text>}
       </View>
     );
@@ -105,9 +108,10 @@ function Fotografar({ dia }: { dia: string }) {
   const r = prato && comerPrato(dia, prato, Number(vezes));
   return (
     <View style={[s.cartao, { gap: 14 }]}>
+      {!opcoes && <Motor />}
       <Image source={{ uri: foto }} aria-label="A sua fotografia" style={{ width: '100%', aspectRatio: 4 / 3, borderRadius: 14 }} />
       {!opcoes ? (
-        <Text style={s.texto} aria-live="polite">{descarregado || parte >= 0.99 ? 'A ver o que é…' : `A preparar pela primeira vez: ${Math.round(parte * 100)}%`}</Text>
+        <Text style={s.texto} aria-live="polite">{parte === 0 || parte >= 0.99 ? 'A ver o que é…' : `A preparar pela primeira vez: ${Math.round(parte * 100)}%`}</Text>
       ) : (
         <>
           <Text role="heading" style={s.forte}>{opcoes.length ? 'Parece ser:' : 'Não reconheci comida nesta fotografia. Procure o prato:'}</Text>

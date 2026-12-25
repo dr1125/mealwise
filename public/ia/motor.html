@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+  <head><meta charset="utf-8" /><meta name="robots" content="noindex" /><title>MealWise</title><script src="motor.js"></script></head>
+  <body>
+    <script>
+      // A app Android abre esta página escondida e fala com ela por mensagens.
+      const dizer = (m) => window.ReactNativeWebView?.postMessage(JSON.stringify(m));
+      window.verFoto = (n, uri) => motor.ver(uri, (parte) => dizer({ n, parte })).then((vetor) => dizer({ n, vetor }), (e) => dizer({ n, erro: String(e) }));
+      dizer({ pronto: Boolean(window.motor) });
+    </script>
+  </body>
+</html>
