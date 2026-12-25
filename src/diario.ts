@@ -1,5 +1,6 @@
 import { fiavel, kcalDe, nutricao } from './nutricao.ts';
-import type { Receita, Refeicao } from './receitas.ts';
+import type { PratoFoto } from './pratos.ts';
+import { RECEITAS, type Receita, type Refeicao } from './receitas.ts';
 
 export type Valores = { kcal: number; proteina: number; hidratos: number; gordura: number };
 /** O que se comeu ou bebeu; `ml` e `agua` (a que conta para a hidratação) só nas bebidas. */
@@ -8,6 +9,34 @@ export type Metas = Valores & { agua: number };
 
 /** Valores de referência da UE para um adulto médio (Regulamento 1169/2011); água em ml, só a das bebidas. */
 export const METAS: Metas = { kcal: 2000, proteina: 50, hidratos: 260, gordura: 70, agua: 2000 };
+
+export const SEXOS = { mulher: 'Mulher', homem: 'Homem' } as const;
+export const ATIVIDADES = { parado: 'Quase sempre sentado', leve: 'Exercício 1 a 3 dias por semana', moderado: 'Exercício 3 a 5 dias por semana', intenso: 'Exercício 6 a 7 dias por semana' } as const;
+const FATOR: Record<keyof typeof ATIVIDADES, number> = { parado: 1.2, leve: 1.375, moderado: 1.55, intenso: 1.725 };
+/** Peso em kg, altura em cm. */
+export type Corpo = { peso: number; altura: number; idade: number; sexo: keyof typeof SEXOS; atividade: keyof typeof ATIVIDADES };
+
+/** A fórmula só vale para adultos. */
+export const corpoValido = (c: Corpo) => c.peso >= 30 && c.peso <= 300 && c.altura >= 120 && c.altura <= 230 && c.idade >= 18 && c.idade <= 110;
+
+/** Objetivos do dia: gasto em repouso pela fórmula de Mifflin-St Jeor, vezes a atividade; `dietas` são as das Definições. */
+export function calcularMetas({ peso, altura, idade, sexo, atividade }: Corpo, dietas: string[]): Metas {
+  const repouso = 10 * peso + 6.25 * altura - 5 * idade + (sexo === 'homem' ? 5 : -161);
+  const gasto = repouso * FATOR[atividade];
+  const imc = peso / (altura / 100) ** 2;
+  const tem = (d: string) => dietas.includes(d);
+  // Nunca abaixo do gasto em repouso nem de 1200 kcal, e sem cortes para quem já tem peso a menos.
+  const kcal = Math.max(1200, repouso, gasto * (tem('peso') && imc >= 18.5 ? 0.85 : tem('musculo') ? 1.1 : 1));
+  // Com excesso de peso, a proteína conta-se pelo peso de quem teria um IMC de 25.
+  const proteina = Math.min(peso, 25 * (altura / 100) ** 2) * (tem('musculo') ? 1.6 : tem('proteina') || tem('peso') ? 1.2 : 0.83);
+  const gordura = (kcal * (tem('poucoshidratos') ? 0.45 : tem('poucagordura') || tem('hidratos') ? 0.22 : 0.3)) / 9;
+  const arredondar = (n: number, passo: number) => Math.round(n / passo) * passo;
+  return {
+    kcal: arredondar(kcal, 10), proteina: Math.round(proteina), gordura: Math.round(gordura),
+    hidratos: Math.round((kcal - proteina * 4 - gordura * 9) / 4),
+    agua: arredondar(Math.min(3500, Math.max(1500, peso * 30)), 50),
+  };
+}
 
 const COPOS = { Copo: 250, Garrafa: 500 };
 type Bebida = { nome: string; /** Parte que conta como água. */ hidrata: number; /** Por 100 ml: kcal, proteína, hidratos, gordura. */ valores: [number, number, number, number]; medidas: Record<string, number> };
@@ -35,6 +64,13 @@ export const comer = (dia: string, r: Receita, refeicao?: Refeicao): Registo | n
   if (!fiavel(r)) return null;
   const { proteina, hidratos, gordura } = nutricao(r);
   return { dia, nome: r.nome, receita: r.id, refeicao, kcal: kcalDe(r), proteina, hidratos, gordura };
+};
+
+/** Um prato da lista, em `vezes` doses habituais. */
+export const comerPrato = (dia: string, p: PratoFoto, vezes: number): Registo => {
+  const vezesDose = 'receita' in p ? vezes : (vezes * p.dose) / 100;
+  const base = 'receita' in p ? comer(dia, RECEITAS.find((r) => r.id === p.receita)!)! : { dia, ...Object.fromEntries(['kcal', 'proteina', 'hidratos', 'gordura'].map((k, i) => [k, p.valores[i]])) } as Registo;
+  return { ...base, nome: p.nome, kcal: base.kcal * vezesDose, proteina: base.proteina * vezesDose, hidratos: base.hidratos * vezesDose, gordura: base.gordura * vezesDose };
 };
 
 export const somarDia = (registos: Registo[], dia: string): Metas => {

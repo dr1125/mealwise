@@ -5,7 +5,8 @@ import { avisosDe, mudarHora, temposDe } from './avisos.ts';
 import { GRUPOS, INGREDIENTES, nomePara, normalizar, reconhecer, RESTRICOES, trocasDe } from './ingredientes.ts';
 import { candidatas, chaveVaga, comprar, cumpreCasa, emFalta, juntarNaAgenda, lerMesa, mesaPropria, resumoDoMes, somarRefeicoes, semDespensa, compararCadeias, custoPorDose, podeComer, precosPara, doses, lerOrcamento, orcamentoPara, planear, restricoesDe, somar, vagasDoPeriodo } from './logica.ts';
 import { diaDaSemana, eData, intervalo, mudarMes, periodo, segundaDe, semanasDoMes, somarDias } from './datas.ts';
-import { beber, BEBIDAS, comer, lerValor, somarDia } from './diario.ts';
+import { NAO_E_COMIDA, PRATOS } from './pratos.ts';
+import { beber, BEBIDAS, calcularMetas, comerPrato, corpoValido, comer, lerValor, somarDia } from './diario.ts';
 import { fotoDe } from './fotos.ts';
 import { cumpreTodos, fiavel, kcalDe, nutricao, OBJETIVOS, objetivosDe, TABELA } from './nutricao.ts';
 import { EQUIPAMENTO, RECEITAS } from './receitas.ts';
@@ -330,4 +331,29 @@ test('o diário soma só o dia pedido, e cada bebida hidrata à sua maneira', ()
   assert.equal(comer('2026-12-25', { ...r, url: 'x', kcal: undefined }), null);
   assert.deepEqual(['1.500', '1,5', '', '250'].map(lerValor), [1500, 1.5, 0, 250]);
   for (const mau of ['abc', '-5', '99999', '1,2,3']) assert.ok(Number.isNaN(lerValor(mau)));
+});
+
+test('os objetivos seguem o corpo, a atividade e a dieta, sem descer abaixo do seguro', () => {
+  const ana = { peso: 60, altura: 165, idade: 30, sexo: 'mulher', atividade: 'leve' };
+  const m = calcularMetas(ana, []);
+  assert.deepEqual([m.kcal, m.proteina, m.agua], [1820, 50, 1800]); // repouso 1320,25 x 1,375
+  assert.ok(Math.abs(m.proteina * 4 + m.hidratos * 4 + m.gordura * 9 - m.kcal) < 15);
+  assert.ok(calcularMetas({ ...ana, sexo: 'homem', peso: 85, altura: 180 }, []).kcal > m.kcal);
+  assert.ok(calcularMetas(ana, ['peso']).kcal < m.kcal && calcularMetas(ana, ['musculo']).kcal > m.kcal);
+  assert.equal(calcularMetas({ ...ana, peso: 45 }, ['peso']).kcal, calcularMetas({ ...ana, peso: 45 }, []).kcal);
+  assert.ok(calcularMetas({ peso: 40, altura: 145, idade: 85, sexo: 'mulher', atividade: 'parado' }, ['peso']).kcal >= 1200);
+  for (const mau of [{ idade: 12 }, { peso: NaN }, { altura: 17 }]) assert.equal(corpoValido({ ...ana, ...mau }), false);
+});
+
+test('cada prato da fotografia tem valores que batem certo e o seu vetor', () => {
+  const { textos, vetores } = JSON.parse(readFileSync(new URL('./pratos.vetores.json', import.meta.url), 'utf8'));
+  assert.deepEqual(textos, [...PRATOS.map((p) => p.en), ...NAO_E_COMIDA], 'corra scripts/vetores.mjs');
+  assert.equal(Buffer.from(vetores, 'base64').length, textos.length * 768);
+  assert.equal(new Set(PRATOS.map((p) => p.nome)).size, PRATOS.length);
+  for (const p of PRATOS) {
+    const r = comerPrato('2026-12-25', p, 1);
+    const soma = r.proteina * 4 + r.hidratos * 4 + r.gordura * 9;
+    assert.ok(r.kcal > 15 && r.kcal < 1200 && Math.abs(soma - r.kcal) < Math.max(25, r.kcal * 0.25), `${p.nome}: ${r.kcal} e ${soma}`);
+    assert.ok(Math.abs(comerPrato('2026-12-25', p, 2).kcal - 2 * r.kcal) < 1e-6);
+  }
 });

@@ -1,0 +1,2 @@
+siglip2-q4.onnx: SigLIP 2 base patch16-224, Google, Apache License 2.0 (https://www.apache.org/licenses/LICENSE-2.0). Convertido e comprimido por onnx-community: https://huggingface.co/onnx-community/siglip2-base-patch16-224-ONNX
+ort*: ONNX Runtime Web 1.31.1, Microsoft, MIT License (https://github.com/microsoft/onnxruntime/blob/main/LICENSE)

@@ -1,11 +1,16 @@
-import { useState } from 'react';
-import { Pressable, ScrollView, Text, View } from 'react-native';
+import { useRouter } from 'expo-router';
+import { useEffect, useRef, useState } from 'react';
+import { Image, Pressable, ScrollView, Text, View } from 'react-native';
 import { Anel, Pulo } from '../../animacoes';
 import { curta, intervalo, porExtenso, segundaDe, somarDias } from '../../datas';
 import { Icone } from '../../desenhos';
-import { beber, BEBIDAS, comer, lerValor, somarDia } from '../../diario';
+import { beber, BEBIDAS, comer, comerPrato, lerValor, somarDia } from '../../diario';
 import { useEstado } from '../../estado';
+import { escolherFoto, uriDaFoto } from '../../fotominha';
+import { normalizar } from '../../ingredientes';
+import { PRATOS, type PratoFoto } from '../../pratos';
 import { REFEICOES } from '../../receitas';
+import { reconhecedor } from '../../reconhecer';
 import { useTema } from '../../tema';
 import { Botao, Caixas, Campo } from '../../ui';
 
@@ -41,6 +46,86 @@ function RegistarAMao({ dia }: { dia: string }) {
       {erro !== '' && <Text role="alert" style={s.erro}>{erro}</Text>}
       <Botao aoTocar={guardar}>Registar</Botao>
       <Botao secundario aoTocar={() => { setErro(''); setAberto(false); }}>Cancelar</Botao>
+    </View>
+  );
+}
+
+const PORCOES = { '0.5': 'Meia dose', '1.0': 'Dose normal', '1.5': 'Dose e meia', '2.0': 'Duas doses' };
+
+function Fotografar({ dia }: { dia: string }) {
+  const { s } = useTema();
+  const { registar } = useEstado();
+  const [descarregado, setDescarregado] = useState(true);
+  const [foto, setFoto] = useState<string | null>(null);
+  /** null: ainda a ver a fotografia. */
+  const [opcoes, setOpcoes] = useState<PratoFoto[] | null>(null);
+  const [parte, setParte] = useState(0);
+  const [nome, setNome] = useState('');
+  const [vezes, setVezes] = useState('1.0');
+  const [procura, setProcura] = useState('');
+  const [erro, setErro] = useState('');
+  /** A resposta de uma fotografia cancelada não pode cair na seguinte. */
+  const atual = useRef(0);
+  useEffect(() => void reconhecedor?.descarregado().then(setDescarregado, () => setDescarregado(false)), []);
+  if (!reconhecedor) return null;
+
+  async function tirar() {
+    setErro('');
+    const esta = ++atual.current;
+    try {
+      const escolhida = await escolherFoto();
+      if (!escolhida) return;
+      setFoto(uriDaFoto(escolhida));
+      setOpcoes(null);
+      setProcura('');
+      setVezes('1.0');
+      const vistos = await reconhecedor!.reconhecer(uriDaFoto(escolhida), setParte);
+      setDescarregado(true);
+      if (esta !== atual.current) return;
+      setOpcoes(vistos);
+      setNome(vistos[0]?.nome ?? '');
+    } catch {
+      if (esta !== atual.current) return;
+      setFoto(null);
+      setErro('Não foi possível analisar a fotografia. Confirme a ligação à Internet e tente outra vez, ou registe à mão.');
+    }
+  }
+  if (!foto) {
+    return (
+      <View style={{ gap: 8 }}>
+        <Botao aoTocar={tirar}>Fotografar a comida</Botao>
+        {!descarregado && <Text style={s.suave}>Da primeira vez descarrega cerca de {reconhecedor.mb} MB: use Wi-Fi. A fotografia não sai do telemóvel.</Text>}
+        {erro !== '' && <Text role="alert" style={s.erro}>{erro}</Text>}
+      </View>
+    );
+  }
+  const texto = normalizar(procura);
+  const visiveis = texto ? PRATOS.filter((p) => normalizar(p.nome).includes(texto)).slice(0, 8) : (opcoes ?? []);
+  const prato = PRATOS.find((p) => p.nome === nome);
+  const r = prato && comerPrato(dia, prato, Number(vezes));
+  return (
+    <View style={[s.cartao, { gap: 14 }]}>
+      <Image source={{ uri: foto }} aria-label="A sua fotografia" style={{ width: '100%', aspectRatio: 4 / 3, borderRadius: 14 }} />
+      {!opcoes ? (
+        <Text style={s.texto} aria-live="polite">{descarregado || parte >= 0.99 ? 'A ver o que é…' : `A preparar pela primeira vez: ${Math.round(parte * 100)}%`}</Text>
+      ) : (
+        <>
+          <Text role="heading" style={s.forte}>{opcoes.length ? 'Parece ser:' : 'Não reconheci comida nesta fotografia. Procure o prato:'}</Text>
+          {visiveis.length > 0 && <Caixas uma opcoes={Object.fromEntries(visiveis.map((p) => [p.nome, p.nome]))} escolhidas={[nome]} mudar={([x]) => setNome(x)} />}
+          <Campo nome="Não é nenhum destes? Procure" value={procura} onChangeText={setProcura} placeholder="Por exemplo, francesinha" />
+          {texto !== '' && !visiveis.length && <Text style={s.suave}>Não está na lista. Use «Registar outra coisa».</Text>}
+          {r && (
+            <>
+              <Text style={s.forte}>Quanto comeu?</Text>
+              <Caixas uma opcoes={PORCOES} escolhidas={[vezes]} mudar={([x]) => setVezes(x)} />
+              <Text style={s.texto} aria-live="polite">{r.nome}{'dose' in prato && `, cerca de ${Math.round(prato.dose * Number(vezes))} g`}: <Text style={s.forte}>{Math.round(r.kcal)} kcal</Text>, {Math.round(r.proteina)} g de proteína, {Math.round(r.hidratos)} g de hidratos e {Math.round(r.gordura)} g de gordura.</Text>
+              <Text style={s.suave}>É uma estimativa para uma dose habitual: a fotografia não mostra o peso, o azeite nem o açúcar. Não serve para ver alergénios.</Text>
+              <Botao aoTocar={() => { registar(r); setFoto(null); }}>Registar</Botao>
+            </>
+          )}
+        </>
+      )}
+      <Botao secundario aoTocar={() => { atual.current++; setFoto(null); }}>Cancelar</Botao>
     </View>
   );
 }
@@ -87,7 +172,8 @@ function Agua({ dia, bebida: total }: { dia: string; bebida: number }) {
 
 export default function Diario() {
   const { cor, s } = useTema();
-  const { hoje, diario, metas, entre, registar, apagarRegisto } = useEstado();
+  const router = useRouter();
+  const { hoje, diario, metas, corpo, ajustado, entre, registar, apagarRegisto } = useEstado();
   const [escolhido, setEscolhido] = useState<string | null>(null);
   const dia = escolhido ?? hoje;
   const abrir = (d: string) => setEscolhido(d >= hoje ? null : d);
@@ -143,6 +229,8 @@ export default function Diario() {
         </View>
       </View>
 
+      {!corpo && !ajustado && <Botao secundario aoTocar={() => router.push('/definicoes')}>Calcular os meus objetivos</Botao>}
+
       <View style={s.seccao}>
         <Text role="heading" style={s.titulo}>O que comi e bebi</Text>
         {porRegistar.map((v) => {
@@ -172,6 +260,7 @@ export default function Diario() {
           </View>
         )}
         {!doDia.length && !porRegistar.length && <Text style={s.suave}>Ainda não há nada neste dia. Também pode registar uma dose na página de cada receita.</Text>}
+        <Fotografar key={`foto${dia}`} dia={dia} />
         <RegistarAMao key={dia} dia={dia} />
       </View>
 

@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { Platform, Pressable, ScrollView, Text, View } from 'react-native';
 import { mudarHora } from '../../avisos';
 import { Icone, Logotipo, type NomeIcone } from '../../desenhos';
-import { lerValor, type Metas } from '../../diario';
+import { ATIVIDADES, corpoValido, lerValor, SEXOS, type Corpo, type Metas } from '../../diario';
 import { useEstado } from '../../estado';
 import { INGREDIENTES, RESTRICOES } from '../../ingredientes';
 import { CASA, lerOrcamento } from '../../logica';
@@ -44,13 +44,58 @@ function Meta({ id }: { id: keyof Metas }) {
   );
 }
 
+function Objetivos() {
+  const { s } = useTema();
+  const { corpo, metas, ajustado, mudarCorpo, limparMetas } = useEstado();
+  const texto = (n?: number) => (n ? String(n).replace('.', ',') : '');
+  const [f, setF] = useState({ peso: texto(corpo?.peso), altura: texto(corpo?.altura), idade: texto(corpo?.idade) });
+  const [sexo, setSexo] = useState<string | undefined>(corpo?.sexo);
+  const [atividade, setAtividade] = useState<string>(corpo?.atividade ?? 'leve');
+  const [erro, setErro] = useState('');
+  const [feito, setFeito] = useState(false);
+  // Os campos dos objetivos recomeçam com os valores novos.
+  const [versao, setVersao] = useState(0);
+  const campo = (k: keyof typeof f, nome: string) => <View style={{ flex: 1 }}><Campo nome={nome} value={f[k]} keyboardType="decimal-pad" onChangeText={(t) => { setF({ ...f, [k]: t }); setFeito(false); }} /></View>;
+  function calcular() {
+    const c = { peso: lerValor(f.peso), altura: lerValor(f.altura), idade: lerValor(f.idade), sexo, atividade } as Corpo;
+    // Quem escreve 1,75 está a pensar em metros.
+    if (c.altura > 1 && c.altura < 2.5) c.altura = Math.round(c.altura * 100);
+    if (c.idade > 0 && c.idade < 18) return setErro('O cálculo só serve para adultos. Para menores, peça os valores a um pediatra ou nutricionista.');
+    if (!sexo) return setErro('Escolha mulher ou homem: a fórmula é diferente.');
+    if (!corpoValido(c)) return setErro('Confirme os números: peso em kg, altura em cm e idade em anos.');
+    setErro('');
+    mudarCorpo(c);
+    setFeito(true);
+    setVersao(versao + 1);
+  }
+  return (
+    <View style={s.seccao}>
+      <Text role="heading" style={s.titulo}>Objetivos do dia</Text>
+      <Text style={s.suave}>A app calcula as calorias, os nutrientes e a água a partir dos seus dados e da dieta que escolheu em cima. Ficam só neste telemóvel.</Text>
+      <View style={{ flexDirection: 'row', gap: 8 }}>{campo('peso', 'Peso (kg)')}{campo('altura', 'Altura (cm)')}{campo('idade', 'Idade')}</View>
+      <Text style={s.forte}>Sexo</Text>
+      <Caixas uma opcoes={SEXOS} escolhidas={sexo ? [sexo] : []} mudar={([x]) => { setSexo(x); setFeito(false); }} />
+      <Text style={s.forte}>Atividade</Text>
+      <Caixas uma opcoes={ATIVIDADES} escolhidas={[atividade]} mudar={([x]) => { setAtividade(x); setFeito(false); }} />
+      {erro !== '' && <Text role="alert" style={s.erro}>{erro}</Text>}
+      <Botao aoTocar={calcular}>Calcular os meus objetivos</Botao>
+      {feito && <Text role="status" style={s.texto}>Pronto: {metas.kcal} kcal e {metas.agua} ml por dia.</Text>}
+      <Text style={s.suave}>{corpo ? 'Pode acertar cada valor à mão.' : 'Até lá, contam os valores de referência da UE para um adulto médio.'}</Text>
+      {(Object.keys(METAS_NOMES) as (keyof Metas)[]).map((id) => <Meta key={`${id}${versao}`} id={id} />)}
+      {metas.kcal < 1200 && <Text style={s.erro}>Menos de 1200 kcal por dia é muito pouco para a maioria dos adultos. Fale primeiro com um profissional de saúde.</Text>}
+      {ajustado && <Botao secundario aoTocar={() => { limparMetas(); setVersao(versao + 1); }}>{corpo ? 'Voltar aos valores calculados' : 'Voltar aos valores de referência'}</Botao>}
+      <Text style={s.suave}>É uma estimativa, não um conselho médico. Na gravidez, a amamentar, ou com problemas de rins, coração ou alimentação, siga o que lhe disser o médico, também na água.</Text>
+    </View>
+  );
+}
+
 const WEB = Platform.OS === 'web';
 const LEMBRAR = { descongelar: 'Descongelar na véspera', cozinhar: 'Hora de cozinhar' };
 
 export default function Definicoes() {
   const { cor, s, modo, mudarModo } = useTema();
   const router = useRouter();
-  const { pedido: p, minhas, lembretes, mudarLembretes, metas, dataPrecos, recolha, atualizarAgora } = useEstado();
+  const { pedido: p, minhas, lembretes, mudarLembretes, dataPrecos, recolha, atualizarAgora } = useEstado();
   const [recusado, setRecusado] = useState(false);
   async function lembrar(ligados: string[]) {
     const novos = { descongelar: ligados.includes('descongelar'), cozinhar: ligados.includes('cozinhar') };
@@ -98,12 +143,7 @@ export default function Definicoes() {
         </View>
       </View>
 
-      <View style={s.seccao}>
-        <Text role="heading" style={s.titulo}>Objetivos do dia</Text>
-        <Text style={s.suave}>São os totais do Diário. Começam nos valores de referência da UE para um adulto médio: ajuste-os a si, de preferência com um profissional de saúde.</Text>
-        {(Object.keys(METAS_NOMES) as (keyof Metas)[]).map((id) => <Meta key={id} id={id} />)}
-        {metas.kcal < 1200 && <Text style={s.erro}>Menos de 1200 kcal por dia é muito pouco para a maioria dos adultos. Fale primeiro com um profissional de saúde.</Text>}
-      </View>
+      <Objetivos />
 
       <View style={s.seccao}>
         <Text role="heading" style={s.titulo}>As minhas receitas</Text>

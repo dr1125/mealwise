@@ -3,7 +3,7 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from '
 import { AppState, Platform } from 'react-native';
 import { avisosDe, type Lembretes } from './avisos';
 import { paraIso, somarDias } from './datas';
-import { METAS, type Metas, type Registo } from './diario';
+import { calcularMetas, METAS, type Corpo, type Metas, type Registo } from './diario';
 import { INGREDIENTES } from './ingredientes';
 import { candidatas, juntarNaAgenda, lerOrcamento, planear, precosPara, resumoDoMes, semDespensa, somarRefeicoes, type Mesa, type Pedido, type Planeada, type Precos, type Vaga } from './logica';
 import { agendar } from './notificacoes';
@@ -41,7 +41,10 @@ function useEstadoInterno() {
   const [carrinho, setCarrinho] = useState<string[]>([]);
   const [lembretes, setLembretes] = useState(LEMBRETES);
   const [diario, setDiario] = useState<Registo[]>([]);
-  const [metas, setMetas] = useState(METAS);
+  /** Dados de quem usa a app; null: ainda não os deu. */
+  const [corpo, setCorpo] = useState<Corpo | null>(null);
+  /** Objetivos que a pessoa escreveu por cima dos calculados. */
+  const [ajustes, setAjustes] = useState<Partial<Metas>>({});
   const [hoje, setHoje] = useState(() => paraIso(new Date()));
   const [dados, setDados] = useState<Dados>({ atualizado: iniciais.atualizado, precos: iniciais.cadeias as Precos, receitas: [], vistas: [], versao: VERSAO });
   const [recolha, setRecolha] = useState<Recolha>('parada');
@@ -66,8 +69,8 @@ function useEstadoInterno() {
   useEffect(() => {
     (async () => {
       const meses = (await AsyncStorage.getAllKeys().catch(() => [])).filter((k) => k.startsWith('diario:'));
-      const [d, p, v, e, m, c, l, o, ...g] = await Promise.all([
-        ler<Dados>('dados'), ler<Pedido>('pedido'), ler<Planeada[]>('agenda'), ler<string[]>('escolhidas'), ler<Receita[]>('minhas'), ler<string[]>('carrinho'), ler<Lembretes>('lembretes'), ler<Metas>('metas'), ...meses.map((k) => ler<Registo[]>(k)),
+      const [d, p, v, e, m, c, l, o, b, ...g] = await Promise.all([
+        ler<Dados>('dados'), ler<Pedido>('pedido'), ler<Planeada[]>('agenda'), ler<string[]>('escolhidas'), ler<Receita[]>('minhas'), ler<string[]>('carrinho'), ler<Lembretes>('lembretes'), ler<Partial<Metas>>('metas'), ler<Corpo>('corpo'), ...meses.map((k) => ler<Registo[]>(k)),
       ]);
       // Uma versão nova da app pode trazer preços mais recentes do que os guardados.
       const atuais = d ? { ...d, ...(d.atualizado < iniciais.atualizado && { atualizado: iniciais.atualizado, precos: iniciais.cadeias as Precos }), ...(d.versao !== VERSAO && { vistas: [] }) } : dados;
@@ -77,7 +80,8 @@ function useEstadoInterno() {
       setMinhas(m ?? []);
       setCarrinho(c ?? []);
       if (l) setLembretes({ ...LEMBRETES, ...l });
-      if (o) setMetas({ ...METAS, ...o });
+      setAjustes(o ?? {});
+      setCorpo(b);
       setDiario(g.flatMap((x) => x ?? []));
       setEscolhidas(e);
       setPronto(true);
@@ -130,6 +134,10 @@ function useEstadoInterno() {
     setDiario(novo);
     guardar(`diario:${mes}`, novo.filter((r) => r.dia.startsWith(mes)));
   };
+  const mudarAjustes = (a: Partial<Metas>) => {
+    setAjustes(a);
+    guardar('metas', a);
+  };
   const mudarPedido = (mudanca: Partial<Pedido>) => {
     const p = { ...pedido, ...mudanca };
     setPedido(p);
@@ -151,13 +159,17 @@ function useEstadoInterno() {
     if (avisos) agendar(avisos);
   }, [marcaAvisos]);
   return {
-    pronto, pedido, mudarPedido, entre, minhas, carrinho, lembretes, agenda, hoje, ideiasPara, recolha, diario, metas,
+    pronto, pedido, mudarPedido, entre, minhas, carrinho, lembretes, agenda, hoje, ideiasPara, recolha, diario, corpo,
+    metas: { ...(corpo ? calcularMetas(corpo, pedido.objetivos) : METAS), ...ajustes }, ajustado: Object.keys(ajustes).length > 0,
     registar: (r: Registo) => mudarDiario([...diario, r], r.dia),
     apagarRegisto: (r: Registo) => mudarDiario(diario.filter((x) => x !== r), r.dia),
-    mudarMetas: (mudanca: Partial<Metas>) => {
-      const m = { ...metas, ...mudanca };
-      setMetas(m);
-      guardar('metas', m);
+    mudarMetas: (mudanca: Partial<Metas>) => mudarAjustes({ ...ajustes, ...mudanca }),
+    /** Volta aos objetivos calculados. */
+    limparMetas: () => mudarAjustes({}),
+    mudarCorpo: (c: Corpo) => {
+      setCorpo(c);
+      guardar('corpo', c);
+      mudarAjustes({});
     },
     respondeu: escolhidas !== null,
     precos: dados.precos,
