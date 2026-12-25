@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-25T12:21:26.077Z",
+ "atualizado": "2026-12-25T23:24:20.875Z",
  "cadeias": {
   "auchan": {
    "cebola": [
@@ -1195,6 +1195,16 @@
    ],
    "leite": [
     {
+     "preco": 0.85,
+     "tamanho": 1,
+     "url": "https://www.auchan.pt/pt/alimentacao/produtos-lacteos/leites/leite-uht/leite-uht-auchan-meio-gordo-1l/3010403.html"
+    },
+    {
+     "preco": 0.87,
+     "tamanho": 1,
+     "url": "https://www.auchan.pt/pt/alimentacao/produtos-lacteos/leites/leite-uht/leite-meio-gordo-auchan-a-mesa-em-portugal-acores-1l/3045094.html"
+    },
+    {
      "preco": 1.07,
      "tamanho": 1,
      "url": "https://www.auchan.pt/pt/alimentacao/produtos-lacteos/sem-lactose/leite-sem-lactose/leite-uht-sem-lactose-auchan-meio-gordo-1l/3998315.html",
@@ -1209,19 +1219,19 @@
      "sem": [
       "lactose"
      ]
-    },
-    {
-     "preco": 0.85,
-     "tamanho": 1,
-     "url": "https://www.auchan.pt/pt/alimentacao/produtos-lacteos/leites/leite-uht/leite-uht-auchan-meio-gordo-1l/3010403.html"
-    },
-    {
-     "preco": 0.87,
-     "tamanho": 1,
-     "url": "https://www.auchan.pt/pt/alimentacao/produtos-lacteos/leites/leite-uht/leite-meio-gordo-auchan-a-mesa-em-portugal-acores-1l/3045094.html"
     }
    ],
    "natas": [
+    {
+     "preco": 0.79,
+     "tamanho": 0.2,
+     "url": "https://www.auchan.pt/pt/alimentacao/produtos-lacteos/natas-bechamel-e-chantilly/natas/natas-uht-auchan-para-culinaria--50-de-gordura-200ml/3290450.html"
+    },
+    {
+     "preco": 1,
+     "tamanho": 0.2,
+     "url": "https://www.auchan.pt/pt/alimentacao/produtos-lacteos/natas-bechamel-e-chantilly/natas/natas-mimosa-uht-culinaria-200ml/780954.html"
+    },
     {
      "preco": 0.85,
      "tamanho": 0.2,
@@ -1237,16 +1247,6 @@
      "sem": [
       "lactose"
      ]
-    },
-    {
-     "preco": 0.79,
-     "tamanho": 0.2,
-     "url": "https://www.auchan.pt/pt/alimentacao/produtos-lacteos/natas-bechamel-e-chantilly/natas/natas-uht-auchan-para-culinaria--50-de-gordura-200ml/3290450.html"
-    },
-    {
-     "preco": 1,
-     "tamanho": 0.2,
-     "url": "https://www.auchan.pt/pt/alimentacao/produtos-lacteos/natas-bechamel-e-chantilly/natas/natas-mimosa-uht-culinaria-200ml/780954.html"
     }
    ],
    "manteiga": [
@@ -1394,6 +1394,21 @@
    ],
    "queijocreme": [
     {
+     "preco": 1.88,
+     "tamanho": 0.125,
+     "url": "https://www.auchan.pt/pt/produtos-frescos/queijaria/queijo-para-barrar/queijo-creme-classico-president-125g/822065.html"
+    },
+    {
+     "preco": 7.99,
+     "tamanho": 0.5,
+     "url": "https://www.auchan.pt/pt/produtos-frescos/queijaria/queijo-ralado-e-para-culinaria/queijo-creme-ipanema-catupiry-500gr/3947050.html"
+    },
+    {
+     "preco": 2.33,
+     "tamanho": 0.125,
+     "url": "https://www.auchan.pt/pt/produtos-frescos/queijaria/queijo-para-barrar/queijo-creme-de-cheddar-president-125g/719233.html"
+    },
+    {
      "preco": 1.49,
      "tamanho": 0.2,
      "url": "https://www.auchan.pt/pt/produtos-frescos/queijaria/queijo-sem-lactose/queijo-fresco-auchan-para-barrar-sem-lactose-200-g/3771233.html",
@@ -1408,21 +1423,6 @@
      "sem": [
       "lactose"
      ]
-    },
-    {
-     "preco": 1.88,
-     "tamanho": 0.125,
-     "url": "https://www.auchan.pt/pt/produtos-frescos/queijaria/queijo-para-barrar/queijo-creme-classico-president-125g/822065.html"
-    },
-    {
-     "preco": 7.99,
-     "tamanho": 0.5,
-     "url": "https://www.auchan.pt/pt/produtos-frescos/queijaria/queijo-ralado-e-para-culinaria/queijo-creme-ipanema-catupiry-500gr/3947050.html"
-    },
-    {
-     "preco": 2.33,
-     "tamanho": 0.125,
-     "url": "https://www.auchan.pt/pt/produtos-frescos/queijaria/queijo-para-barrar/queijo-creme-de-cheddar-president-125g/719233.html"
     }
    ],
    "ovos": [
@@ -1601,12 +1601,12 @@
     {
      "preco": 1.39,
      "tamanho": 0.15,
-     "url": "https://www.auchan.pt/pt/produtos-frescos/charcutaria/fiambre-de-porco/fiambre-da-perna-extra-auchan-fatias-finas-150-g/2179843.html"
+     "url": "https://www.auchan.pt/pt/produtos-frescos/charcutaria/chourico-bacon-e-outros/fiambre-da-perna-extra-auchan-cubos-2x75-g/2978054.html"
     },
     {
      "preco": 1.39,
      "tamanho": 0.15,
-     "url": "https://www.auchan.pt/pt/produtos-frescos/charcutaria/chourico-bacon-e-outros/fiambre-da-perna-extra-auchan-cubos-2x75-g/2978054.html"
+     "url": "https://www.auchan.pt/pt/produtos-frescos/charcutaria/fiambre-de-porco/fiambre-da-perna-extra-auchan-fatias-finas-150-g/2179843.html"
     }
    ],
    "frangointeiro": [
