@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-25T23:24:20.875Z",
+ "atualizado": "2026-12-25T23:41:09.803Z",
  "cadeias": {
   "auchan": {
    "cebola": [
@@ -1195,16 +1195,6 @@
    ],
    "leite": [
     {
-     "preco": 0.85,
-     "tamanho": 1,
-     "url": "https://www.auchan.pt/pt/alimentacao/produtos-lacteos/leites/leite-uht/leite-uht-auchan-meio-gordo-1l/3010403.html"
-    },
-    {
-     "preco": 0.87,
-     "tamanho": 1,
-     "url": "https://www.auchan.pt/pt/alimentacao/produtos-lacteos/leites/leite-uht/leite-meio-gordo-auchan-a-mesa-em-portugal-acores-1l/3045094.html"
-    },
-    {
      "preco": 1.07,
      "tamanho": 1,
      "url": "https://www.auchan.pt/pt/alimentacao/produtos-lacteos/sem-lactose/leite-sem-lactose/leite-uht-sem-lactose-auchan-meio-gordo-1l/3998315.html",
@@ -1219,19 +1209,19 @@
      "sem": [
       "lactose"
      ]
+    },
+    {
+     "preco": 0.85,
+     "tamanho": 1,
+     "url": "https://www.auchan.pt/pt/alimentacao/produtos-lacteos/leites/leite-uht/leite-uht-auchan-meio-gordo-1l/3010403.html"
+    },
+    {
+     "preco": 0.87,
+     "tamanho": 1,
+     "url": "https://www.auchan.pt/pt/alimentacao/produtos-lacteos/leites/leite-uht/leite-meio-gordo-auchan-a-mesa-em-portugal-acores-1l/3045094.html"
     }
    ],
    "natas": [
-    {
-     "preco": 0.79,
-     "tamanho": 0.2,
-     "url": "https://www.auchan.pt/pt/alimentacao/produtos-lacteos/natas-bechamel-e-chantilly/natas/natas-uht-auchan-para-culinaria--50-de-gordura-200ml/3290450.html"
-    },
-    {
-     "preco": 1,
-     "tamanho": 0.2,
-     "url": "https://www.auchan.pt/pt/alimentacao/produtos-lacteos/natas-bechamel-e-chantilly/natas/natas-mimosa-uht-culinaria-200ml/780954.html"
-    },
     {
      "preco": 0.85,
      "tamanho": 0.2,
@@ -1247,6 +1237,16 @@
      "sem": [
       "lactose"
      ]
+    },
+    {
+     "preco": 0.79,
+     "tamanho": 0.2,
+     "url": "https://www.auchan.pt/pt/alimentacao/produtos-lacteos/natas-bechamel-e-chantilly/natas/natas-uht-auchan-para-culinaria--50-de-gordura-200ml/3290450.html"
+    },
+    {
+     "preco": 1,
+     "tamanho": 0.2,
+     "url": "https://www.auchan.pt/pt/alimentacao/produtos-lacteos/natas-bechamel-e-chantilly/natas/natas-mimosa-uht-culinaria-200ml/780954.html"
     }
    ],
    "manteiga": [
