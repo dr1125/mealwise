@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-26T11:46:00.593Z",
+ "atualizado": "2026-12-26T22:10:22.763Z",
  "cadeias": {
   "auchan": {
    "cebola": [
@@ -874,24 +874,19 @@
    ],
    "leitecoco": [
     {
+     "preco": 1.99,
+     "tamanho": 0.4,
+     "url": "https://www.auchan.pt/pt/alimentacao/sabores-do-mundo/cozinha-asiatica/molhos-e-temperos/leite-de-coco-tai-400ml/1047344.html"
+    },
+    {
      "preco": 3.39,
      "tamanho": 0.5,
      "url": "https://www.auchan.pt/pt/alimentacao/sabores-do-mundo/cozinha-asiatica/molhos-e-temperos/leite-de-coco-auchan-com-tampa-500ml/3305018.html"
     },
     {
-     "preco": 3.44,
-     "tamanho": 0.5,
-     "url": "https://www.auchan.pt/pt/alimentacao/sabores-do-mundo/cozinha-asiatica/molhos-e-temperos/leite-de-coco-aroy-d-uht-100-500ml/3910905.html"
-    },
-    {
      "preco": 1.49,
      "tamanho": 0.2,
      "url": "https://www.auchan.pt/pt/alimentacao/sabores-do-mundo/cozinha-asiatica/molhos-e-temperos/leite-de-coco-auchan-200ml/2239116.html"
-    },
-    {
-     "preco": 1.99,
-     "tamanho": 0.25,
-     "url": "https://www.auchan.pt/pt/alimentacao/sabores-do-mundo/cozinha-asiatica/molhos-e-temperos/leite-de-coco-koala-garrafa-250ml/3669745.html"
     }
    ],
    "farinha": [
@@ -1390,14 +1385,19 @@
      ]
     },
     {
+     "preco": 1.39,
+     "tamanho": 1,
+     "url": "https://www.auchan.pt/pt/alimentacao/produtos-lacteos/iogurtes/magros-e-naturais/iogurte-auchan-natural-8x125g/1042304.html"
+    },
+    {
      "preco": 0.79,
      "tamanho": 0.5,
      "url": "https://www.auchan.pt/pt/alimentacao/produtos-lacteos/iogurtes/magros-e-naturais/iogurte-auchan-natural-4x125g/726765.html"
     },
     {
-     "preco": 0.8,
-     "tamanho": 0.5,
-     "url": "https://www.auchan.pt/pt/alimentacao/produtos-lacteos/iogurtes/magros-e-naturais/iogurte-auchan-magro-natural-4x125g/1065717.html"
+     "preco": 1.29,
+     "tamanho": 0.48,
+     "url": "https://www.auchan.pt/pt/alimentacao/produtos-lacteos/iogurtes/magros-e-naturais/iogurte-danone-aroma-natural-4x120g/887067.html"
     }
    ],
    "queijocreme": [
@@ -1655,14 +1655,14 @@
    ],
    "dourada": [
     {
-     "preco": 7.99,
+     "preco": 5.99,
      "tamanho": null,
-     "url": "https://www.auchan.pt/pt/produtos-frescos/peixaria/peixe-fresco/dourada-fresca-inteira-400600-kg/3357145.html"
+     "url": "https://www.auchan.pt/pt/produtos-frescos/peixaria/peixe-fresco/robalo-fresco-inteiro-300600-kg/3357146.html"
     },
     {
      "preco": 7.99,
      "tamanho": null,
-     "url": "https://www.auchan.pt/pt/produtos-frescos/peixaria/peixe-fresco/dourada-grande-kg/785278.html"
+     "url": "https://www.auchan.pt/pt/produtos-frescos/peixaria/peixe-fresco/dourada-fresca-inteira-400600-kg/3357145.html"
     }
    ],
    "polvo": [
