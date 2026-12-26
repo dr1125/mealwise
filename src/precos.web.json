@@ -1,8 +1,13 @@
 {
- "atualizado": "2026-12-25T23:41:09.803Z",
+ "atualizado": "2026-12-26T11:46:00.593Z",
  "cadeias": {
   "auchan": {
    "cebola": [
+    {
+     "preco": 2.48,
+     "tamanho": 2,
+     "url": "https://www.auchan.pt/pt/produtos-frescos/legumes/batatas-alho-e-cebola/cebola-auchan-2-kg/3653518.html"
+    },
     {
      "preco": 1.29,
      "tamanho": null,
@@ -67,14 +72,14 @@
    ],
    "batata": [
     {
-     "preco": 3.89,
-     "tamanho": 2.992,
-     "url": "https://www.auchan.pt/pt/produtos-frescos/legumes/batatas-alho-e-cebola/batata--vermelha-auchan-3-kg/3483188.html"
+     "preco": 5.59,
+     "tamanho": 4.991,
+     "url": "https://www.auchan.pt/pt/produtos-frescos/legumes/batatas-alho-e-cebola/batata-auchan-5-kg/3483252.html"
     },
     {
      "preco": 3.89,
      "tamanho": 2.992,
-     "url": "https://www.auchan.pt/pt/produtos-frescos/legumes/batatas-alho-e-cebola/batata-branca-auchan-3-kg/3858440.html"
+     "url": "https://www.auchan.pt/pt/produtos-frescos/legumes/batatas-alho-e-cebola/batata--vermelha-auchan-3-kg/3483188.html"
     },
     {
      "preco": 1.69,
@@ -420,6 +425,11 @@
     {
      "preco": 0.99,
      "tamanho": 0.05,
+     "url": "https://www.auchan.pt/pt/produtos-frescos/legumes/ervas-aromaticas/coentros-auchan-50-g/3854128.html"
+    },
+    {
+     "preco": 0.99,
+     "tamanho": 0.05,
      "url": "https://www.auchan.pt/pt/produtos-frescos/legumes/ervas-aromaticas/coentros-frescos-50g/673693.html"
     }
    ],
@@ -454,11 +464,6 @@
      "preco": 1.29,
      "tamanho": null,
      "url": "https://www.auchan.pt/pt/produtos-frescos/legumes/couves-brocolos-e-espinafres/couve-roxa-kg/20657.html"
-    },
-    {
-     "preco": 1.09,
-     "tamanho": 0.2,
-     "url": "https://www.auchan.pt/pt/produtos-frescos/legumes/couves-brocolos-e-espinafres/couve-roxa-ripada-200-g/3775892.html"
     }
    ],
    "rabanete": [
@@ -601,7 +606,7 @@
    ],
    "lima": [
     {
-     "preco": 3.99,
+     "preco": 3.49,
      "tamanho": null,
      "url": "https://www.auchan.pt/pt/produtos-frescos/fruta/laranjas-clementinas-e-limoes/lima-kg/234196.html"
     },
@@ -708,6 +713,11 @@
      "preco": 3.49,
      "tamanho": 0.699,
      "url": "https://www.auchan.pt/pt/produtos-frescos/fruta/banana-e-frutos-tropicais/abacate-hass-700g/68786.html"
+    },
+    {
+     "preco": 3.49,
+     "tamanho": 0.5,
+     "url": "https://www.auchan.pt/pt/produtos-frescos/fruta/banana-e-frutos-tropicais/abacate-hass-pronto-a-comer-500-g/3996452.html"
     }
    ],
    "arroz": [
@@ -894,6 +904,14 @@
      "preco": 0.79,
      "tamanho": 1,
      "url": "https://www.auchan.pt/pt/alimentacao/mercearia/farinha/farinha-trigo/farinha-de-trigo-auchan-com-fermento-1kg/56782.html"
+    },
+    {
+     "preco": 2.22,
+     "tamanho": 0.5,
+     "url": "https://www.auchan.pt/pt/biologicos-e-alternativas/sem-gluten/mercearia-sem-gluten/massas-e-farinhas-sem-gluten/farinha-nacional-sem-gluten-500g/2184789.html",
+     "sem": [
+      "gluten"
+     ]
     },
     {
      "preco": 5.9,
@@ -1133,11 +1151,6 @@
      "preco": 1.69,
      "tamanho": 0.449,
      "url": "https://www.auchan.pt/pt/alimentacao/mercearia/maionese-ketchup-mostarda-e-especialidades/maionese-ketchup-e-mostarda/maionese-light-auchan-450ml/3983435.html"
-    },
-    {
-     "preco": 1.49,
-     "tamanho": 0.24,
-     "url": "https://www.auchan.pt/pt/alimentacao/mercearia/maionese-ketchup-mostarda-e-especialidades/maionese-ketchup-e-mostarda/maionese-calve-top-down-240g/3196444.html"
     }
    ],
    "noz": [
@@ -1171,7 +1184,7 @@
    ],
    "caju": [
     {
-     "preco": 3.49,
+     "preco": 2.99,
      "tamanho": 0.25,
      "url": "https://www.auchan.pt/pt/produtos-frescos/fruta/frutos-secos-e-sementes/caju-com-sal-auchan-250g/3035290.html"
     },
@@ -1183,14 +1196,14 @@
    ],
    "sultanas": [
     {
+     "preco": 1.49,
+     "tamanho": 0.25,
+     "url": "https://www.auchan.pt/pt/produtos-frescos/fruta/frutos-secos-e-sementes/passas-uva-moscatel-auchan-250-g/3035151.html"
+    },
+    {
      "preco": 1.39,
      "tamanho": 0.2,
      "url": "https://www.auchan.pt/pt/produtos-frescos/fruta/frutos-secos-e-sementes/passas-uva-douradas-auchan-200-g/3035158.html"
-    },
-    {
-     "preco": 1.89,
-     "tamanho": 0.25,
-     "url": "https://www.auchan.pt/pt/produtos-frescos/fruta/frutos-secos-e-sementes/passas-uva-moscatel-auchan-250-g/3035151.html"
     }
    ],
    "leite": [
@@ -1244,9 +1257,9 @@
      "url": "https://www.auchan.pt/pt/alimentacao/produtos-lacteos/natas-bechamel-e-chantilly/natas/natas-uht-auchan-para-culinaria--50-de-gordura-200ml/3290450.html"
     },
     {
-     "preco": 1,
+     "preco": 0.85,
      "tamanho": 0.2,
-     "url": "https://www.auchan.pt/pt/alimentacao/produtos-lacteos/natas-bechamel-e-chantilly/natas/natas-mimosa-uht-culinaria-200ml/780954.html"
+     "url": "https://www.auchan.pt/pt/alimentacao/produtos-lacteos/natas-bechamel-e-chantilly/natas/natas-gresso-uht-200ml/159287.html"
     }
    ],
    "manteiga": [
@@ -1314,14 +1327,14 @@
    ],
    "queijoralado": [
     {
+     "preco": 1.39,
+     "tamanho": 0.2,
+     "url": "https://www.auchan.pt/pt/produtos-frescos/queijaria/queijo-ralado-e-para-culinaria/queijo-flamengo-auchan-ralado-200g/3285001.html"
+    },
+    {
      "preco": 1.09,
      "tamanho": 0.15,
      "url": "https://www.auchan.pt/pt/produtos-frescos/queijaria/queijo-ralado-e-para-culinaria/queijo-flamengo-polegar-ralado-150g/3753125.html"
-    },
-    {
-     "preco": 1.49,
-     "tamanho": 0.2,
-     "url": "https://www.auchan.pt/pt/produtos-frescos/queijaria/queijo-ralado-e-para-culinaria/queijo-flamengo-auchan-ralado-200g/3285001.html"
     },
     {
      "preco": 1.99,
@@ -1377,19 +1390,14 @@
      ]
     },
     {
-     "preco": 1.39,
-     "tamanho": 1,
-     "url": "https://www.auchan.pt/pt/alimentacao/produtos-lacteos/iogurtes/magros-e-naturais/iogurte-auchan-natural-8x125g/1042304.html"
-    },
-    {
      "preco": 0.79,
      "tamanho": 0.5,
      "url": "https://www.auchan.pt/pt/alimentacao/produtos-lacteos/iogurtes/magros-e-naturais/iogurte-auchan-natural-4x125g/726765.html"
     },
     {
-     "preco": 1.29,
-     "tamanho": 0.48,
-     "url": "https://www.auchan.pt/pt/alimentacao/produtos-lacteos/iogurtes/magros-e-naturais/iogurte-danone-aroma-natural-4x120g/887067.html"
+     "preco": 0.8,
+     "tamanho": 0.5,
+     "url": "https://www.auchan.pt/pt/alimentacao/produtos-lacteos/iogurtes/magros-e-naturais/iogurte-auchan-magro-natural-4x125g/1065717.html"
     }
    ],
    "queijocreme": [
@@ -1399,14 +1407,9 @@
      "url": "https://www.auchan.pt/pt/produtos-frescos/queijaria/queijo-para-barrar/queijo-creme-classico-president-125g/822065.html"
     },
     {
-     "preco": 7.99,
-     "tamanho": 0.5,
-     "url": "https://www.auchan.pt/pt/produtos-frescos/queijaria/queijo-ralado-e-para-culinaria/queijo-creme-ipanema-catupiry-500gr/3947050.html"
-    },
-    {
-     "preco": 2.33,
-     "tamanho": 0.125,
-     "url": "https://www.auchan.pt/pt/produtos-frescos/queijaria/queijo-para-barrar/queijo-creme-de-cheddar-president-125g/719233.html"
+     "preco": 2.29,
+     "tamanho": 0.15,
+     "url": "https://www.auchan.pt/pt/produtos-frescos/queijaria/queijo-para-barrar/queijo-creme-philadelphia-light-150gr/3529145.html"
     },
     {
      "preco": 1.49,
@@ -1538,6 +1541,11 @@
    ],
    "bacon": [
     {
+     "preco": 1.99,
+     "tamanho": 0.2,
+     "url": "https://www.auchan.pt/pt/produtos-frescos/charcutaria/chourico-bacon-e-outros/bacon-naco-auchan-200g/3947762.html"
+    },
+    {
      "preco": 2.19,
      "tamanho": 0.2,
      "url": "https://www.auchan.pt/pt/produtos-frescos/charcutaria/chourico-bacon-e-outros/bacon-fatias-polegar-200g/3679456.html"
@@ -1546,11 +1554,6 @@
      "preco": 1.79,
      "tamanho": 0.15,
      "url": "https://www.auchan.pt/pt/produtos-frescos/charcutaria/chourico-bacon-e-outros/bacon-extra-cubos-auchan-2x75g/3778663.html"
-    },
-    {
-     "preco": 1.59,
-     "tamanho": 0.08,
-     "url": "https://www.auchan.pt/pt/produtos-frescos/charcutaria/chourico-bacon-e-outros/bacon-porminho-extra-fatiado-preco-amigo-80g/2173627.html"
     }
    ],
    "chourico": [
@@ -1593,8 +1596,8 @@
     },
     {
      "preco": 2.69,
-     "tamanho": 0.07,
-     "url": "https://www.auchan.pt/pt/produtos-frescos/charcutaria/presunto/presunto-speck-auchan-igp-70g/3775638.html"
+     "tamanho": 0.08,
+     "url": "https://www.auchan.pt/pt/produtos-frescos/charcutaria/presunto/presunto-serrano-auchan-a-mesa-em-espanha-80g/3945391.html"
     }
    ],
    "fiambre": [
