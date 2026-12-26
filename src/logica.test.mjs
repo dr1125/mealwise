@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { avisosDe, mudarHora, temposDe } from './avisos.ts';
+import { avisosDe, horasDeAgua, mudarHora, temposDe } from './avisos.ts';
 import { GRUPOS, INGREDIENTES, nomePara, normalizar, reconhecer, RESTRICOES, trocasDe } from './ingredientes.ts';
 import { candidatas, chaveVaga, comprar, cumpreCasa, emFalta, juntarNaAgenda, lerMesa, mesaPropria, resumoDoMes, somarRefeicoes, semDespensa, compararCadeias, custoPorDose, podeComer, precosPara, doses, lerOrcamento, orcamentoPara, planear, restricoesDe, somar, vagasDoPeriodo } from './logica.ts';
 import { diaDaSemana, eData, intervalo, mudarMes, periodo, segundaDe, semanasDoMes, somarDias } from './datas.ts';
@@ -356,4 +356,14 @@ test('cada prato da fotografia tem valores que batem certo e o seu vetor', () =>
     assert.ok(r.kcal > 15 && r.kcal < 1200 && Math.abs(soma - r.kcal) < Math.max(25, r.kcal * 0.25), `${p.nome}: ${r.kcal} e ${soma}`);
     assert.ok(Math.abs(comerPrato('2026-12-25', p, 2).kcal - 2 * r.kcal) < 1e-6);
   }
+});
+
+test('os avisos de água respeitam o intervalo e as horas de sono', () => {
+  const l = { agua: true, aguaCada: 30, aguaDe: '08:00', aguaAte: '22:00' };
+  const h = horasDeAgua(l);
+  assert.deepEqual([h.length, h[0], h[1], h.at(-1)], [29, '08:00', '08:30', '22:00']);
+  assert.deepEqual(horasDeAgua({ ...l, aguaCada: 45, aguaAte: '10:00' }), ['08:00', '08:45', '09:30']);
+  assert.deepEqual(horasDeAgua({ ...l, aguaCada: 60, aguaDe: '22:30', aguaAte: '01:00' }), ['22:30', '23:30', '00:30']);
+  assert.equal(new Set(horasDeAgua({ ...l, aguaCada: 15, aguaDe: '00:30', aguaAte: '00:00' })).size, 95);
+  assert.deepEqual(horasDeAgua({ ...l, agua: false }), []);
 });

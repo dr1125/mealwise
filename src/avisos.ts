@@ -2,7 +2,7 @@ import { somarDias } from './datas.ts';
 import type { Planeada } from './logica.ts';
 import type { Receita, Refeicao } from './receitas.ts';
 
-export type Lembretes = { descongelar: boolean; cozinhar: boolean; almoco: string; jantar: string };
+export type Lembretes = { descongelar: boolean; cozinhar: boolean; almoco: string; jantar: string; agua: boolean; /** Minutos entre avisos para beber. */ aguaCada: number; aguaDe: string; aguaAte: string };
 export type Aviso = { id: string; quando: Date; titulo: string; corpo: string };
 
 const CONGELAVEIS = new Set('frango pernafrango peru carnepicada bifevaca lomboporco costeletaporco frangointeiro coelho bifeatum dourada polvo ameijoa salmao bacalhau pescada camarao lulas'.split(' '));
@@ -32,8 +32,22 @@ export function avisosDe(plano: (Planeada & { r?: Receita })[], l: Lembretes, ag
 export const temposDe = (passo: string) =>
   [...passo.matchAll(/(\d+)(?: a \d+)?\s*(min|h(?:ora)?s?\b)/gi)].map((m) => Number(m[1]) * (/^h/i.test(m[2]) ? 60 : 1)).filter((n) => n > 0 && n <= 600);
 
+const emMinutos = (hora: string) => Number(hora.slice(0, 2)) * 60 + Number(hora.slice(3));
+const emHora = (t: number) => `${String(Math.floor(t / 60)).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}`;
+
+/** Horas dos avisos para beber, iguais todos os dias. Quem trabalha de noite pode acabar já no dia seguinte. */
+export function horasDeAgua(l: Lembretes): string[] {
+  if (!l.agua) return [];
+  const de = emMinutos(l.aguaDe);
+  const ate = emMinutos(l.aguaAte);
+  const fim = ate < de ? ate + 24 * 60 : ate;
+  // shortcut: com 15 minutos são mais do que os 64 avisos que o iOS guarda, a tratar se houver app nativa para iPhone.
+  const horas: string[] = [];
+  for (let t = de; t <= fim; t += l.aguaCada) horas.push(emHora(t % (24 * 60)));
+  return horas;
+}
+
 /** «20:00» mais ou menos meias horas, dentro do mesmo dia. */
 export const mudarHora = (hora: string, minutos: number) => {
-  const t = Math.min(23 * 60 + 30, Math.max(0, Number(hora.slice(0, 2)) * 60 + Number(hora.slice(3)) + minutos));
-  return `${String(Math.floor(t / 60)).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}`;
+  return emHora(Math.min(23 * 60 + 30, Math.max(0, emMinutos(hora) + minutos)));
 };

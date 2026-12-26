@@ -1,7 +1,7 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { Platform, Pressable, ScrollView, Text, View } from 'react-native';
-import { mudarHora } from '../../avisos';
+import { horasDeAgua, mudarHora } from '../../avisos';
 import { Icone, Logotipo, type NomeIcone } from '../../desenhos';
 import { ATIVIDADES, corpoValido, lerValor, SEXOS, type Corpo, type Metas } from '../../diario';
 import { useEstado } from '../../estado';
@@ -15,19 +15,23 @@ import { Botao, Caixas, Campo, DIAS, euros } from '../../ui';
 
 const nomes = (ids: string[], todos: Record<string, string>, nada: string) => ids.map((id) => todos[id]).join(', ') || nada;
 
-function Hora({ nome, valor, mudar }: { nome: string; valor: string; mudar: (h: string) => void }) {
+function Passos({ nome, valor, menos, mais, mudar }: { nome: string; valor: string; menos: string; mais: string; mudar: (sentido: 1 | -1) => void }) {
   const { s } = useTema();
   return (
     <View style={s.linha}>
       <Text style={s.texto}>{nome}</Text>
       <View style={[s.linha, { gap: 8 }]}>
-        <Pressable role="button" aria-label={`${nome} mais cedo`} style={s.botaoRedondo} onPress={() => mudar(mudarHora(valor, -30))}><Text style={s.sinal}>−</Text></Pressable>
+        <Pressable role="button" aria-label={`${nome} ${menos}`} style={s.botaoRedondo} onPress={() => mudar(-1)}><Text style={s.sinal}>−</Text></Pressable>
         <Text style={[s.numero, { minWidth: 62 }]} aria-live="polite">{valor}</Text>
-        <Pressable role="button" aria-label={`${nome} mais tarde`} style={s.botaoRedondo} onPress={() => mudar(mudarHora(valor, 30))}><Text style={s.sinal}>+</Text></Pressable>
+        <Pressable role="button" aria-label={`${nome} ${mais}`} style={s.botaoRedondo} onPress={() => mudar(1)}><Text style={s.sinal}>+</Text></Pressable>
       </View>
     </View>
   );
 }
+
+const Hora = ({ nome, valor, mudar }: { nome: string; valor: string; mudar: (h: string) => void }) => (
+  <Passos nome={nome} valor={valor} menos="mais cedo" mais="mais tarde" mudar={(sentido) => mudar(mudarHora(valor, sentido * 30))} />
+);
 
 const METAS_NOMES: Record<keyof Metas, string> = { kcal: 'Calorias (kcal)', proteina: 'Proteína (g)', hidratos: 'Hidratos (g)', gordura: 'Gordura (g)', agua: 'Água e bebidas (ml)' };
 
@@ -90,7 +94,8 @@ function Objetivos() {
 }
 
 const WEB = Platform.OS === 'web';
-const LEMBRAR = { descongelar: 'Descongelar na véspera', cozinhar: 'Hora de cozinhar' };
+const LEMBRAR = { descongelar: 'Descongelar na véspera', cozinhar: 'Hora de cozinhar', agua: 'Beber água' };
+type Lembrar = keyof typeof LEMBRAR;
 
 export default function Definicoes() {
   const { cor, s, modo, mudarModo } = useTema();
@@ -98,8 +103,8 @@ export default function Definicoes() {
   const { pedido: p, minhas, lembretes, mudarLembretes, dataPrecos, recolha, atualizarAgora } = useEstado();
   const [recusado, setRecusado] = useState(false);
   async function lembrar(ligados: string[]) {
-    const novos = { descongelar: ligados.includes('descongelar'), cozinhar: ligados.includes('cozinhar') };
-    const liga = (novos.descongelar && !lembretes.descongelar) || (novos.cozinhar && !lembretes.cozinhar);
+    const novos = { descongelar: ligados.includes('descongelar'), cozinhar: ligados.includes('cozinhar'), agua: ligados.includes('agua') };
+    const liga = ligados.some((k) => !lembretes[k as Lembrar]);
     const pode = !liga || (await pedirPermissao());
     setRecusado(!pode);
     if (pode) mudarLembretes(novos);
@@ -158,14 +163,22 @@ export default function Definicoes() {
 
       <View style={s.seccao}>
         <Text role="heading" style={s.titulo}>Lembretes</Text>
-        <Text style={s.suave}>{WEB ? 'Na véspera, o Início mostra o que é preciso descongelar. Nesta versão, a app não envia avisos.' : 'Avisos sobre o que planeou. Podem chegar uns minutos depois da hora.'}</Text>
-        {!WEB && <Caixas opcoes={LEMBRAR} escolhidas={Object.keys(LEMBRAR).filter((k) => lembretes[k as keyof typeof LEMBRAR])} mudar={lembrar} />}
+        <Text style={s.suave}>{WEB ? 'Na véspera, o Início mostra o que é preciso descongelar. Nesta versão, a app não envia avisos.' : 'Avisos sobre o que planeou e para beber água. Podem chegar uns minutos depois da hora.'}</Text>
+        {!WEB && <Caixas opcoes={LEMBRAR} escolhidas={Object.keys(LEMBRAR).filter((k) => lembretes[k as Lembrar])} mudar={lembrar} />}
         {recusado && <Text role="alert" style={s.erro}>O telemóvel não deixa a app enviar avisos. Autorize as notificações da MealWise nas definições do telemóvel.</Text>}
         {lembretes.descongelar && <Text style={s.suave}>O aviso para descongelar chega às 20:00 da véspera.</Text>}
         {lembretes.cozinhar && (
           <>
             <Hora nome="Almoço à mesa" valor={lembretes.almoco} mudar={(almoco) => mudarLembretes({ almoco })} />
             <Hora nome="Jantar à mesa" valor={lembretes.jantar} mudar={(jantar) => mudarLembretes({ jantar })} />
+          </>
+        )}
+        {lembretes.agua && (
+          <>
+            <Passos nome="Beber água a cada" valor={`${lembretes.aguaCada} min`} menos="menos tempo" mais="mais tempo" mudar={(sentido) => mudarLembretes({ aguaCada: Math.min(240, Math.max(15, lembretes.aguaCada + sentido * 15)) })} />
+            <Hora nome="Primeiro aviso" valor={lembretes.aguaDe} mudar={(aguaDe) => mudarLembretes({ aguaDe })} />
+            <Hora nome="Não avisar depois das" valor={lembretes.aguaAte} mudar={(aguaAte) => mudarLembretes({ aguaAte })} />
+            <Text style={s.suave} aria-live="polite">Avisos por dia: {horasDeAgua(lembretes).length}, todos os dias, mesmo sem abrir a app.</Text>
           </>
         )}
       </View>

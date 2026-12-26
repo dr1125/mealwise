@@ -1,12 +1,12 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 import { AppState, Platform } from 'react-native';
-import { avisosDe, type Lembretes } from './avisos';
+import { avisosDe, horasDeAgua, type Lembretes } from './avisos';
 import { paraIso, somarDias } from './datas';
 import { calcularMetas, METAS, type Corpo, type Metas, type Registo } from './diario';
 import { INGREDIENTES } from './ingredientes';
 import { candidatas, juntarNaAgenda, lerOrcamento, planear, precosPara, resumoDoMes, semDespensa, somarRefeicoes, type Mesa, type Pedido, type Planeada, type Precos, type Vaga } from './logica';
-import { agendar } from './notificacoes';
+import { agendar, agendarAgua, limparAvisosAgua } from './notificacoes';
 import { iniciais } from './iniciais';
 import { RECEITAS, REFEICOES, type Receita, type Refeicao } from './receitas';
 import { juntarPrecos, recolherPrecos, recolherReceitas } from './recolha';
@@ -19,7 +19,7 @@ const VERSAO = 2;
 const UM_DIA = 24 * 60 * 60 * 1000;
 const PEDIDO: Pedido = { adultos: 2, criancas: 0, restricoes: [], objetivos: [], equipamento: ['fogao'], despensa: [], casa: 'todas', dias: ['seg', 'ter', 'qua', 'qui', 'sex'], refeicoes: ['almoco', 'jantar'], orcamento: '' };
 
-const LEMBRETES: Lembretes = { descongelar: false, cozinhar: false, almoco: '13:00', jantar: '20:00' };
+const LEMBRETES: Lembretes = { descongelar: false, cozinhar: false, almoco: '13:00', jantar: '20:00', agua: false, aguaCada: 30, aguaDe: '08:00', aguaAte: '22:00' };
 
 const ler = async <T,>(chave: string): Promise<T | null> => {
   try {
@@ -94,8 +94,10 @@ function useEstadoInterno() {
   // A app pode ficar aberta de um dia para o outro.
   useEffect(() => {
     const aberta = paraIso(new Date());
+    limparAvisosAgua();
     const escuta = AppState.addEventListener('change', (e) => {
       if (e !== 'active') return;
+      limparAvisosAgua();
       const agora = paraIso(new Date());
       // Na versão web, os preços de um novo dia só chegam ao carregar a página outra vez.
       if (Platform.OS === 'web' && agora !== aberta) location.reload();
@@ -158,6 +160,10 @@ function useEstadoInterno() {
   useEffect(() => {
     if (avisos) agendar(avisos);
   }, [marcaAvisos]);
+  const horasAgua = pronto ? horasDeAgua(lembretes).join() : null;
+  useEffect(() => {
+    if (horasAgua !== null) agendarAgua(horasAgua ? horasAgua.split(',') : []);
+  }, [horasAgua]);
   return {
     pronto, pedido, mudarPedido, entre, minhas, carrinho, lembretes, agenda, hoje, ideiasPara, recolha, diario, corpo,
     metas: { ...(corpo ? calcularMetas(corpo, pedido.objetivos) : METAS), ...ajustes }, ajustado: Object.keys(ajustes).length > 0,
