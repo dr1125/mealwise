@@ -53,11 +53,16 @@ export function Prato({ receita, tamanho = 56 }: { receita: Receita; tamanho?: n
 }
 
 /** No modo escuro vai sobre branco: o verde-escuro do nome não se lia no fundo da app. */
+export const AUTOR = 'Feita por Duarte Rei';
+
 export function Logotipo() {
-  const { eEscuro } = useTema();
+  const { s, eEscuro } = useTema();
   return (
-    <View style={[{ alignSelf: 'center' }, eEscuro && { backgroundColor: '#FFFFFF', borderRadius: 24, padding: 16 }]}>
-      <Image source={require('../assets/logotipo.png')} aria-label="MealWise. Planeia. Cozinha. Poupa." style={{ width: 190, height: 190 * (633 / 720) }} />
+    <View style={{ alignSelf: 'center', alignItems: 'center', gap: 10 }}>
+      <View style={eEscuro && { backgroundColor: '#FFFFFF', borderRadius: 24, padding: 16 }}>
+        <Image source={require('../assets/logotipo.png')} aria-label="MealWise. Planeia. Cozinha. Poupa." style={{ width: 190, height: 190 * (633 / 720) }} />
+      </View>
+      <Text style={s.suave}>{AUTOR}</Text>
     </View>
   );
 }
