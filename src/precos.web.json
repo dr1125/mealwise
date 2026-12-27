@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-27T11:53:06.232Z",
+ "atualizado": "2026-12-27T16:17:35.643Z",
  "cadeias": {
   "auchan": {
    "cebola": [
@@ -351,11 +351,6 @@
      "preco": 2.19,
      "tamanho": 1,
      "url": "https://www.auchan.pt/pt/congelados/legumes-e-fruta/legumes/ervilhas-auchan-extrafinas-1kg/983853.html"
-    },
-    {
-     "preco": 0.85,
-     "tamanho": 0.25,
-     "url": "https://www.auchan.pt/pt/alimentacao/mercearia/conservas/cogumelo-milho-ervilha-feijao-e-outros/ervilhas-polegar-ao-natural-390%28250%29g/3833419.html"
     },
     {
      "preco": 1.94,
@@ -969,6 +964,21 @@
    ],
    "pao": [
     {
+     "preco": 0.98,
+     "tamanho": 0.601,
+     "url": "https://www.auchan.pt/pt/alimentacao/mercearia/tostas-e-pao-embalado/pao-embalado/pao-de-forma-auchan-600g/3930693.html"
+    },
+    {
+     "preco": 1.39,
+     "tamanho": 0.799,
+     "url": "https://www.auchan.pt/pt/alimentacao/mercearia/tostas-e-pao-embalado/pao-embalado/pao-de-forma-auchan-especial-torradas-800-g/3936791.html"
+    },
+    {
+     "preco": 1.15,
+     "tamanho": 0.599,
+     "url": "https://www.auchan.pt/pt/alimentacao/mercearia/tostas-e-pao-embalado/pao-embalado/pao-de-forma-auchan-trigo-integral-600-g/3963430.html"
+    },
+    {
      "preco": 4.09,
      "tamanho": 0.5,
      "url": "https://www.auchan.pt/pt/congelados/padaria-e-pastelaria/padaria-e-pao-de-queijo/pao-garcia-forma-cereais-sem-gluten-500g/3075949.html",
@@ -999,21 +1009,6 @@
      "sem": [
       "gluten"
      ]
-    },
-    {
-     "preco": 0.98,
-     "tamanho": 0.601,
-     "url": "https://www.auchan.pt/pt/alimentacao/mercearia/tostas-e-pao-embalado/pao-embalado/pao-de-forma-auchan-600g/3930693.html"
-    },
-    {
-     "preco": 1.39,
-     "tamanho": 0.799,
-     "url": "https://www.auchan.pt/pt/alimentacao/mercearia/tostas-e-pao-embalado/pao-embalado/pao-de-forma-auchan-especial-torradas-800-g/3936791.html"
-    },
-    {
-     "preco": 1.15,
-     "tamanho": 0.599,
-     "url": "https://www.auchan.pt/pt/alimentacao/mercearia/tostas-e-pao-embalado/pao-embalado/pao-de-forma-auchan-trigo-integral-600-g/3963430.html"
     }
    ],
    "paoralado": [
@@ -1192,6 +1187,13 @@
      "preco": 2.89,
      "tamanho": 0.2,
      "url": "https://www.auchan.pt/pt/produtos-frescos/fruta/frutos-secos-e-sementes/caju-cru-auchan-200-g/3035299.html"
+    }
+   ],
+   "avela": [
+    {
+     "preco": 4.39,
+     "tamanho": 0.175,
+     "url": "https://www.auchan.pt/pt/produtos-frescos/fruta/frutos-secos-e-sementes/miolo-de-avela-torrada-auchan-175-g/3035307.html"
     }
    ],
    "sultanas": [
@@ -1539,9 +1541,9 @@
      "url": "https://www.auchan.pt/pt/produtos-frescos/talho/porco/costeletas-do-cachaco-porco-auchan-kg/3450505.html"
     },
     {
-     "preco": 5.39,
+     "preco": 4.99,
      "tamanho": null,
-     "url": "https://www.auchan.pt/pt/produtos-frescos/talho/porco/costeletas-mistas-de-porco-embalagem-familiar-auchan-kg/3354039.html"
+     "url": "https://www.auchan.pt/pt/produtos-frescos/talho/porco/costeletas-do-lombo-porco-auchan-kg/3450504.html"
     }
    ],
    "bacon": [
@@ -1600,26 +1602,26 @@
      "url": "https://www.auchan.pt/pt/produtos-frescos/charcutaria/presunto/presunto-fatias-polegar-7-meses-de-cura-200-g/3707368.html"
     },
     {
-     "preco": 1.99,
-     "tamanho": 0.07,
-     "url": "https://www.auchan.pt/pt/produtos-frescos/charcutaria/presunto/presunto-reserva-auchan-9-meses-de-cura-fatias-70-g/2294818.html"
-    },
-    {
      "preco": 2.69,
      "tamanho": 0.08,
      "url": "https://www.auchan.pt/pt/produtos-frescos/charcutaria/presunto/presunto-serrano-auchan-a-mesa-em-espanha-80g/3945391.html"
+    },
+    {
+     "preco": 2.89,
+     "tamanho": 0.07,
+     "url": "https://www.auchan.pt/pt/produtos-frescos/charcutaria/presunto/presunto-fatiado-damatta-reserva-12-meses-de-cura-70g/3873332.html"
     }
    ],
    "fiambre": [
     {
      "preco": 1.39,
      "tamanho": 0.15,
-     "url": "https://www.auchan.pt/pt/produtos-frescos/charcutaria/chourico-bacon-e-outros/fiambre-da-perna-extra-auchan-cubos-2x75-g/2978054.html"
+     "url": "https://www.auchan.pt/pt/produtos-frescos/charcutaria/fiambre-de-porco/fiambre-da-perna-extra-auchan-fatias-finas-150-g/2179843.html"
     },
     {
      "preco": 1.39,
      "tamanho": 0.15,
-     "url": "https://www.auchan.pt/pt/produtos-frescos/charcutaria/fiambre-de-porco/fiambre-da-perna-extra-auchan-fatias-finas-150-g/2179843.html"
+     "url": "https://www.auchan.pt/pt/produtos-frescos/charcutaria/chourico-bacon-e-outros/fiambre-da-perna-extra-auchan-cubos-2x75-g/2978054.html"
     }
    ],
    "frangointeiro": [
