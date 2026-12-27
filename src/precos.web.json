@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-26T22:10:22.763Z",
+ "atualizado": "2026-12-27T11:53:06.232Z",
  "cadeias": {
   "auchan": {
    "cebola": [
@@ -464,6 +464,11 @@
      "preco": 1.29,
      "tamanho": null,
      "url": "https://www.auchan.pt/pt/produtos-frescos/legumes/couves-brocolos-e-espinafres/couve-roxa-kg/20657.html"
+    },
+    {
+     "preco": 1.09,
+     "tamanho": 0.2,
+     "url": "https://www.auchan.pt/pt/produtos-frescos/legumes/couves-brocolos-e-espinafres/couve-roxa-ripada-200-g/3775892.html"
     }
    ],
    "rabanete": [
@@ -964,21 +969,6 @@
    ],
    "pao": [
     {
-     "preco": 0.98,
-     "tamanho": 0.601,
-     "url": "https://www.auchan.pt/pt/alimentacao/mercearia/tostas-e-pao-embalado/pao-embalado/pao-de-forma-auchan-600g/3930693.html"
-    },
-    {
-     "preco": 1.39,
-     "tamanho": 0.799,
-     "url": "https://www.auchan.pt/pt/alimentacao/mercearia/tostas-e-pao-embalado/pao-embalado/pao-de-forma-auchan-especial-torradas-800-g/3936791.html"
-    },
-    {
-     "preco": 1.15,
-     "tamanho": 0.599,
-     "url": "https://www.auchan.pt/pt/alimentacao/mercearia/tostas-e-pao-embalado/pao-embalado/pao-de-forma-auchan-trigo-integral-600-g/3963430.html"
-    },
-    {
      "preco": 4.09,
      "tamanho": 0.5,
      "url": "https://www.auchan.pt/pt/congelados/padaria-e-pastelaria/padaria-e-pao-de-queijo/pao-garcia-forma-cereais-sem-gluten-500g/3075949.html",
@@ -1009,6 +999,21 @@
      "sem": [
       "gluten"
      ]
+    },
+    {
+     "preco": 0.98,
+     "tamanho": 0.601,
+     "url": "https://www.auchan.pt/pt/alimentacao/mercearia/tostas-e-pao-embalado/pao-embalado/pao-de-forma-auchan-600g/3930693.html"
+    },
+    {
+     "preco": 1.39,
+     "tamanho": 0.799,
+     "url": "https://www.auchan.pt/pt/alimentacao/mercearia/tostas-e-pao-embalado/pao-embalado/pao-de-forma-auchan-especial-torradas-800-g/3936791.html"
+    },
+    {
+     "preco": 1.15,
+     "tamanho": 0.599,
+     "url": "https://www.auchan.pt/pt/alimentacao/mercearia/tostas-e-pao-embalado/pao-embalado/pao-de-forma-auchan-trigo-integral-600-g/3963430.html"
     }
    ],
    "paoralado": [
@@ -1231,6 +1236,16 @@
    ],
    "natas": [
     {
+     "preco": 0.79,
+     "tamanho": 0.2,
+     "url": "https://www.auchan.pt/pt/alimentacao/produtos-lacteos/natas-bechamel-e-chantilly/natas/natas-uht-auchan-para-culinaria--50-de-gordura-200ml/3290450.html"
+    },
+    {
+     "preco": 0.85,
+     "tamanho": 0.2,
+     "url": "https://www.auchan.pt/pt/alimentacao/produtos-lacteos/natas-bechamel-e-chantilly/natas/natas-gresso-uht-200ml/159287.html"
+    },
+    {
      "preco": 0.85,
      "tamanho": 0.2,
      "url": "https://www.auchan.pt/pt/alimentacao/produtos-lacteos/natas-bechamel-e-chantilly/natas/nata-uht-auchan-para-culinaria-sem-lactose-200ml/2945855.html",
@@ -1245,16 +1260,6 @@
      "sem": [
       "lactose"
      ]
-    },
-    {
-     "preco": 0.79,
-     "tamanho": 0.2,
-     "url": "https://www.auchan.pt/pt/alimentacao/produtos-lacteos/natas-bechamel-e-chantilly/natas/natas-uht-auchan-para-culinaria--50-de-gordura-200ml/3290450.html"
-    },
-    {
-     "preco": 0.85,
-     "tamanho": 0.2,
-     "url": "https://www.auchan.pt/pt/alimentacao/produtos-lacteos/natas-bechamel-e-chantilly/natas/natas-gresso-uht-200ml/159287.html"
     }
    ],
    "manteiga": [
@@ -1549,6 +1554,11 @@
      "preco": 2.19,
      "tamanho": 0.2,
      "url": "https://www.auchan.pt/pt/produtos-frescos/charcutaria/chourico-bacon-e-outros/bacon-fatias-polegar-200g/3679456.html"
+    },
+    {
+     "preco": 1.59,
+     "tamanho": 0.08,
+     "url": "https://www.auchan.pt/pt/produtos-frescos/charcutaria/chourico-bacon-e-outros/bacon-porminho-extra-fatiado-preco-amigo-80g/2173627.html"
     },
     {
      "preco": 1.79,
