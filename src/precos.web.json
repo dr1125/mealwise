@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-27T16:17:35.643Z",
+ "atualizado": "2026-12-28T14:29:27.290Z",
  "cadeias": {
   "auchan": {
    "cebola": [
@@ -94,9 +94,9 @@
      "url": "https://www.auchan.pt/pt/produtos-frescos/legumes/batatas-alho-e-cebola/batata-doce-auchan-polpa-amarela-kg/4009936.html"
     },
     {
-     "preco": 1.19,
-     "tamanho": 0.5,
-     "url": "https://www.auchan.pt/pt/produtos-frescos/legumes/batatas-alho-e-cebola/batata-doce-baby-auchan-polpa-laranja-500-g/4014739.html"
+     "preco": 2.49,
+     "tamanho": null,
+     "url": "https://www.auchan.pt/pt/produtos-frescos/legumes/batatas-alho-e-cebola/batata-doce-laranja-kg/126700.html"
     }
    ],
    "curgete": [
@@ -144,7 +144,7 @@
    ],
    "couve": [
     {
-     "preco": 0.49,
+     "preco": 0.99,
      "tamanho": null,
      "url": "https://www.auchan.pt/pt/produtos-frescos/legumes/couves-brocolos-e-espinafres/couve-portuguesa-kg/22005.html"
     },
@@ -459,11 +459,6 @@
      "preco": 1.29,
      "tamanho": null,
      "url": "https://www.auchan.pt/pt/produtos-frescos/legumes/couves-brocolos-e-espinafres/couve-roxa-kg/20657.html"
-    },
-    {
-     "preco": 1.09,
-     "tamanho": 0.2,
-     "url": "https://www.auchan.pt/pt/produtos-frescos/legumes/couves-brocolos-e-espinafres/couve-roxa-ripada-200-g/3775892.html"
     }
    ],
    "rabanete": [
@@ -560,24 +555,19 @@
    ],
    "kiwi": [
     {
+     "preco": 3.49,
+     "tamanho": 1,
+     "url": "https://www.auchan.pt/pt/produtos-frescos/fruta/banana-e-frutos-tropicais/kiwi-auchan-cultivamos-o-bom-1-kg/3424980.html"
+    },
+    {
      "preco": 3.99,
      "tamanho": null,
      "url": "https://www.auchan.pt/pt/produtos-frescos/fruta/banana-e-frutos-tropicais/kiwi-auchan-cultivamos-o-bom-kg/3425057.html"
     },
     {
-     "preco": 4.99,
-     "tamanho": null,
-     "url": "https://www.auchan.pt/pt/produtos-frescos/fruta/banana-e-frutos-tropicais/kiwi-verde-zespri-kg/28556.html"
-    },
-    {
      "preco": 3.49,
      "tamanho": 0.5,
      "url": "https://www.auchan.pt/pt/produtos-frescos/fruta/banana-e-frutos-tropicais/kiwi-zespri-500g/57426.html"
-    },
-    {
-     "preco": 3.99,
-     "tamanho": 0.5,
-     "url": "https://www.auchan.pt/pt/produtos-frescos/fruta/banana-e-frutos-tropicais/kiwi-polpa-amarela-zespri-500g/158904.html"
     }
    ],
    "melancia": [
@@ -664,14 +654,14 @@
    ],
    "pera": [
     {
+     "preco": 1.99,
+     "tamanho": 1,
+     "url": "https://www.auchan.pt/pt/produtos-frescos/fruta/fruta-da-epoca/pera-rocha-oeste-dop-auchan--1-kg/3355850.html"
+    },
+    {
      "preco": 2.49,
      "tamanho": null,
      "url": "https://www.auchan.pt/pt/produtos-frescos/fruta/fruta-da-epoca/pera-rocha-auchan-kg/3356405.html"
-    },
-    {
-     "preco": 2.69,
-     "tamanho": null,
-     "url": "https://www.auchan.pt/pt/produtos-frescos/fruta/macas-peras-e-uvas/pera-rocha-do-oeste-dop-auchan-cultivamos-o-bom-kg/516472.html"
     }
    ],
    "morango": [
@@ -775,6 +765,14 @@
      "preco": 1.19,
      "tamanho": 0.5,
      "url": "https://www.auchan.pt/pt/alimentacao/mercearia/arroz-e-massa/massas-especialidades/couscous-auchan-graos-finos-500g/2381804.html"
+    },
+    {
+     "preco": 3.19,
+     "tamanho": 0.375,
+     "url": "https://www.auchan.pt/pt/biologicos-e-alternativas/sem-gluten/mercearia-sem-gluten/massas-e-farinhas-sem-gluten/couscous-de-milho-auchan-milho-sem-gluten-375g/3020856.html",
+     "sem": [
+      "gluten"
+     ]
     }
    ],
    "grao": [
@@ -1116,14 +1114,14 @@
    ],
    "azeitonas": [
     {
-     "preco": 1.09,
-     "tamanho": 0.21,
-     "url": "https://www.auchan.pt/pt/alimentacao/mercearia/conservas/azeitona-pickles-e-tremoco/azeitona-verde-auchan-inteira-manzanilha-350%28210%29g/394457.html"
-    },
-    {
      "preco": 3.1,
      "tamanho": 0.56,
      "url": "https://www.auchan.pt/pt/alimentacao/mercearia/conservas/azeitona-pickles-e-tremoco/azeitona-preta-auchan-inteira-oxidada-900%28560%29g/646773.html"
+    },
+    {
+     "preco": 1.2,
+     "tamanho": 0.21,
+     "url": "https://www.auchan.pt/pt/alimentacao/mercearia/conservas/azeitona-pickles-e-tremoco/azeitona-preta-auchan-inteira-oxidada-350%28210%29g/578251.html"
     },
     {
      "preco": 0.85,
@@ -1210,6 +1208,16 @@
    ],
    "leite": [
     {
+     "preco": 0.85,
+     "tamanho": 1,
+     "url": "https://www.auchan.pt/pt/alimentacao/produtos-lacteos/leites/leite-uht/leite-uht-auchan-meio-gordo-1l/3010403.html"
+    },
+    {
+     "preco": 0.87,
+     "tamanho": 1,
+     "url": "https://www.auchan.pt/pt/alimentacao/produtos-lacteos/leites/leite-uht/leite-meio-gordo-auchan-a-mesa-em-portugal-acores-1l/3045094.html"
+    },
+    {
      "preco": 1.07,
      "tamanho": 1,
      "url": "https://www.auchan.pt/pt/alimentacao/produtos-lacteos/sem-lactose/leite-sem-lactose/leite-uht-sem-lactose-auchan-meio-gordo-1l/3998315.html",
@@ -1224,29 +1232,9 @@
      "sem": [
       "lactose"
      ]
-    },
-    {
-     "preco": 0.85,
-     "tamanho": 1,
-     "url": "https://www.auchan.pt/pt/alimentacao/produtos-lacteos/leites/leite-uht/leite-uht-auchan-meio-gordo-1l/3010403.html"
-    },
-    {
-     "preco": 0.87,
-     "tamanho": 1,
-     "url": "https://www.auchan.pt/pt/alimentacao/produtos-lacteos/leites/leite-uht/leite-meio-gordo-auchan-a-mesa-em-portugal-acores-1l/3045094.html"
     }
    ],
    "natas": [
-    {
-     "preco": 0.79,
-     "tamanho": 0.2,
-     "url": "https://www.auchan.pt/pt/alimentacao/produtos-lacteos/natas-bechamel-e-chantilly/natas/natas-uht-auchan-para-culinaria--50-de-gordura-200ml/3290450.html"
-    },
-    {
-     "preco": 0.85,
-     "tamanho": 0.2,
-     "url": "https://www.auchan.pt/pt/alimentacao/produtos-lacteos/natas-bechamel-e-chantilly/natas/natas-gresso-uht-200ml/159287.html"
-    },
     {
      "preco": 0.85,
      "tamanho": 0.2,
@@ -1262,6 +1250,16 @@
      "sem": [
       "lactose"
      ]
+    },
+    {
+     "preco": 0.79,
+     "tamanho": 0.2,
+     "url": "https://www.auchan.pt/pt/alimentacao/produtos-lacteos/natas-bechamel-e-chantilly/natas/natas-uht-auchan-para-culinaria--50-de-gordura-200ml/3290450.html"
+    },
+    {
+     "preco": 0.85,
+     "tamanho": 0.2,
+     "url": "https://www.auchan.pt/pt/alimentacao/produtos-lacteos/natas-bechamel-e-chantilly/natas/natas-gresso-uht-200ml/159287.html"
     }
    ],
    "manteiga": [
@@ -1287,19 +1285,14 @@
      "url": "https://www.auchan.pt/pt/alimentacao/produtos-lacteos/manteiga-cremes-e-margarina/manteiga/manteiga-gresso-com-sal-250g/358612.html"
     },
     {
-     "preco": 1.99,
+     "preco": 2.09,
      "tamanho": 0.25,
-     "url": "https://www.auchan.pt/pt/alimentacao/produtos-lacteos/manteiga-cremes-e-margarina/manteiga/manteiga-primor-com-sal-em-papel-250g/1148837.html"
+     "url": "https://www.auchan.pt/pt/alimentacao/produtos-lacteos/manteiga-cremes-e-margarina/manteiga/manteiga-com-sal-auchan-a-mesa-em-portugal-acores-250g/523676.html"
     },
     {
      "preco": 1.59,
      "tamanho": 0.125,
      "url": "https://www.auchan.pt/pt/alimentacao/produtos-lacteos/manteiga-cremes-e-margarina/manteiga/manteiga-mimosa-com-sal-125g/10952.html"
-    },
-    {
-     "preco": 1.79,
-     "tamanho": 0.125,
-     "url": "https://www.auchan.pt/pt/alimentacao/produtos-lacteos/manteiga-cremes-e-margarina/manteiga/manteiga-mimosa-salsa-e-alho-125-g/3515919.html"
     }
    ],
    "queijomozzarella": [
@@ -1541,31 +1534,26 @@
      "url": "https://www.auchan.pt/pt/produtos-frescos/talho/porco/costeletas-do-cachaco-porco-auchan-kg/3450505.html"
     },
     {
-     "preco": 4.99,
+     "preco": 5.39,
      "tamanho": null,
-     "url": "https://www.auchan.pt/pt/produtos-frescos/talho/porco/costeletas-do-lombo-porco-auchan-kg/3450504.html"
+     "url": "https://www.auchan.pt/pt/produtos-frescos/talho/porco/costeletas-mistas-de-porco-embalagem-familiar-auchan-kg/3354039.html"
     }
    ],
    "bacon": [
-    {
-     "preco": 1.99,
-     "tamanho": 0.2,
-     "url": "https://www.auchan.pt/pt/produtos-frescos/charcutaria/chourico-bacon-e-outros/bacon-naco-auchan-200g/3947762.html"
-    },
     {
      "preco": 2.19,
      "tamanho": 0.2,
      "url": "https://www.auchan.pt/pt/produtos-frescos/charcutaria/chourico-bacon-e-outros/bacon-fatias-polegar-200g/3679456.html"
     },
     {
-     "preco": 1.59,
-     "tamanho": 0.08,
-     "url": "https://www.auchan.pt/pt/produtos-frescos/charcutaria/chourico-bacon-e-outros/bacon-porminho-extra-fatiado-preco-amigo-80g/2173627.html"
-    },
-    {
      "preco": 1.79,
      "tamanho": 0.15,
      "url": "https://www.auchan.pt/pt/produtos-frescos/charcutaria/chourico-bacon-e-outros/bacon-extra-cubos-auchan-2x75g/3778663.html"
+    },
+    {
+     "preco": 1.59,
+     "tamanho": 0.08,
+     "url": "https://www.auchan.pt/pt/produtos-frescos/charcutaria/chourico-bacon-e-outros/bacon-porminho-extra-fatiado-preco-amigo-80g/2173627.html"
     }
    ],
    "chourico": [
@@ -1616,12 +1604,12 @@
     {
      "preco": 1.39,
      "tamanho": 0.15,
-     "url": "https://www.auchan.pt/pt/produtos-frescos/charcutaria/fiambre-de-porco/fiambre-da-perna-extra-auchan-fatias-finas-150-g/2179843.html"
+     "url": "https://www.auchan.pt/pt/produtos-frescos/charcutaria/chourico-bacon-e-outros/fiambre-da-perna-extra-auchan-cubos-2x75-g/2978054.html"
     },
     {
      "preco": 1.39,
      "tamanho": 0.15,
-     "url": "https://www.auchan.pt/pt/produtos-frescos/charcutaria/chourico-bacon-e-outros/fiambre-da-perna-extra-auchan-cubos-2x75-g/2978054.html"
+     "url": "https://www.auchan.pt/pt/produtos-frescos/charcutaria/fiambre-de-porco/fiambre-da-perna-extra-auchan-fatias-finas-150-g/2179843.html"
     }
    ],
    "frangointeiro": [
@@ -1699,6 +1687,11 @@
      "preco": 6.49,
      "tamanho": 0.5,
      "url": "https://www.auchan.pt/pt/produtos-frescos/peixaria/marisco/ameijoa-branca-500gr/3267760.html"
+    },
+    {
+     "preco": 7.99,
+     "tamanho": 0.5,
+     "url": "https://www.auchan.pt/pt/produtos-frescos/peixaria/marisco/ameijoa-japonesa-500-gr/3654685.html"
     }
    ],
    "salmao": [
@@ -1795,146 +1788,134 @@
   "aldi": {
    "cebola": [
     {
-     "preco": 2.89,
-     "tamanho": 3,
-     "url": "https://www.aldi.pt/produto-detalhe/cebola-70074390000.html"
+     "preco": 1.89,
+     "tamanho": 1.5,
+     "url": "https://www.aldi.pt/produto-detalhe/cebola-70055810000.html"
     }
    ],
-   "brocolos": [
+   "batata": [
     {
      "preco": 2.39,
-     "tamanho": null,
-     "url": "https://www.aldi.pt/produto-detalhe/brocolos-61630000.html"
+     "tamanho": 2.5,
+     "url": "https://www.aldi.pt/produto-detalhe/batata-branca-70055690000.html"
     }
    ],
-   "couve": [
+   "tomatefresco": [
     {
-     "preco": 0.75,
-     "tamanho": 1,
-     "url": "https://www.aldi.pt/produto-detalhe/couve-portuguesa-61670000.html"
+     "preco": 2.69,
+     "tamanho": 0.5,
+     "url": "https://www.aldi.pt/produto-detalhe/tomate-cherry-61530000.html"
     }
    ],
-   "feijaoverde": [
+   "cogumelos": [
     {
-     "preco": 3.99,
-     "tamanho": 1,
-     "url": "https://www.aldi.pt/produto-detalhe/feijao-verde-62020000.html"
+     "preco": 1.24,
+     "tamanho": 0.25,
+     "url": "https://www.aldi.pt/produto-detalhe/cogumelos-laminados-49970000.html"
     }
    ],
    "laranja": [
     {
-     "preco": 1.29,
-     "tamanho": null,
-     "url": "https://www.aldi.pt/produto-detalhe/laranja-61030000.html"
+     "preco": 1.99,
+     "tamanho": 2,
+     "url": "https://www.aldi.pt/produto-detalhe/laranja-61000000.html"
     }
    ],
-   "manga": [
+   "maca": [
     {
      "preco": 1.99,
-     "tamanho": 1,
-     "url": "https://www.aldi.pt/produto-detalhe/manga-70055530000.html"
+     "tamanho": 1.5,
+     "url": "https://www.aldi.pt/produto-detalhe/maca-fuji-50580000.html"
     }
    ],
-   "arroz": [
+   "pera": [
     {
-     "preco": 1.38,
-     "tamanho": 1,
-     "url": "https://www.aldi.pt/produto-detalhe/arroz-agulha-13890002.html"
+     "preco": 1.89,
+     "tamanho": null,
+     "url": "https://www.aldi.pt/produto-detalhe/pera-rocha-61260000.html"
     }
    ],
-   "pao": [
+   "abacate": [
     {
-     "preco": 1.74,
-     "tamanho": 0.5,
-     "url": "https://www.aldi.pt/produto-detalhe/pao-de-forma-70010140000.html"
+     "preco": 2.49,
+     "tamanho": 0.35,
+     "url": "https://www.aldi.pt/produto-detalhe/abacate-95320000.html"
     }
    ],
-   "sultanas": [
+   "caju": [
     {
-     "preco": 2.19,
-     "tamanho": 0.3,
-     "url": "https://www.aldi.pt/produto-detalhe/uva-passa-moscatel-55800003.html"
+     "preco": 1.99,
+     "tamanho": 0.15,
+     "url": "https://www.aldi.pt/produto-detalhe/miolo-de-caju-com-sal-36320000.html"
     }
    ],
    "leite": [
     {
-     "preco": 0.89,
-     "tamanho": 1,
-     "url": "https://www.aldi.pt/produto-detalhe/leite-meio-gordo-6170000.html"
+     "preco": 6.89,
+     "tamanho": 8,
+     "url": "https://www.aldi.pt/produto-detalhe/leite-meio-gordo-70175910000.html"
     },
     {
-     "preco": 1.14,
+     "preco": 1,
      "tamanho": 1,
-     "url": "https://www.aldi.pt/produto-detalhe/leite-meio-gordo-sem-lactose-36110001.html",
-     "sem": [
-      "lactose"
-     ]
+     "url": "https://www.aldi.pt/produto-detalhe/leite-meio-gordo-6630000.html"
+    },
+    {
+     "preco": 1,
+     "tamanho": 1,
+     "url": "https://www.aldi.pt/produto-detalhe/leite-meio-gordo-6580000.html"
     }
    ],
    "manteiga": [
     {
      "preco": 2.19,
      "tamanho": 0.25,
-     "url": "https://www.aldi.pt/produto-detalhe/manteiga-com-sal-11480002.html"
+     "url": "https://www.aldi.pt/produto-detalhe/manteiga-com-sal-18520000.html"
+    },
+    {
+     "preco": 2.24,
+     "tamanho": 0.25,
+     "url": "https://www.aldi.pt/produto-detalhe/manteiga-com-sal-70085330000.html"
+    }
+   ],
+   "queijomozzarella": [
+    {
+     "preco": 3.49,
+     "tamanho": 0.36,
+     "url": "https://www.aldi.pt/produto-detalhe/croquetes-de-mozzarella-frango-e-trufa-70189310000.html"
     }
    ],
    "ovos": [
     {
-     "preco": 4.79,
-     "tamanho": 24,
-     "url": "https://www.aldi.pt/produto-detalhe/ovos-do-solo-classe-ml-70120540000.html"
+     "preco": 2.79,
+     "tamanho": 12,
+     "url": "https://www.aldi.pt/produto-detalhe/ovos-do-solo-classe-m-70121660000.html"
     }
    ],
-   "carnepicada": [
+   "lomboporco": [
     {
-     "preco": 10.99,
-     "tamanho": 1,
-     "url": "https://www.aldi.pt/produto-detalhe/preparado-de-carne-picada-de-bovino-98880001.html"
+     "preco": 4.69,
+     "tamanho": null,
+     "url": "https://www.aldi.pt/produto-detalhe/lombo-de-porco-70084350000.html"
     }
    ],
-   "chourico": [
+   "salmaofumado": [
     {
-     "preco": 2.09,
+     "preco": 4.99,
      "tamanho": 0.2,
-     "url": "https://www.aldi.pt/produto-detalhe/chourico-serrano-70104020000.html"
-    }
-   ],
-   "presunto": [
-    {
-     "preco": 2.15,
-     "tamanho": 0.15,
-     "url": "https://www.aldi.pt/produto-detalhe/presunto-finissimo-67630000.html"
+     "url": "https://www.aldi.pt/produto-detalhe/salmao-fumado-15560000.html"
     },
     {
-     "preco": 2.99,
-     "tamanho": 0.07,
-     "url": "https://www.aldi.pt/produto-detalhe/presunto-reserva-70165970000.html"
+     "preco": 3.99,
+     "tamanho": 0.1,
+     "url": "https://www.aldi.pt/produto-detalhe/salmao-fumado-70040770000.html"
     }
    ],
-   "polvo": [
+   "camarao": [
     {
-     "preco": 15.29,
-     "tamanho": 1,
-     "url": "https://www.aldi.pt/produto-detalhe/polvo-virgem-portugues-70189170000.html"
-    }
-   ],
-   "bacalhau": [
-    {
-     "preco": 23.99,
-     "tamanho": 1,
-     "url": "https://www.aldi.pt/produto-detalhe/lombos-de-bacalhau-2090001.html"
-    },
-    {
-     "preco": 21.49,
-     "tamanho": 0.6,
-     "url": "https://www.aldi.pt/produto-detalhe/lombos-de-bacalhau-70195270000.html"
-    }
-   ],
-   "lulas": [
-    {
-     "preco": 5.49,
-     "tamanho": 0.8,
-     "url": "https://www.aldi.pt/produto-detalhe/lulas-limpas-53790000.html"
+     "preco": 4.99,
+     "tamanho": 0.225,
+     "url": "https://www.aldi.pt/produto-detalhe/miolo-de-camarao-70127920000.html"
     }
    ]
   }
