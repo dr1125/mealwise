@@ -1,15 +1,15 @@
 {
- "atualizado": "2026-12-30T12:56:33.704Z",
+ "atualizado": "2026-12-31T13:14:54.940Z",
  "cadeias": {
   "auchan": {
    "cebola": [
     {
-     "preco": 2.48,
-     "tamanho": 2,
+     "preco": 1.99,
+     "tamanho": 1.99,
      "url": "https://www.auchan.pt/pt/produtos-frescos/legumes/batatas-alho-e-cebola/cebola-auchan-2-kg/3653518.html"
     },
     {
-     "preco": 1.29,
+     "preco": 1.59,
      "tamanho": null,
      "url": "https://www.auchan.pt/pt/produtos-frescos/legumes/batatas-alho-e-cebola/cebola-kg/21946.html"
     },
@@ -21,19 +21,14 @@
    ],
    "alho": [
     {
+     "preco": 1.29,
+     "tamanho": 0.25,
+     "url": "https://www.auchan.pt/pt/produtos-frescos/legumes/batatas-alho-e-cebola/alho-seco-auchan-250-g/3114907.html"
+    },
+    {
      "preco": 2.39,
      "tamanho": 0.4,
      "url": "https://www.auchan.pt/pt/produtos-frescos/legumes/batatas-alho-e-cebola/alho-seco-auchan-400g/3482479.html"
-    },
-    {
-     "preco": 6.69,
-     "tamanho": null,
-     "url": "https://www.auchan.pt/pt/produtos-frescos/legumes/batatas-alho-e-cebola/alho-seco-auchan-kg/3482536.html"
-    },
-    {
-     "preco": 1.69,
-     "tamanho": 0.25,
-     "url": "https://www.auchan.pt/pt/produtos-frescos/legumes/batatas-alho-e-cebola/alho-seco-auchan-250-g/3114907.html"
     }
    ],
    "alhofrances": [
@@ -60,7 +55,7 @@
    ],
    "cenoura": [
     {
-     "preco": 0.89,
+     "preco": 1.09,
      "tamanho": null,
      "url": "https://www.auchan.pt/pt/produtos-frescos/legumes/abobora-cenoura-e-alho-frances/cenoura-auchan-cultivamos-o-bom-kg/3374234.html"
     },
@@ -77,21 +72,26 @@
      "url": "https://www.auchan.pt/pt/produtos-frescos/legumes/batatas-alho-e-cebola/batata-auchan-5-kg/3483252.html"
     },
     {
-     "preco": 3.89,
-     "tamanho": 2.992,
-     "url": "https://www.auchan.pt/pt/produtos-frescos/legumes/batatas-alho-e-cebola/batata--vermelha-auchan-3-kg/3483188.html"
+     "preco": 1.29,
+     "tamanho": null,
+     "url": "https://www.auchan.pt/pt/produtos-frescos/legumes/batatas-alho-e-cebola/batata-vermelha-lavada-kg/176526.html"
     },
     {
      "preco": 1.69,
      "tamanho": 1,
      "url": "https://www.auchan.pt/pt/produtos-frescos/legumes/batatas-alho-e-cebola/batata-para-assar-auchan-1kg/3483317.html"
+    },
+    {
+     "preco": 3.89,
+     "tamanho": 2.992,
+     "url": "https://www.auchan.pt/pt/produtos-frescos/legumes/batatas-alho-e-cebola/batata--vermelha-auchan-3-kg/3483188.html"
     }
    ],
    "batatadoce": [
     {
-     "preco": 1.79,
+     "preco": 1.85,
      "tamanho": null,
-     "url": "https://www.auchan.pt/pt/produtos-frescos/legumes/batatas-alho-e-cebola/batata-doce-auchan-polpa-amarela-kg/4009936.html"
+     "url": "https://www.auchan.pt/pt/produtos-frescos/legumes/batatas-alho-e-cebola/batata-doce-laranja-kg/126700.html"
     },
     {
      "preco": 1.19,
@@ -106,7 +106,7 @@
      "url": "https://www.auchan.pt/pt/produtos-frescos/legumes/curgete-nabicas-nabo-e-grelos/curgete-kg-produto-local/68695.html"
     },
     {
-     "preco": 1.89,
+     "preco": 1.79,
      "tamanho": null,
      "url": "https://www.auchan.pt/pt/produtos-frescos/legumes/curgete-nabicas-nabo-e-grelos/curgete-kg/28564.html"
     }
@@ -185,14 +185,14 @@
    ],
    "tomatefresco": [
     {
-     "preco": 2.49,
+     "preco": 2.19,
      "tamanho": null,
-     "url": "https://www.auchan.pt/pt/produtos-frescos/legumes/tomate-pepino-e-pimentos/tomate-kg/294878.html"
+     "url": "https://www.auchan.pt/pt/produtos-frescos/legumes/tomate-pepino-e-pimentos/tomate-chucha-kg/234040.html"
     },
     {
      "preco": 2.49,
      "tamanho": null,
-     "url": "https://www.auchan.pt/pt/produtos-frescos/legumes/tomate-pepino-e-pimentos/tomate-chucha-kg/234040.html"
+     "url": "https://www.auchan.pt/pt/produtos-frescos/legumes/tomate-pepino-e-pimentos/tomate-kg/294878.html"
     },
     {
      "preco": 1.39,
@@ -251,14 +251,19 @@
      "url": "https://www.auchan.pt/pt/congelados/legumes-e-fruta/legumes/cogumelos-auchan-laminados-ultracongelados-1kg/2980051.html"
     },
     {
-     "preco": 1.43,
-     "tamanho": 0.3,
-     "url": "https://www.auchan.pt/pt/produtos-frescos/legumes/cogumelos/cogumelos-brancos-auchan-cultivamos-o-bom-300-g/2460942.html"
+     "preco": 4.99,
+     "tamanho": null,
+     "url": "https://www.auchan.pt/pt/produtos-frescos/legumes/cogumelos/cogumelos-kg/234005.html"
     },
     {
      "preco": 1.09,
      "tamanho": 0.185,
      "url": "https://www.auchan.pt/pt/alimentacao/mercearia/conservas/cogumelo-milho-ervilha-feijao-e-outros/cogumelos-laminados-auchan-essencial-355%28185%29g/366734.html"
+    },
+    {
+     "preco": 1.55,
+     "tamanho": 0.3,
+     "url": "https://www.auchan.pt/pt/produtos-frescos/legumes/cogumelos/cogumelos-brancos-auchan-cultivamos-o-bom-300-g/2460942.html"
     }
    ],
    "alface": [
@@ -336,7 +341,7 @@
      "url": "https://www.auchan.pt/pt/congelados/legumes-e-fruta/legumes/feijao-verde-auchan-extra-fino-1kg/983849.html"
     },
     {
-     "preco": 4.89,
+     "preco": 4.29,
      "tamanho": null,
      "url": "https://www.auchan.pt/pt/produtos-frescos/legumes/mais-legumes/feijao-verde-kg/234017.html"
     },
@@ -353,9 +358,14 @@
      "url": "https://www.auchan.pt/pt/congelados/legumes-e-fruta/legumes/ervilhas-auchan-extrafinas-1kg/983853.html"
     },
     {
-     "preco": 1.94,
-     "tamanho": 0.4,
-     "url": "https://www.auchan.pt/pt/congelados/legumes-e-fruta/legumes/ervilhas-bonduelle-400g/2158130.html"
+     "preco": 3.59,
+     "tamanho": 0.7,
+     "url": "https://www.auchan.pt/pt/congelados/legumes-e-fruta/legumes/ervilhas-iglo-700g/2153477.html"
+    },
+    {
+     "preco": 2.99,
+     "tamanho": 0.5,
+     "url": "https://www.auchan.pt/pt/congelados/legumes-e-fruta/legumes/ervilhas-iglo-primavera-500g/2108316.html"
     }
    ],
    "milhodoce": [
@@ -445,13 +455,6 @@
      "preco": 1.45,
      "tamanho": 0.025,
      "url": "https://www.auchan.pt/pt/produtos-frescos/legumes/ervas-aromaticas/manjericao-auchan-25-g/3372566.html"
-    }
-   ],
-   "cebolinho": [
-    {
-     "preco": 1.25,
-     "tamanho": 0.025,
-     "url": "https://www.auchan.pt/pt/produtos-frescos/legumes/ervas-aromaticas/cebolinho-auchan-25-g/3372574.html"
     }
    ],
    "couveroxa": [
@@ -584,14 +587,14 @@
    ],
    "limao": [
     {
-     "preco": 2.19,
-     "tamanho": null,
-     "url": "https://www.auchan.pt/pt/produtos-frescos/fruta/laranjas-clementinas-e-limoes/limao-kg/20578.html"
-    },
-    {
-     "preco": 1.29,
+     "preco": 0.99,
      "tamanho": 0.5,
      "url": "https://www.auchan.pt/pt/produtos-frescos/fruta/laranjas-clementinas-e-limoes/limao-algarve-igp-auchan-cultivamos-o-bom-500-g/3385787.html"
+    },
+    {
+     "preco": 2.49,
+     "tamanho": null,
+     "url": "https://www.auchan.pt/pt/produtos-frescos/fruta/laranjas-clementinas-e-limoes/limao-kg/20578.html"
     }
    ],
    "lima": [
@@ -608,14 +611,9 @@
    ],
    "laranja": [
     {
-     "preco": 4.29,
+     "preco": 2.97,
      "tamanho": 3,
      "url": "https://www.auchan.pt/pt/produtos-frescos/fruta/laranjas-clementinas-e-limoes/laranja-algarve-igp-auchan-3kg/3467264.html"
-    },
-    {
-     "preco": 1.49,
-     "tamanho": null,
-     "url": "https://www.auchan.pt/pt/produtos-frescos/fruta/laranjas-clementinas-e-limoes/laranja-do-algarve-igp-auchan-kg/3374907.html"
     },
     {
      "preco": 2.49,
@@ -642,14 +640,14 @@
    ],
    "maca": [
     {
+     "preco": 1.49,
+     "tamanho": 1,
+     "url": "https://www.auchan.pt/pt/produtos-frescos/fruta/macas-peras-e-uvas/maca-golden-beira-alta-igp-1kg/92942.html"
+    },
+    {
      "preco": 1.39,
      "tamanho": 0.799,
      "url": "https://www.auchan.pt/pt/produtos-frescos/fruta/macas-peras-e-uvas/maca-golden-kids-800-g/3521418.html"
-    },
-    {
-     "preco": 1.79,
-     "tamanho": 1,
-     "url": "https://www.auchan.pt/pt/produtos-frescos/fruta/macas-peras-e-uvas/maca-golden-beira-alta-igp-1kg/92942.html"
     }
    ],
    "pera": [
@@ -659,7 +657,7 @@
      "url": "https://www.auchan.pt/pt/produtos-frescos/fruta/fruta-da-epoca/pera-rocha-oeste-dop-auchan--1-kg/3355850.html"
     },
     {
-     "preco": 2.49,
+     "preco": 1.99,
      "tamanho": null,
      "url": "https://www.auchan.pt/pt/produtos-frescos/fruta/fruta-da-epoca/pera-rocha-auchan-kg/3356405.html"
     }
@@ -695,7 +693,7 @@
    ],
    "abacate": [
     {
-     "preco": 4.79,
+     "preco": 4.49,
      "tamanho": null,
      "url": "https://www.auchan.pt/pt/produtos-frescos/fruta/banana-e-frutos-tropicais/abacate-hass-kg/28551.html"
     },
@@ -715,11 +713,6 @@
      "preco": 1.05,
      "tamanho": 1,
      "url": "https://www.auchan.pt/pt/alimentacao/mercearia/arroz-e-massa/arroz/arroz-carolino-vida-auchan-extra-longo-branqueado-cultivamos-o-bom-1kg/561427.html"
-    },
-    {
-     "preco": 1.39,
-     "tamanho": 1.252,
-     "url": "https://www.auchan.pt/pt/alimentacao/mercearia/arroz-e-massa/arroz/arroz-carolino-louro-1kg25/3608939.html"
     },
     {
      "preco": 1.15,
@@ -843,6 +836,11 @@
      "url": "https://www.auchan.pt/pt/alimentacao/mercearia/polpas-caldos-e-temperos/polpa-tomate/polpa-de-tomate-auchan-1000g/3530857.html"
     },
     {
+     "preco": 0.5,
+     "tamanho": 0.21,
+     "url": "https://www.auchan.pt/pt/alimentacao/mercearia/polpas-caldos-e-temperos/polpa-tomate/polpa-de-tomate-auchan-210g/4002453.html"
+    },
+    {
      "preco": 0.63,
      "tamanho": 0.218,
      "url": "https://www.auchan.pt/pt/alimentacao/mercearia/polpas-caldos-e-temperos/polpa-tomate/polpa-de-tomate-guloso--210g/7403.html"
@@ -957,21 +955,6 @@
    ],
    "pao": [
     {
-     "preco": 0.98,
-     "tamanho": 0.601,
-     "url": "https://www.auchan.pt/pt/alimentacao/mercearia/tostas-e-pao-embalado/pao-embalado/pao-de-forma-auchan-600g/3930693.html"
-    },
-    {
-     "preco": 1.39,
-     "tamanho": 0.799,
-     "url": "https://www.auchan.pt/pt/alimentacao/mercearia/tostas-e-pao-embalado/pao-embalado/pao-de-forma-auchan-especial-torradas-800-g/3936791.html"
-    },
-    {
-     "preco": 1.15,
-     "tamanho": 0.599,
-     "url": "https://www.auchan.pt/pt/alimentacao/mercearia/tostas-e-pao-embalado/pao-embalado/pao-de-forma-auchan-trigo-integral-600-g/3963430.html"
-    },
-    {
      "preco": 4.09,
      "tamanho": 0.5,
      "url": "https://www.auchan.pt/pt/congelados/padaria-e-pastelaria/padaria-e-pao-de-queijo/pao-garcia-forma-cereais-sem-gluten-500g/3075949.html",
@@ -996,12 +979,27 @@
      ]
     },
     {
-     "preco": 3.29,
+     "preco": 3.39,
      "tamanho": 0.3,
-     "url": "https://www.auchan.pt/pt/alimentacao/mercearia/tostas-e-pao-embalado/pao-embalado/pao-auchan-rustico-sem-gluten-300g/3241702.html",
+     "url": "https://www.auchan.pt/pt/alimentacao/mercearia/tostas-e-pao-embalado/tostas-mini-tostas-e-gressinos/pao-auchan-rustico-multicereais-sem-gluten-300g/3241710.html",
      "sem": [
       "gluten"
      ]
+    },
+    {
+     "preco": 0.98,
+     "tamanho": 0.601,
+     "url": "https://www.auchan.pt/pt/alimentacao/mercearia/tostas-e-pao-embalado/pao-embalado/pao-de-forma-auchan-600g/3930693.html"
+    },
+    {
+     "preco": 1.39,
+     "tamanho": 0.799,
+     "url": "https://www.auchan.pt/pt/alimentacao/mercearia/tostas-e-pao-embalado/pao-embalado/pao-de-forma-auchan-especial-torradas-800-g/3936791.html"
+    },
+    {
+     "preco": 1.15,
+     "tamanho": 0.599,
+     "url": "https://www.auchan.pt/pt/alimentacao/mercearia/tostas-e-pao-embalado/pao-embalado/pao-de-forma-auchan-trigo-integral-600-g/3963430.html"
     }
    ],
    "paoralado": [
@@ -1023,20 +1021,20 @@
      "url": "https://www.auchan.pt/pt/produtos-frescos/gastronomia/massas-culinarias/massa-folhada-retangular-auchan-230-g/2986543.html"
     },
     {
+     "preco": 3.29,
+     "tamanho": 0.28,
+     "url": "https://www.auchan.pt/pt/produtos-frescos/gastronomia/massas-culinarias/massa-folhada-pasta-do-dia-sem-gluten-e-sem-lactose-280-g/2206842.html",
+     "sem": [
+      "gluten",
+      "lactose"
+     ]
+    },
+    {
      "preco": 2.59,
      "tamanho": 0.28,
      "url": "https://www.auchan.pt/pt/produtos-frescos/gastronomia/massas-culinarias/massa-folhada-sem-gluten-auchan-280g/3352986.html",
      "sem": [
       "gluten"
-     ]
-    },
-    {
-     "preco": 3.29,
-     "tamanho": 0.28,
-     "url": "https://www.auchan.pt/pt/produtos-frescos/gastronomia/massas-culinarias/massa-folhada-sem-gluten-e-lactose-pasta-do-dia280g/2206842.html",
-     "sem": [
-      "gluten",
-      "lactose"
      ]
     }
    ],
@@ -1056,7 +1054,7 @@
    ],
    "meloa": [
     {
-     "preco": 2.99,
+     "preco": 2.49,
      "tamanho": null,
      "url": "https://www.auchan.pt/pt/produtos-frescos/fruta/melao-meloa-e-melancia/meloa-galia-auchan-kg/3438717.html"
     },
@@ -1068,7 +1066,7 @@
    ],
    "uva": [
     {
-     "preco": 2.99,
+     "preco": 2.49,
      "tamanho": 0.5,
      "url": "https://www.auchan.pt/pt/produtos-frescos/fruta/macas-peras-e-uvas/uva-branca-sem-grainha-auchan-500-g/3375255.html"
     },
@@ -1076,11 +1074,6 @@
      "preco": 2.99,
      "tamanho": 0.5,
      "url": "https://www.auchan.pt/pt/produtos-frescos/fruta/macas-peras-e-uvas/uva-preta-sem-grainha-auchan-500-g/3375263.html"
-    },
-    {
-     "preco": 2.79,
-     "tamanho": 0.4,
-     "url": "https://www.auchan.pt/pt/produtos-frescos/fruta/macas-peras-e-uvas/uva-branca-vale-da-rosa-sem-grainha-400-g/3308974.html"
     }
    ],
    "tamaras": [
@@ -1109,14 +1102,14 @@
    ],
    "azeitonas": [
     {
+     "preco": 1.09,
+     "tamanho": 0.21,
+     "url": "https://www.auchan.pt/pt/alimentacao/mercearia/conservas/azeitona-pickles-e-tremoco/azeitona-verde-auchan-inteira-manzanilha-350%28210%29g/394457.html"
+    },
+    {
      "preco": 3.1,
      "tamanho": 0.56,
      "url": "https://www.auchan.pt/pt/alimentacao/mercearia/conservas/azeitona-pickles-e-tremoco/azeitona-preta-auchan-inteira-oxidada-900%28560%29g/646773.html"
-    },
-    {
-     "preco": 1.2,
-     "tamanho": 0.21,
-     "url": "https://www.auchan.pt/pt/alimentacao/mercearia/conservas/azeitona-pickles-e-tremoco/azeitona-preta-auchan-inteira-oxidada-350%28210%29g/578251.html"
     },
     {
      "preco": 0.85,
@@ -1143,7 +1136,7 @@
    ],
    "noz": [
     {
-     "preco": 1.85,
+     "preco": 1.65,
      "tamanho": 0.15,
      "url": "https://www.auchan.pt/pt/produtos-frescos/fruta/frutos-secos-e-sementes/miolo-de-noz-polegar-150-g/3035343.html"
     },
@@ -1177,7 +1170,7 @@
      "url": "https://www.auchan.pt/pt/produtos-frescos/fruta/frutos-secos-e-sementes/caju-com-sal-auchan-250g/3035290.html"
     },
     {
-     "preco": 2.89,
+     "preco": 2.59,
      "tamanho": 0.2,
      "url": "https://www.auchan.pt/pt/produtos-frescos/fruta/frutos-secos-e-sementes/caju-cru-auchan-200-g/3035299.html"
     },
@@ -1194,7 +1187,7 @@
      "url": "https://www.auchan.pt/pt/produtos-frescos/fruta/frutos-secos-e-sementes/passas-uva-moscatel-auchan-250-g/3035151.html"
     },
     {
-     "preco": 1.39,
+     "preco": 1.59,
      "tamanho": 0.2,
      "url": "https://www.auchan.pt/pt/produtos-frescos/fruta/frutos-secos-e-sementes/passas-uva-douradas-auchan-200-g/3035158.html"
     }
@@ -1278,19 +1271,14 @@
      "url": "https://www.auchan.pt/pt/alimentacao/produtos-lacteos/manteiga-cremes-e-margarina/manteiga/manteiga-gresso-com-sal-250g/358612.html"
     },
     {
-     "preco": 1.99,
+     "preco": 2.09,
      "tamanho": 0.25,
-     "url": "https://www.auchan.pt/pt/alimentacao/produtos-lacteos/manteiga-cremes-e-margarina/manteiga/manteiga-primor-com-sal-em-papel-250g/1148837.html"
+     "url": "https://www.auchan.pt/pt/alimentacao/produtos-lacteos/manteiga-cremes-e-margarina/manteiga/manteiga-com-sal-auchan-a-mesa-em-portugal-acores-250g/523676.html"
     },
     {
      "preco": 1.59,
      "tamanho": 0.125,
      "url": "https://www.auchan.pt/pt/alimentacao/produtos-lacteos/manteiga-cremes-e-margarina/manteiga/manteiga-mimosa-com-sal-125g/10952.html"
-    },
-    {
-     "preco": 1.79,
-     "tamanho": 0.125,
-     "url": "https://www.auchan.pt/pt/alimentacao/produtos-lacteos/manteiga-cremes-e-margarina/manteiga/manteiga-mimosa-salsa-e-alho-125-g/3515919.html"
     }
    ],
    "queijomozzarella": [
@@ -1352,24 +1340,24 @@
      "url": "https://www.auchan.pt/pt/produtos-frescos/queijaria/queijo-fresco-requeijao-e-mozzarella/requeijao-de-vaca-auchan-170g/1115052.html"
     },
     {
-     "preco": 0.99,
-     "tamanho": 0.17,
-     "url": "https://www.auchan.pt/pt/produtos-frescos/queijaria/queijo-fresco-requeijao-e-mozzarella/requeijao-de-vaca-auchan-light-170g/1115058.html"
+     "preco": 1.69,
+     "tamanho": 0.2,
+     "url": "https://www.auchan.pt/pt/produtos-frescos/queijaria/queijo-fresco-requeijao-e-mozzarella/requeijao-de-ovelha-auchan-a-mesa-em-portugal-cultivamos-o-bom--seia-200-g/3074118.html"
     }
    ],
    "iogurte": [
     {
-     "preco": 1.28,
-     "tamanho": 0.5,
-     "url": "https://www.auchan.pt/pt/alimentacao/produtos-lacteos/sem-lactose/iogurte-sem-lactose/iogurte-natural-magro-auchan-sem-lactose-4x125g/3921275.html",
+     "preco": 3.99,
+     "tamanho": 1,
+     "url": "https://www.auchan.pt/pt/alimentacao/produtos-lacteos/sem-lactose/iogurte-sem-lactose/iogurte-sem-lactose-mimosa-natural-1-kg/4011004.html",
      "sem": [
       "lactose"
      ]
     },
     {
-     "preco": 3.99,
-     "tamanho": 1,
-     "url": "https://www.auchan.pt/pt/alimentacao/produtos-lacteos/sem-lactose/iogurte-sem-lactose/iogurte-sem-lactose-mimosa-natural-1-kg/4011004.html",
+     "preco": 2.09,
+     "tamanho": 0.48,
+     "url": "https://www.auchan.pt/pt/alimentacao/produtos-lacteos/sem-lactose/iogurte-sem-lactose/iogurte-mimosa-sem-lactose-magro-natural-4x125g/2128819.html",
      "sem": [
       "lactose"
      ]
@@ -1395,14 +1383,14 @@
    ],
    "queijocreme": [
     {
+     "preco": 1.69,
+     "tamanho": 0.125,
+     "url": "https://www.auchan.pt/pt/produtos-frescos/queijaria/queijo-para-barrar/queijo-para-barrar-fresquinho-natural-125g/1169000.html"
+    },
+    {
      "preco": 1.88,
      "tamanho": 0.125,
      "url": "https://www.auchan.pt/pt/produtos-frescos/queijaria/queijo-para-barrar/queijo-creme-classico-president-125g/822065.html"
-    },
-    {
-     "preco": 2.29,
-     "tamanho": 0.15,
-     "url": "https://www.auchan.pt/pt/produtos-frescos/queijaria/queijo-para-barrar/queijo-creme-philadelphia-light-150gr/3529145.html"
     },
     {
      "preco": 1.49,
@@ -1428,9 +1416,9 @@
      "url": "https://www.auchan.pt/pt/alimentacao/produtos-lacteos/ovos/ovos-galinhas-de-gaiola/ovos-iberovo-superovo-classe-m-10un/908429.html"
     },
     {
-     "preco": 5.75,
-     "tamanho": 23.958,
-     "url": "https://www.auchan.pt/pt/alimentacao/produtos-lacteos/ovos/ovos-galinhas-criadas-no-solo/ovos-galinhas-solo-auchan-classe-m-24un/446856.html"
+     "preco": 5.68,
+     "tamanho": 23.667,
+     "url": "https://www.auchan.pt/pt/alimentacao/produtos-lacteos/ovos/ovos-galinhas-de-gaiola/ovos-saborosos-classe-m-2-duzias/39773.html"
     },
     {
      "preco": 1.68,
@@ -1486,7 +1474,7 @@
      "url": "https://www.auchan.pt/pt/produtos-frescos/talho/hamburgueres-e-carne-picada/preparado-de-carne-picada-de-bovino-1kg/3667063.html"
     },
     {
-     "preco": 5.99,
+     "preco": 6.49,
      "tamanho": 0.5,
      "url": "https://www.auchan.pt/pt/produtos-frescos/talho/hamburgueres-e-carne-picada/preparado-de-carne-picada-bovino-500gr/3667066.html"
     },
@@ -1498,7 +1486,7 @@
    ],
    "bifevaca": [
     {
-     "preco": 14.49,
+     "preco": 14.99,
      "tamanho": null,
      "url": "https://www.auchan.pt/pt/produtos-frescos/talho/vitela-e-novilho/bife-dianteiro--bovino-kg/101350.html"
     },
@@ -1527,9 +1515,9 @@
      "url": "https://www.auchan.pt/pt/produtos-frescos/talho/porco/costeletas-do-cachaco-porco-auchan-kg/3450505.html"
     },
     {
-     "preco": 4.99,
+     "preco": 5.39,
      "tamanho": null,
-     "url": "https://www.auchan.pt/pt/produtos-frescos/talho/porco/costeletas-do-lombo-porco-auchan-kg/3450504.html"
+     "url": "https://www.auchan.pt/pt/produtos-frescos/talho/porco/costeletas-mistas-de-porco-embalagem-familiar-auchan-kg/3354039.html"
     }
    ],
    "bacon": [
@@ -1595,14 +1583,19 @@
    ],
    "fiambre": [
     {
-     "preco": 1.39,
-     "tamanho": 0.15,
-     "url": "https://www.auchan.pt/pt/produtos-frescos/charcutaria/chourico-bacon-e-outros/fiambre-da-perna-extra-auchan-cubos-2x75-g/2978054.html"
+     "preco": 1.79,
+     "tamanho": 0.2,
+     "url": "https://www.auchan.pt/pt/produtos-frescos/charcutaria/fiambre-de-porco/fiambre-da-perna-extra-auchan-fatias-200-g/2179834.html"
     },
     {
      "preco": 1.39,
      "tamanho": 0.15,
      "url": "https://www.auchan.pt/pt/produtos-frescos/charcutaria/fiambre-de-porco/fiambre-da-perna-extra-auchan-fatias-finas-150-g/2179843.html"
+    },
+    {
+     "preco": 1.39,
+     "tamanho": 0.15,
+     "url": "https://www.auchan.pt/pt/produtos-frescos/charcutaria/chourico-bacon-e-outros/fiambre-da-perna-extra-auchan-cubos-2x75-g/2978054.html"
     }
    ],
    "frangointeiro": [
@@ -1650,12 +1643,12 @@
     {
      "preco": 7.99,
      "tamanho": null,
-     "url": "https://www.auchan.pt/pt/produtos-frescos/peixaria/peixe-fresco/dourada-ria-de-alvor-arade-auchan-cultivamos-o-bom-kg/2344654.html"
+     "url": "https://www.auchan.pt/pt/produtos-frescos/peixaria/peixe-fresco/dourada-fresca-inteira-400600-kg/3357145.html"
     },
     {
-     "preco": 8.99,
+     "preco": 7.99,
      "tamanho": null,
-     "url": "https://www.auchan.pt/pt/produtos-frescos/peixaria/peixe-fresco/dourada-fresca-inteira-400600-kg/3357145.html"
+     "url": "https://www.auchan.pt/pt/produtos-frescos/peixaria/peixe-fresco/dourada-grande-kg/785278.html"
     }
    ],
    "polvo": [
@@ -1677,7 +1670,7 @@
    ],
    "ameijoa": [
     {
-     "preco": 9.99,
+     "preco": 10.99,
      "tamanho": 0.5,
      "url": "https://www.auchan.pt/pt/produtos-frescos/peixaria/marisco/ameijoa-branca-500gr/3267760.html"
     },
@@ -1699,7 +1692,7 @@
      "url": "https://www.auchan.pt/pt/congelados/peixe/lombos-de-peixe/lombos-de-salmao-auchan-noruega-sem-pele-asc-4un-500g/4012913.html"
     },
     {
-     "preco": 3.49,
+     "preco": 2.99,
      "tamanho": 0.14,
      "url": "https://www.auchan.pt/pt/produtos-frescos/peixaria/peixe-fresco/lombo-de-salmao-porcoes-150g/2228917.html"
     },
@@ -1740,7 +1733,7 @@
    ],
    "camarao": [
     {
-     "preco": 6.99,
+     "preco": 5.99,
      "tamanho": 0.4,
      "url": "https://www.auchan.pt/pt/produtos-frescos/peixaria/peixe-e-mariscos-congelados/camarao-sapateira-e-lagosta/miolo-camarao-selvagem-frumar-6080-ultracongelado-400g/2701808.html"
     },
@@ -1757,7 +1750,7 @@
    ],
    "lulas": [
     {
-     "preco": 6.99,
+     "preco": 5.99,
      "tamanho": 0.8,
      "url": "https://www.auchan.pt/pt/congelados/marisco-e-moluscos/polvo-lulas-e-choco/lula-limpa-embalada-congelada-800gr/3717937.html"
     },
